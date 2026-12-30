@@ -1,0 +1,112 @@
+<resources>
+    <string name="app_name">BreakingNews.lk</string>
+    <string name="brand_domain">breakingnews.lk</string>
+    <string name="brand_tagline_en">TRUTH MUST BE TOLD</string>
+    <string name="brand_tagline_si">ශ්‍රී ලංකාවේ වේගවත්ම ප්‍රවෘත්ති සපයන්නා</string>
+    <string name="logo_content_description">BreakingNews.lk logo</string>
+    <string name="plane_mark_content_description">BreakingNews.lk red paper plane emblem</string>
+
+    <string name="nav_feed">News</string>
+    <string name="nav_videos">Videos</string>
+    <string name="nav_ai_studio">AI Studio</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_live">Live Site</string>
+
+    <string name="action_sync_now">Sync now</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_share">Share</string>
+    <string name="action_bookmark">Save story</string>
+    <string name="action_unbookmark">Remove saved story</string>
+    <string name="action_open_browser">Open on breakingnews.lk</string>
+    <string name="action_open_video">Watch video</string>
+    <string name="action_retry">Retry sync</string>
+    <string name="action_back">Back</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_close">Close</string>
+
+    <string name="category_all">All</string>
+    <string name="category_breaking">Breaking</string>
+    <string name="category_video">Videos</string>
+
+    <string name="status_auto_sync_hourly">Auto-syncs every hour</string>
+    <string name="status_auto_sync_paused">Hourly sync paused</string>
+    <string name="status_syncing">Updating from breakingnews.lk…</string>
+    <string name="status_never_synced">Not synced yet</string>
+    <string name="badge_breaking">BREAKING</string>
+    <string name="badge_video">VIDEO</string>
+    <string name="badge_live">LIVE</string>
+
+    <string name="search_placeholder">Search breakingnews.lk stories…</string>
+    <string name="empty_feed_title">Ready to pull live stories</string>
+    <string name="empty_feed_subtitle">Tap Sync now to fetch the latest posts and videos directly from breakingnews.lk.</string>
+    <string name="empty_videos_title">No video posts yet</string>
+    <string name="empty_videos_subtitle">Video reports and embedded clips from breakingnews.lk will appear here automatically after sync.</string>
+    <string name="empty_saved_title">No saved stories</string>
+    <string name="empty_saved_subtitle">Bookmark any news story or video to keep it handy offline.</string>
+    <string name="empty_search_title">No matching stories</string>
+    <string name="empty_search_subtitle">Try another keyword or clear your search filter.</string>
+
+    <string name="settings_title">Feed &amp; Sync Settings</string>
+    <string name="settings_hourly_title">Hourly Automatic Sync</string>
+    <string name="settings_hourly_subtitle">Checks breakingnews.lk every 60 minutes in the background for new posts and videos.</string>
+    <string name="settings_wifi_only_title">Sync on Wi‑Fi Only</string>
+    <string name="settings_wifi_only_subtitle">Save mobile data by running scheduled hourly updates only on unmetered Wi‑Fi.</string>
+    <string name="settings_notifications_title">Breaking Story Alerts</string>
+    <string name="settings_notifications_subtitle">Notify me when new headlines or videos arrive during an hourly update.</string>
+    <string name="settings_dark_mode_title">Dark Newsroom Theme</string>
+    <string name="settings_dark_mode_subtitle">Switch between black editorial dark mode and crisp white light mode.</string>
+    <string name="settings_sync_health">Sync Status</string>
+    <string name="settings_source_endpoint">Primary Source</string>
+    <string name="settings_cached_items">Cached Stories</string>
+    <string name="settings_cached_videos">Cached Videos</string>
+    <string name="settings_last_sync">Last Synced</string>
+    <string name="settings_next_sync">Next Hourly Sync</string>
+    <string name="settings_clear_cache">Clear Cached Feed</string>
+    <string name="settings_clear_saved_note">Bookmarked stories stay saved.</string>
+    <string name="settings_sync_logs">Recent Hourly Sync Log</string>
+    <string name="settings_permission_hint">Enable notifications to receive hourly breaking story alerts.</string>
+    <string name="settings_enable_notifications">Allow alerts</string>
+
+    <string name="error_sync_prefix">Unable to reach breakingnews.lk right now.</string>
+    <string name="notification_channel_name">Hourly Breaking Updates</string>
+    <string name="notification_channel_description">Alerts when new posts or videos are synced from breakingnews.lk every hour.</string>
+    <string name="notification_new_stories_title">New on breakingnews.lk</string>
+    <string name="video_fallback_label">Open video source</string>
+    <string name="article_read_full_on_web">View original on breakingnews.lk</string>
+    <string name="article_republished_badge">Synced from breakingnews.lk</string>
+    <string name="article_video_attached">Video Report Included</string>
+    <string name="ticker_prefix">BREAKING</string>
+    <string name="ticker_idle">TRUTH MUST BE TOLD  •  HOURLY LIVE FEED FROM BREAKINGNEWS.LK</string>
+    <string name="source_live_url">https://breakingnews.lk</string>
+
+    <string name="ai_studio_title">AI IMAGE STUDIO</string>
+    <string name="ai_studio_subtitle">Create 16:9 covers for your hourly posts</string>
+    <string name="ai_prompt_label">Post headline or visual prompt</string>
+    <string name="ai_prompt_placeholder">e.g. Heavy rain alert issued for Western Province…</string>
+    <string name="ai_quick_pick_label">Quick pick from synced headlines</string>
+    <string name="ai_style_label">Visual style</string>
+    <string name="ai_stamp_logo_title">Stamp Official BreakingNews.lk Logo</string>
+    <string name="ai_stamp_logo_subtitle">Adds the white logo pill and red broadcast bar</string>
+    <string name="ai_generate_button">GENERATE IMAGE</string>
+    <string name="ai_generating_label">Generating image (30–60s)…</string>
+    <string name="ai_save_gallery">SAVE TO GALLERY</string>
+    <string name="ai_share_image">SHARE IMAGE</string>
+    <string name="ai_history_title">Hourly Covers History</string>
+    <string name="ai_history_empty">Generated post covers will appear here automatically.</string>
+    <string name="action_ai_cover">AI COVER</string>
+    <string name="ai_idle_title">Ready to generate your next cover</string>
+    <string name="ai_idle_subtitle">Enter a headline or tap one of your live stories above, pick a style, and generate a crisp 16:9 graphic.</string>
+    <string name="ai_error_title">Generation failed</string>
+
+    <string name="settings_downloads_title">App Downloads (APK &amp; EXE)</string>
+    <string name="settings_downloads_subtitle">Paste your two published GitHub Release or breakingnews.lk links to test, copy, and share both apps.</string>
+    <string name="settings_downloads_apk_label">Android APK Link</string>
+    <string name="settings_downloads_exe_label">Windows EXE Link</string>
+    <string name="settings_downloads_edit">Set Links</string>
+    <string name="settings_downloads_test">Test</string>
+    <string name="settings_downloads_copy">Copy</string>
+    <string name="settings_downloads_share">Share</string>
+    <string name="settings_downloads_not_set">Not set yet — tap Set Links after publishing your release.</string>
+</resources>

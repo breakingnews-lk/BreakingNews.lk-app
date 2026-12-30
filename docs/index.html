@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download BreakingNews.lk — Android APK &amp; Windows EXE</title>
+  <style>
+    :root {
+      --brand-red: #E02204;
+      --brand-coral: #F16648;
+      --pitch-black: #0A0A0A;
+      --surface-dark: #161616;
+      --pure-white: #FFFFFF;
+      --surface-light: #F7F7F7;
+      --border: #E3E3E3;
+      --muted: #5A5A5A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--surface-light);
+      color: var(--pitch-black);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--pitch-black);
+      border-bottom: 4px solid var(--brand-red);
+      padding: 18px 20px;
+    }
+
+    .header-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-pill {
+      background: var(--pure-white);
+      border-radius: 8px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo-pill img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--pitch-black);
+    }
+
+    .logo-fallback span { color: var(--brand-red); }
+
+    .tagline {
+      color: var(--brand-coral);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 840px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(224, 34, 4, 0.1);
+      color: var(--brand-red);
+      border: 1px solid rgba(224, 34, 4, 0.3);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .status-banner {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand-red);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--pitch-black);
+    }
+
+    .status-banner strong { color: var(--brand-red); }
+    .status-banner.ok { border-left-color: #15803D; }
+    .status-banner.ok strong { color: #15803D; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .platform-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .platform-android {
+      background: rgba(224, 34, 4, 0.12);
+      color: var(--brand-red);
+    }
+
+    .platform-windows {
+      background: var(--pitch-black);
+      color: var(--pure-white);
+    }
+
+    .file-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card .desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      width: 100%;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn.disabled { opacity: 0.5; pointer-events: none; }
+
+    .btn-red {
+      background: var(--brand-red);
+      color: var(--pure-white);
+    }
+
+    .btn-black {
+      background: var(--pitch-black);
+      color: var(--pure-white);
+      border-color: var(--brand-red);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--pitch-black);
+      border-color: var(--border);
+      min-height: 44px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .btn-outline:hover { border-color: var(--pitch-black); }
+
+    .link-preview {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      background: var(--surface-light);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .secondary-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-red);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .secondary-link:hover { text-decoration: underline; }
+
+    .tips {
+      background: var(--pitch-black);
+      color: var(--pure-white);
+      border-radius: 14px;
+      border: 1px solid var(--brand-red);
+      padding: 22px;
+    }
+
+    .tips h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand-coral);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .tips ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--pure-white);
+    }
+
+    footer a { color: var(--brand-red); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo-pill" href="https://breakingnews.lk" target="_blank" rel="noopener">
+        <img src="logo.png" alt="BreakingNews.lk" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+        <span class="logo-fallback" style="display:none;">BreakingNews<span>.lk</span></span>
+      </a>
+      <span class="tagline">Truth Must Be Told</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Direct Download Links</span>
+      <h1>Get BreakingNews.lk</h1>
+      <p>Download the official Android app (<strong>.apk</strong>) or Windows desktop app (<strong>.exe</strong>) directly—no login or app store required.</p>
+    </section>
+
+    <div id="statusBanner" class="status-banner">
+      Checking latest release files…
+    </div>
+
+    <div id="repoSetupBar" class="card" style="margin-bottom:20px; padding:16px; display:none;">
+      <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Connect your GitHub repository (one-time)</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input id="repoInput" type="text" placeholder="username/repository-name" style="flex:1; min-width:210px; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:14px;" />
+        <button id="repoSaveBtn" class="btn btn-red" type="button" style="width:auto; min-height:42px; padding:0 18px;">Connect Links</button>
+      </div>
+    </div>
+
+    <section class="grid">
+      <!-- Android APK Card -->
+      <article class="card">
+        <div class="card-header">
+          <span class="platform-label platform-android">Android Phone</span>
+          <span id="apkSize" class="file-meta">APK</span>
+        </div>
+        <h2>BreakingNews.lk.apk</h2>
+        <p class="desc">Native Android newsroom app with hourly live sync from breakingnews.lk, videos, saved offline stories, and the AI Image Studio.</p>
+        <a id="apkBtn" class="btn btn-red disabled" href="#" download>Download Android APK</a>
+        <button id="apkCopy" class="btn btn-outline" type="button">Copy APK Link</button>
+        <div id="apkUrlBox" class="link-preview">Configure your GitHub repository or direct APK URL to enable.</div>
+      </article>
+
+      <!-- Windows EXE Card -->
+      <article class="card">
+        <div class="card-header">
+          <span class="platform-label platform-windows">Windows PC</span>
+          <span id="exeSize" class="file-meta">EXE</span>
+        </div>
+        <h2>BreakingNews.lk-Portable.exe</h2>
+        <p class="desc">Run directly on Windows 10/11 with no setup wizard required, featuring hourly auto-refresh, system tray alerts, and persistent sign-in cookies.</p>
+        <a id="exeBtn" class="btn btn-black disabled" href="#" download>Download Windows EXE</a>
+        <button id="exeCopy" class="btn btn-outline" type="button">Copy EXE Link</button>
+        <a id="setupLink" class="secondary-link" href="#" style="display:none;" download>Need Desktop shortcuts? Download Setup Installer (.exe)</a>
+        <div id="exeUrlBox" class="link-preview">Configure your GitHub repository or direct EXE URL to enable.</div>
+      </article>
+    </section>
+
+    <section class="tips">
+      <h3>Quick Install Tips</h3>
+      <ul>
+        <li><strong>Android (.apk):</strong> Tap <em>Download Android APK</em>, open the downloaded file, and enable <em>Allow from this source</em> if Android asks.</li>
+        <li><strong>Windows (.exe):</strong> Double-click <code>BreakingNews.lk-Portable.exe</code> to launch right away. If Windows SmartScreen appears, click <em>More info → Run anyway</em>.</li>
+        <li><strong>Self-Hosting on breakingnews.lk:</strong> Upload the two finished files to your website hosting and paste those HTTPS links inside <code>CONFIG</code> at the bottom of this page.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> BreakingNews.lk &bull; Live news feed at <a href="https://breakingnews.lk" target="_blank" rel="noopener">breakingnews.lk</a>
+  </footer>
+
+  <script>
+    /**
+     * OPTIONAL MANUAL CONFIGURATION:
+     * When hosted on GitHub Pages (<owner>.github.io/<repo>/), the repository is auto-detected!
+     * If you host this page on breakingnews.lk instead, fill in EITHER githubRepo OR direct URLs below.
+     */
+    const CONFIG = {
+      githubRepo: "",        // Example: "yourusername/breakingnews-lk"
+      customApkUrl: "",      // Example: "https://breakingnews.lk/downloads/BreakingNews.lk.apk"
+      customExeUrl: "",      // Example: "https://breakingnews.lk/downloads/BreakingNews.lk-Portable.exe"
+      customSetupUrl: ""     // Optional full Windows Setup installer URL
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function detectRepo() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get("repo");
+      if (fromQuery && /^[\w.-]+\/[\w.-]+$/.test(fromQuery)) return fromQuery;
+      if (CONFIG.githubRepo) return CONFIG.githubRepo;
+      const host = window.location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.replace(".github.io", "");
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        if (parts.length > 0) return `${owner}/${parts[0]}`;
+      }
+      return "";
+    }
+
+    function formatMB(bytes) {
+      if (!bytes) return "";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    function wireCopy(buttonId, url) {
+      const btn = document.getElementById(buttonId);
+      const original = btn.textContent;
+      btn.onclick = async () => {
+        if (!url) {
+          alert("Connect your GitHub repository above first so the real download link can be generated.");
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = original), 1800);
+        } catch {
+          window.prompt("Copy this download link:", url);
+        }
+      };
+    }
+
+    function activateLinks({ apkUrl, exeUrl, setupUrl, apkSizeText, exeSizeText, statusHtml, isOk, fallbackUrl }) {
+      const banner = document.getElementById("statusBanner");
+      banner.innerHTML = statusHtml;
+      banner.className = "status-banner" + (isOk ? " ok" : "");
+
+      const apkBtn = document.getElementById("apkBtn");
+      const apkBox = document.getElementById("apkUrlBox");
+      if (apkUrl) {
+        apkBtn.href = apkUrl;
+        apkBtn.classList.remove("disabled");
+        apkBox.textContent = apkUrl;
+        wireCopy("apkCopy", apkUrl);
+      } else if (fallbackUrl) {
+        apkBtn.href = fallbackUrl;
+        apkBtn.classList.remove("disabled");
+        apkBtn.removeAttribute("download");
+        apkBtn.target = "_blank";
+      }
+      if (apkSizeText) document.getElementById("apkSize").textContent = apkSizeText;
+
+      const exeBtn = document.getElementById("exeBtn");
+      const exeBox = document.getElementById("exeUrlBox");
+      if (exeUrl) {
+        exeBtn.href = exeUrl;
+        exeBtn.classList.remove("disabled");
+        exeBox.textContent = exeUrl;
+        wireCopy("exeCopy", exeUrl);
+      } else if (fallbackUrl) {
+        exeBtn.href = fallbackUrl;
+        exeBtn.classList.remove("disabled");
+        exeBtn.removeAttribute("download");
+        exeBtn.target = "_blank";
+      }
+      if (exeSizeText) document.getElementById("exeSize").textContent = exeSizeText;
+
+      if (setupUrl) {
+        const setupEl = document.getElementById("setupLink");
+        setupEl.href = setupUrl;
+        setupEl.style.display = "inline-block";
+      }
+    }
+
+    async function loadRepo(repo) {
+      const base = `https://github.com/${repo}/releases/latest/download`;
+      const releasesPage = `https://github.com/${repo}/releases`;
+      const actionsPage = `https://github.com/${repo}/actions`;
+      const apkUrl = `${base}/BreakingNews.lk.apk`;
+      const exeUrl = `${base}/BreakingNews.lk-Portable.exe`;
+      const setupUrl = `${base}/BreakingNews.lk-Setup.exe`;
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+        if (!res.ok) throw new Error("Release not published yet");
+        const data = await res.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const apkAsset = assets.find((a) => a.name === "BreakingNews.lk.apk");
+        const exeAsset = assets.find((a) => a.name === "BreakingNews.lk-Portable.exe");
+        const setupAsset = assets.find((a) => a.name === "BreakingNews.lk-Setup.exe");
+        const published = data.published_at ? new Date(data.published_at).toLocaleDateString() : "";
+
+        activateLinks({
+          apkUrl: apkAsset ? apkAsset.browser_download_url : "",
+          exeUrl: exeAsset ? exeAsset.browser_download_url : "",
+          setupUrl: setupAsset ? setupAsset.browser_download_url : "",
+          apkSizeText: apkAsset ? `APK • ${formatMB(apkAsset.size)}` : "Building…",
+          exeSizeText: exeAsset ? `EXE • ${formatMB(exeAsset.size)}` : "Building…",
+          statusHtml: `<strong>Live &amp; Ready!</strong> Release files found${published ? " (updated " + published + ")" : ""}. <a href="${releasesPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">Open Releases page</a>`,
+          isOk: true,
+          fallbackUrl: releasesPage
+        });
+      } catch {
+        activateLinks({
+          apkUrl: "",
+          exeUrl: "",
+          setupUrl: "",
+          statusHtml: `<strong>Waiting for first build:</strong> Open <a href="${actionsPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">GitHub Actions for ${repo}</a> and let <em>Build &amp; Publish BreakingNews.lk</em> finish (~3 minutes). Once it turns green, refresh this page to download.`,
+          isOk: false,
+          fallbackUrl: actionsPage
+        });
+        document.getElementById("apkUrlBox").textContent = "Will become live after build: " + apkUrl;
+        document.getElementById("exeUrlBox").textContent = "Will become live after build: " + exeUrl;
+        wireCopy("apkCopy", apkUrl);
+        wireCopy("exeCopy", exeUrl);
+      }
+    }
+
+    (async function init() {
+      // Custom self-hosted URLs take top priority
+      if (CONFIG.customApkUrl || CONFIG.customExeUrl) {
+        activateLinks({
+          apkUrl: CONFIG.customApkUrl,
+          exeUrl: CONFIG.customExeUrl,
+          setupUrl: CONFIG.customSetupUrl,
+          statusHtml: "<strong>Ready:</strong> Direct download links are active.",
+          isOk: true
+        });
+        return;
+      }
+
+      const savedRepo = (() => { try { return localStorage.getItem("bn_github_repo") || ""; } catch { return ""; } })();
+      const repo = detectRepo() || savedRepo;
+
+      const setupBar = document.getElementById("repoSetupBar");
+      const repoInput = document.getElementById("repoInput");
+      const repoSaveBtn = document.getElementById("repoSaveBtn");
+      repoSaveBtn.addEventListener("click", () => {
+        const cleaned = repoInput.value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/\/+$/, "");
+        if (!/^[\w.-]+\/[\w.-]+$/.test(cleaned)) {
+          alert("Enter your repository like: yourusername/breakingnews-lk");
+          return;
+        }
+        try { localStorage.setItem("bn_github_repo", cleaned); } catch {}
+        setupBar.style.display = "none";
+        loadRepo(cleaned);
+      });
+
+      if (!repo) {
+        setupBar.style.display = "block";
+        document.getElementById("statusBanner").innerHTML =
+          "<strong>One quick step left:</strong> Enter your GitHub repository below (or push this project from AI Studio using the <em>GitHub</em> button and enable GitHub Pages) to activate both download links.";
+        return;
+      }
+
+      await loadRepo(repo);
+    })();
+  </script>
+</body>
+</html>

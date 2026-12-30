@@ -1,0 +1,6 @@
+{
+  "name": "BreakingNews.lk",
+  "description": "Hourly auto-updating news, posts, and videos from breakingnews.lk with the signature red, white, and black identity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

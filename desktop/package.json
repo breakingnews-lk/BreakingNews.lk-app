@@ -1,0 +1,60 @@
+{
+  "name": "breakingnews-lk-desktop",
+  "version": "1.0.0",
+  "description": "BreakingNews.lk desktop application with red, white, and black identity, persistent cookies, system tray, and hourly automatic updates.",
+  "main": "main.js",
+  "author": "BreakingNews.lk",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:installer": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "lk.breakingnews.desktop",
+    "productName": "BreakingNews.lk",
+    "copyright": "Copyright © BreakingNews.lk",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "shell.html",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "BreakingNews.lk-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BreakingNews.lk",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "BreakingNews.lk-Portable-${version}.exe"
+    }
+  }
+}

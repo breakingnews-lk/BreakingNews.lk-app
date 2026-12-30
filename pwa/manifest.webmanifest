@@ -1,0 +1,19 @@
+{
+  "name": "BreakingNews.lk",
+  "short_name": "BreakingNews",
+  "description": "TRUTH MUST BE TOLD — Live Sri Lankan news hub with hourly update reminders.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0A0A",
+  "theme_color": "#E02204",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
