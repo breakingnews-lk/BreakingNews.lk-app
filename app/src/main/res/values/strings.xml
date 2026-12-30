@@ -109,4 +109,17 @@
     <string name="settings_downloads_copy">Copy</string>
     <string name="settings_downloads_share">Share</string>
     <string name="settings_downloads_not_set">Not set yet — tap Set Links after publishing your release.</string>
+
+    <string name="exe_sync_button">SYNC</string>
+    <string name="exe_next_sync_prefix">NEXT SYNC</string>
+    <string name="exe_hourly_paused">PAUSED</string>
+    <string name="exe_home">Home</string>
+    <string name="exe_forward">Forward</string>
+    <string name="exe_top">TOP</string>
+    <string name="exe_down">DOWN</string>
+    <string name="exe_notifications_toggle">Toggle hourly notifications</string>
+    <string name="exe_hourly_toggle_hint">Tap to toggle hourly auto-refresh</string>
+    <string name="exe_fullscreen_video_exit">Exit fullscreen video</string>
+    <string name="exe_offline_title">Unable to load breakingnews.lk</string>
+    <string name="exe_offline_subtitle">Check your internet connection and tap SYNC to try again.</string>
 </resources>
