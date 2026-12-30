@@ -12,7 +12,7 @@
     <string name="nav_saved">Saved</string>
     <string name="nav_live">Live Site</string>
 
-    <string name="action_sync_now">Sync now</string>
+    <string name="action_sync_now">Refresh now</string>
     <string name="action_settings">Settings</string>
     <string name="action_search">Search</string>
     <string name="action_clear_search">Clear search</string>
@@ -62,7 +62,7 @@
     <string name="settings_cached_items">Cached Stories</string>
     <string name="settings_cached_videos">Cached Videos</string>
     <string name="settings_last_sync">Last Synced</string>
-    <string name="settings_next_sync">Next Hourly Sync</string>
+    <string name="settings_next_sync">Next Refresh</string>
     <string name="settings_clear_cache">Clear Cached Feed</string>
     <string name="settings_clear_saved_note">Bookmarked stories stay saved.</string>
     <string name="settings_sync_logs">Recent Hourly Sync Log</string>
@@ -110,8 +110,8 @@
     <string name="settings_downloads_share">Share</string>
     <string name="settings_downloads_not_set">Not set yet — tap Set Links after publishing your release.</string>
 
-    <string name="exe_sync_button">SYNC</string>
-    <string name="exe_next_sync_prefix">NEXT SYNC</string>
+    <string name="exe_sync_button">REFRESH</string>
+    <string name="exe_next_sync_prefix">NEXT REFRESH</string>
     <string name="exe_hourly_paused">PAUSED</string>
     <string name="exe_home">Home</string>
     <string name="exe_forward">Forward</string>
@@ -121,5 +121,5 @@
     <string name="exe_hourly_toggle_hint">Tap to toggle hourly auto-refresh</string>
     <string name="exe_fullscreen_video_exit">Exit fullscreen video</string>
     <string name="exe_offline_title">Unable to load breakingnews.lk</string>
-    <string name="exe_offline_subtitle">Check your internet connection and tap SYNC to try again.</string>
+    <string name="exe_offline_subtitle">Check your internet connection and tap REFRESH to try again.</string>
 </resources>

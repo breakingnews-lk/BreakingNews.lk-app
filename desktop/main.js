@@ -90,7 +90,7 @@ function buildUiState() {
     countdown: formatCountdown(nextRefreshAt),
     lastSyncLabel: lastSyncAt
       ? new Date(lastSyncAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      : 'Syncing…'
+      : 'Refreshing…'
   };
 }
 
@@ -165,7 +165,7 @@ function rebuildTrayMenu() {
       }
     },
     {
-      label: 'Sync Now',
+      label: 'Refresh Now',
       click: () => performRefresh({ isAutoHourly: false })
     },
     { type: 'separator' },

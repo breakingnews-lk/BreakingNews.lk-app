@@ -375,7 +375,7 @@ fun SettingsScreen(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = if (uiState.isSyncing) "SYNCING…" else "SYNC NOW",
+                            text = if (uiState.isSyncing) "REFRESHING…" else "REFRESH NOW",
                             style = MaterialTheme.typography.labelLarge
                         )
                     }
@@ -424,7 +424,7 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "No hourly sync records yet. Tap Sync Now to run your first check.",
+                            text = "No hourly refresh records yet. Tap Refresh Now to run your first check.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(14.dp)
