@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download BreakingNews.lk — Android APK &amp; Windows EXE</title>
+  <title>Download BreakingNews.lk — Android, Chromebook, Windows, macOS &amp; Linux</title>
   <style>
     :root {
       --brand-red: #E02204;
@@ -177,6 +177,16 @@
       color: var(--pure-white);
     }
 
+    .platform-macos {
+      background: #2C2C2E;
+      color: var(--pure-white);
+    }
+
+    .platform-linux {
+      background: #B31900;
+      color: var(--pure-white);
+    }
+
     .file-meta {
       font-size: 12px;
       color: var(--muted);
@@ -316,7 +326,7 @@
     <section class="hero">
       <span class="badge">Direct Download Links</span>
       <h1>Get BreakingNews.lk</h1>
-      <p>Download the official Android app (<strong>.apk</strong>) or Windows desktop app (<strong>.exe</strong>) directly—no login or app store required.</p>
+      <p>Download the official BreakingNews.lk app for <strong>Android</strong>, <strong>Chromebook</strong>, <strong>Windows</strong>, <strong>macOS</strong>, and <strong>Linux</strong>—no login or app store required.</p>
     </section>
 
     <div id="statusBanner" class="status-banner">
@@ -332,40 +342,72 @@
     </div>
 
     <section class="grid">
-      <!-- Android APK Card -->
+      <!-- Android / Chromebook APK Card -->
       <article class="card">
         <div class="card-header">
-          <span class="platform-label platform-android">Android Phone</span>
+          <span class="platform-label platform-android">Android &amp; Chromebook</span>
           <span id="apkSize" class="file-meta">APK</span>
         </div>
         <h2>BreakingNews.lk.apk</h2>
-        <p class="desc">Native Android newsroom app with hourly live sync from breakingnews.lk, videos, saved offline stories, and the AI Image Studio.</p>
-        <a id="apkBtn" class="btn btn-red disabled" href="#" download>Download Android APK</a>
+        <p class="desc">Live breakingnews.lk app with hourly auto-refresh, fullscreen video, ChromeOS freeform window support (any ratio), and laptop shortcuts.</p>
+        <a id="apkBtn" class="btn btn-red disabled" href="#" download>Download Android / ChromeOS APK</a>
         <button id="apkCopy" class="btn btn-outline" type="button">Copy APK Link</button>
-        <div id="apkUrlBox" class="link-preview">Configure your GitHub repository or direct APK URL to enable.</div>
+        <div id="apkUrlBox" class="link-preview">Connecting to latest release…</div>
       </article>
 
       <!-- Windows EXE Card -->
       <article class="card">
         <div class="card-header">
-          <span class="platform-label platform-windows">Windows PC</span>
+          <span class="platform-label platform-windows">Windows 10 / 11</span>
           <span id="exeSize" class="file-meta">EXE</span>
         </div>
-        <h2>BreakingNews.lk-Portable.exe</h2>
-        <p class="desc">Run directly on Windows 10/11 with no setup wizard required, featuring hourly auto-refresh, system tray alerts, and persistent sign-in cookies.</p>
-        <a id="exeBtn" class="btn btn-black disabled" href="#" download>Download Windows EXE</a>
-        <button id="exeCopy" class="btn btn-outline" type="button">Copy EXE Link</button>
-        <a id="setupLink" class="secondary-link" href="#" style="display:none;" download>Need Desktop shortcuts? Download Setup Installer (.exe)</a>
-        <div id="exeUrlBox" class="link-preview">Configure your GitHub repository or direct EXE URL to enable.</div>
+        <h2>BreakingNews.lk-Setup.exe</h2>
+        <p class="desc">Recommended Windows installer with Desktop &amp; Start Menu shortcuts, hourly auto-refresh, system tray alerts, and persistent cookies.</p>
+        <a id="exeBtn" class="btn btn-black disabled" href="#" download>Download Windows Installer</a>
+        <button id="exeCopy" class="btn btn-outline" type="button">Copy Windows Link</button>
+        <a id="portableLink" class="secondary-link" href="#" style="display:none;" download>Need no-install USB version? Download Portable (.exe)</a>
+        <div id="exeUrlBox" class="link-preview">Connecting to latest release…</div>
+      </article>
+
+      <!-- macOS Card -->
+      <article class="card">
+        <div class="card-header">
+          <span class="platform-label platform-macos">macOS (All Macs)</span>
+          <span id="macSize" class="file-meta">DMG / ZIP</span>
+        </div>
+        <h2>BreakingNews.lk for Mac</h2>
+        <p class="desc">Native Apple Silicon (M1–M4) &amp; Intel Mac builds with menu bar controls, Cmd+R refresh, hourly auto-refresh, and persistent login cookies.</p>
+        <a id="macArmBtn" class="btn btn-black disabled" href="#" download>Download Apple Silicon (.dmg)</a>
+        <a id="macX64Btn" class="btn btn-outline disabled" href="#" download>Download Intel Mac (.dmg)</a>
+        <a id="macArmZip" class="secondary-link" href="#" style="display:none;" download>Apple Silicon .zip</a>
+        <a id="macX64Zip" class="secondary-link" href="#" style="display:none;" download>Intel Mac .zip</a>
+        <div id="macUrlBox" class="link-preview">Connecting to latest release…</div>
+      </article>
+
+      <!-- Linux Card -->
+      <article class="card">
+        <div class="card-header">
+          <span class="platform-label platform-linux">Linux (All Distros)</span>
+          <span id="linuxSize" class="file-meta">x64 / ARM64</span>
+        </div>
+        <h2>BreakingNews.lk for Linux</h2>
+        <p class="desc">Universal AppImage, Ubuntu/Debian/Mint (.deb), Fedora/openSUSE (.rpm), and portable (.tar.gz) builds for both PC (x64) and ARM64 / Raspberry Pi.</p>
+        <a id="linuxAppBtn" class="btn btn-red disabled" href="#" download>Download AppImage (x64)</a>
+        <a id="linuxDebBtn" class="btn btn-outline disabled" href="#" download>Download Ubuntu / Debian (.deb)</a>
+        <a id="linuxRpmLink" class="secondary-link" href="#" style="display:none;" download>Fedora / RHEL / openSUSE (.rpm x64)</a>
+        <a id="linuxTarLink" class="secondary-link" href="#" style="display:none;" download>Portable Archive (.tar.gz x64)</a>
+        <a id="linuxArmLink" class="secondary-link" href="#" style="display:none;" download>ARM64 / Raspberry Pi (.AppImage)</a>
+        <div id="linuxUrlBox" class="link-preview">Connecting to latest release…</div>
       </article>
     </section>
 
     <section class="tips">
       <h3>Quick Install Tips</h3>
       <ul>
-        <li><strong>Android (.apk):</strong> Tap <em>Download Android APK</em>, open the downloaded file, and enable <em>Allow from this source</em> if Android asks.</li>
-        <li><strong>Windows (.exe):</strong> Double-click <code>BreakingNews.lk-Portable.exe</code> to launch right away. If Windows SmartScreen appears, click <em>More info → Run anyway</em>.</li>
-        <li><strong>Self-Hosting on breakingnews.lk:</strong> Upload the two finished files to your website hosting and paste those HTTPS links inside <code>CONFIG</code> at the bottom of this page.</li>
+        <li><strong>Android &amp; Chromebook (.apk):</strong> Tap <em>Download APK</em>, open it, and allow <em>Install unknown apps</em> if prompted.</li>
+        <li><strong>Windows (.exe):</strong> Run <code>BreakingNews.lk-Setup.exe</code>. If SmartScreen appears, click <em>More info → Run anyway</em>.</li>
+        <li><strong>macOS (.dmg):</strong> Open the <code>.dmg</code> and drag BreakingNews.lk to <em>Applications</em>. First launch: right-click → <em>Open</em> (or allow in <em>System Settings → Privacy &amp; Security → Open Anyway</em>).</li>
+        <li><strong>Linux:</strong> For <code>.AppImage</code>, enable <em>Allow executing as program</em> (<code>chmod +x</code>) and launch. For <code>.deb</code>, run <code>sudo apt install ./BreakingNews.lk-linux-*.deb</code>. For <code>.rpm</code>, run <code>sudo dnf install ./BreakingNews.lk-linux-*.rpm</code>.</li>
       </ul>
     </section>
   </main>
@@ -381,10 +423,10 @@
      * If you host this page on breakingnews.lk instead, fill in EITHER githubRepo OR direct URLs below.
      */
     const CONFIG = {
-      githubRepo: "",        // Example: "yourusername/breakingnews-lk"
-      customApkUrl: "",      // Example: "https://breakingnews.lk/downloads/BreakingNews.lk.apk"
-      customExeUrl: "",      // Example: "https://breakingnews.lk/downloads/BreakingNews.lk-Portable.exe"
-      customSetupUrl: ""     // Optional full Windows Setup installer URL
+      githubRepo: "breakingnews-lk/BreakingNews.lk-app",
+      customApkUrl: "",
+      customExeUrl: "",
+      customSetupUrl: ""
     };
 
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -426,45 +468,18 @@
       };
     }
 
-    function activateLinks({ apkUrl, exeUrl, setupUrl, apkSizeText, exeSizeText, statusHtml, isOk, fallbackUrl }) {
-      const banner = document.getElementById("statusBanner");
-      banner.innerHTML = statusHtml;
-      banner.className = "status-banner" + (isOk ? " ok" : "");
-
-      const apkBtn = document.getElementById("apkBtn");
-      const apkBox = document.getElementById("apkUrlBox");
-      if (apkUrl) {
-        apkBtn.href = apkUrl;
-        apkBtn.classList.remove("disabled");
-        apkBox.textContent = apkUrl;
-        wireCopy("apkCopy", apkUrl);
-      } else if (fallbackUrl) {
-        apkBtn.href = fallbackUrl;
-        apkBtn.classList.remove("disabled");
-        apkBtn.removeAttribute("download");
-        apkBtn.target = "_blank";
-      }
-      if (apkSizeText) document.getElementById("apkSize").textContent = apkSizeText;
-
-      const exeBtn = document.getElementById("exeBtn");
-      const exeBox = document.getElementById("exeUrlBox");
-      if (exeUrl) {
-        exeBtn.href = exeUrl;
-        exeBtn.classList.remove("disabled");
-        exeBox.textContent = exeUrl;
-        wireCopy("exeCopy", exeUrl);
-      } else if (fallbackUrl) {
-        exeBtn.href = fallbackUrl;
-        exeBtn.classList.remove("disabled");
-        exeBtn.removeAttribute("download");
-        exeBtn.target = "_blank";
-      }
-      if (exeSizeText) document.getElementById("exeSize").textContent = exeSizeText;
-
-      if (setupUrl) {
-        const setupEl = document.getElementById("setupLink");
-        setupEl.href = setupUrl;
-        setupEl.style.display = "inline-block";
+    function setLink(id, url, fallbackUrl) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (url) {
+        el.href = url;
+        el.classList.remove("disabled");
+        el.style.display = el.classList.contains("secondary-link") ? "inline-block" : "";
+      } else if (fallbackUrl && !el.classList.contains("secondary-link")) {
+        el.href = fallbackUrl;
+        el.classList.remove("disabled");
+        el.removeAttribute("download");
+        el.target = "_blank";
       }
     }
 
@@ -472,56 +487,91 @@
       const base = `https://github.com/${repo}/releases/latest/download`;
       const releasesPage = `https://github.com/${repo}/releases`;
       const actionsPage = `https://github.com/${repo}/actions`;
-      const apkUrl = `${base}/BreakingNews.lk.apk`;
-      const exeUrl = `${base}/BreakingNews.lk-Portable.exe`;
-      const setupUrl = `${base}/BreakingNews.lk-Setup.exe`;
+      const apkFallback = `${base}/BreakingNews.lk.apk`;
+      const setupFallback = `${base}/BreakingNews.lk-Setup.exe`;
+      const banner = document.getElementById("statusBanner");
 
       try {
         const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
         if (!res.ok) throw new Error("Release not published yet");
         const data = await res.json();
         const assets = Array.isArray(data.assets) ? data.assets : [];
-        const apkAsset = assets.find((a) => a.name === "BreakingNews.lk.apk");
-        const exeAsset = assets.find((a) => a.name === "BreakingNews.lk-Portable.exe");
-        const setupAsset = assets.find((a) => a.name === "BreakingNews.lk-Setup.exe");
-        const published = data.published_at ? new Date(data.published_at).toLocaleDateString() : "";
+        const byName = (name) => assets.find((a) => a.name === name);
 
-        activateLinks({
-          apkUrl: apkAsset ? apkAsset.browser_download_url : "",
-          exeUrl: exeAsset ? exeAsset.browser_download_url : "",
-          setupUrl: setupAsset ? setupAsset.browser_download_url : "",
-          apkSizeText: apkAsset ? `APK • ${formatMB(apkAsset.size)}` : "Building…",
-          exeSizeText: exeAsset ? `EXE • ${formatMB(exeAsset.size)}` : "Building…",
-          statusHtml: `<strong>Live &amp; Ready!</strong> Release files found${published ? " (updated " + published + ")" : ""}. <a href="${releasesPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">Open Releases page</a>`,
-          isOk: true,
-          fallbackUrl: releasesPage
-        });
+        const apk = byName("BreakingNews.lk.apk");
+        const setup = byName("BreakingNews.lk-Setup.exe");
+        const portable = byName("BreakingNews.lk-Portable.exe");
+        const macArmDmg = byName("BreakingNews.lk-mac-arm64.dmg");
+        const macX64Dmg = byName("BreakingNews.lk-mac-x64.dmg");
+        const macArmZip = byName("BreakingNews.lk-mac-arm64.zip");
+        const macX64Zip = byName("BreakingNews.lk-mac-x64.zip");
+        const linuxApp = byName("BreakingNews.lk-linux-x64.AppImage");
+        const linuxDeb = byName("BreakingNews.lk-linux-x64.deb");
+        const linuxRpm = byName("BreakingNews.lk-linux-x64.rpm");
+        const linuxTar = byName("BreakingNews.lk-linux-x64.tar.gz");
+        const linuxArmApp = byName("BreakingNews.lk-linux-arm64.AppImage");
+
+        const published = data.published_at ? new Date(data.published_at).toLocaleDateString() : "";
+        banner.innerHTML = `<strong>Live &amp; Ready!</strong> Release files found${published ? " (updated " + published + ")" : ""}. <a href="${releasesPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">View all files on Releases page</a>`;
+        banner.className = "status-banner ok";
+
+        setLink("apkBtn", apk?.browser_download_url, releasesPage);
+        document.getElementById("apkUrlBox").textContent = apk?.browser_download_url || apkFallback;
+        document.getElementById("apkSize").textContent = apk ? `APK • ${formatMB(apk.size)}` : "APK";
+        wireCopy("apkCopy", apk?.browser_download_url || apkFallback);
+
+        const winPrimary = setup || portable;
+        setLink("exeBtn", winPrimary?.browser_download_url, releasesPage);
+        document.getElementById("exeUrlBox").textContent = winPrimary?.browser_download_url || setupFallback;
+        document.getElementById("exeSize").textContent = winPrimary ? `EXE • ${formatMB(winPrimary.size)}` : "EXE";
+        wireCopy("exeCopy", winPrimary?.browser_download_url || setupFallback);
+        if (setup && portable) setLink("portableLink", portable.browser_download_url);
+
+        setLink("macArmBtn", macArmDmg?.browser_download_url, releasesPage);
+        setLink("macX64Btn", macX64Dmg?.browser_download_url, releasesPage);
+        if (macArmZip) setLink("macArmZip", macArmZip.browser_download_url);
+        if (macX64Zip) setLink("macX64Zip", macX64Zip.browser_download_url);
+        document.getElementById("macUrlBox").textContent = macArmDmg?.browser_download_url || `${base}/BreakingNews.lk-mac-arm64.dmg`;
+        document.getElementById("macSize").textContent = macArmDmg ? `DMG • ${formatMB(macArmDmg.size)}` : "Building on next push";
+
+        setLink("linuxAppBtn", linuxApp?.browser_download_url, releasesPage);
+        setLink("linuxDebBtn", linuxDeb?.browser_download_url, releasesPage);
+        if (linuxRpm) setLink("linuxRpmLink", linuxRpm.browser_download_url);
+        if (linuxTar) setLink("linuxTarLink", linuxTar.browser_download_url);
+        if (linuxArmApp) setLink("linuxArmLink", linuxArmApp.browser_download_url);
+        document.getElementById("linuxUrlBox").textContent = linuxApp?.browser_download_url || `${base}/BreakingNews.lk-linux-x64.AppImage`;
+        document.getElementById("linuxSize").textContent = linuxApp ? `AppImage • ${formatMB(linuxApp.size)}` : "Building on next push";
       } catch {
-        activateLinks({
-          apkUrl: "",
-          exeUrl: "",
-          setupUrl: "",
-          statusHtml: `<strong>Waiting for first build:</strong> Open <a href="${actionsPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">GitHub Actions for ${repo}</a> and let <em>Build &amp; Publish BreakingNews.lk</em> finish (~3 minutes). Once it turns green, refresh this page to download.`,
-          isOk: false,
-          fallbackUrl: actionsPage
-        });
-        document.getElementById("apkUrlBox").textContent = "Will become live after build: " + apkUrl;
-        document.getElementById("exeUrlBox").textContent = "Will become live after build: " + exeUrl;
-        wireCopy("apkCopy", apkUrl);
-        wireCopy("exeCopy", exeUrl);
+        banner.innerHTML = `<strong>Waiting for build:</strong> Open <a href="${actionsPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">GitHub Actions for ${repo}</a> and wait for all platform jobs to turn green.`;
+        banner.className = "status-banner";
+        setLink("apkBtn", "", actionsPage);
+        setLink("exeBtn", "", actionsPage);
+        setLink("macArmBtn", "", actionsPage);
+        setLink("macX64Btn", "", actionsPage);
+        setLink("linuxAppBtn", "", actionsPage);
+        setLink("linuxDebBtn", "", actionsPage);
+        wireCopy("apkCopy", apkFallback);
+        wireCopy("exeCopy", setupFallback);
       }
     }
 
     (async function init() {
       // Custom self-hosted URLs take top priority
       if (CONFIG.customApkUrl || CONFIG.customExeUrl) {
-        activateLinks({
-          apkUrl: CONFIG.customApkUrl,
-          exeUrl: CONFIG.customExeUrl,
-          setupUrl: CONFIG.customSetupUrl,
-          statusHtml: "<strong>Ready:</strong> Direct download links are active.",
-          isOk: true
-        });
+        const banner = document.getElementById("statusBanner");
+        banner.innerHTML = "<strong>Ready:</strong> Direct download links are active.";
+        banner.className = "status-banner ok";
+        setLink("apkBtn", CONFIG.customApkUrl);
+        if (CONFIG.customApkUrl) {
+          document.getElementById("apkUrlBox").textContent = CONFIG.customApkUrl;
+          wireCopy("apkCopy", CONFIG.customApkUrl);
+        }
+        setLink("exeBtn", CONFIG.customSetupUrl || CONFIG.customExeUrl);
+        if (CONFIG.customSetupUrl || CONFIG.customExeUrl) {
+          const url = CONFIG.customSetupUrl || CONFIG.customExeUrl;
+          document.getElementById("exeUrlBox").textContent = url;
+          wireCopy("exeCopy", url);
+        }
         return;
       }
 

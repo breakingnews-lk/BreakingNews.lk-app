@@ -60,6 +60,76 @@ function getAppIcon() {
   return nativeImage.createFromPath(target);
 }
 
+function getTrayIcon() {
+  const icon = getAppIcon();
+  if (process.platform === 'darwin') {
+    return icon.resize({ width: 18, height: 18 });
+  }
+  return icon;
+}
+
+function setupAppMenu() {
+  if (process.platform !== 'darwin') return;
+  const menu = Menu.buildFromTemplate([
+    {
+      label: app.name,
+      submenu: [
+        { role: 'about' },
+        { type: 'separator' },
+        {
+          label: 'Refresh Now',
+          accelerator: 'Cmd+R',
+          click: () => performRefresh({ isAutoHourly: false })
+        },
+        { type: 'separator' },
+        { role: 'hide' },
+        { role: 'hideOthers' },
+        { role: 'unhide' },
+        { type: 'separator' },
+        {
+          label: 'Quit BreakingNews.lk',
+          accelerator: 'Cmd+Q',
+          click: () => {
+            isQuitting = true;
+            app.quit();
+          }
+        }
+      ]
+    },
+    {
+      label: 'Edit',
+      submenu: [
+        { role: 'undo' },
+        { role: 'redo' },
+        { type: 'separator' },
+        { role: 'cut' },
+        { role: 'copy' },
+        { role: 'paste' },
+        { role: 'selectAll' }
+      ]
+    },
+    {
+      label: 'View',
+      submenu: [
+        { role: 'resetZoom' },
+        { role: 'zoomIn' },
+        { role: 'zoomOut' },
+        { type: 'separator' },
+        { role: 'togglefullscreen' }
+      ]
+    },
+    {
+      label: 'Window',
+      submenu: [
+        { role: 'minimize' },
+        { role: 'zoom' },
+        { role: 'close' }
+      ]
+    }
+  ]);
+  Menu.setApplicationMenu(menu);
+}
+
 function isBreakingNewsHost(rawUrl) {
   try {
     const parsed = new URL(rawUrl);
@@ -67,6 +137,93 @@ function isBreakingNewsHost(rawUrl) {
   } catch (_) {
     return false;
   }
+}
+
+function buildCleanUserAgent(rawUa) {
+  if (!rawUa) return '';
+  return rawUa
+    .replace(/\sElectron\/[^\s]+/gi, '')
+    .replace(/\sbreakingnews-lk-desktop\/[^\s]+/gi, '')
+    .trim();
+}
+
+function escapeHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showLoadErrorPage(wc, title, detail) {
+  if (!wc || wc.isDestroyed()) return;
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BreakingNews.lk — Connection Issue</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0A0A0A;
+    color: #FFFFFF;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    max-width: 460px;
+    width: 100%;
+    background: #161616;
+    border: 2px solid #E02204;
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: #E02204;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 21px; margin-bottom: 10px; }
+  p { color: #CFCFCF; font-size: 14px; line-height: 1.5; margin-bottom: 20px; word-break: break-word; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .primary { background: #E02204; color: #FFFFFF; }
+  .secondary { background: #262626; color: #FFFFFF; border: 1px solid #3D3D3D; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">BREAKINGNEWS.LK</div>
+    <h1>${escapeHtml(title)}</h1>
+    <p>${escapeHtml(detail)}</p>
+    <div class="actions">
+      <button class="primary" onclick="window.location.href='${SITE_URL}'">Try Again</button>
+    </div>
+    <p style="margin-top:14px;margin-bottom:0;font-size:12px;color:#999;">Tip: you can also click &#8599; at the top right to open breakingnews.lk in your browser.</p>
+  </div>
+</body>
+</html>`;
+  wc.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`).catch(() => {});
 }
 
 function formatCountdown(targetMs) {
@@ -207,6 +364,18 @@ function rebuildTrayMenu() {
       click: () => shell.openExternal(siteView ? siteView.webContents.getURL() || SITE_URL : SITE_URL)
     },
     {
+      label: 'Reset Cache & Reload',
+      click: async () => {
+        if (!siteView || siteView.webContents.isDestroyed()) return;
+        try {
+          await siteView.webContents.session.clearCache();
+          await siteView.webContents.session.clearStorageData({ storages: ['serviceworkers', 'cachestorage'] });
+        } catch (_) {}
+        nextRefreshAt = Date.now() + HOUR_MS;
+        siteView.webContents.loadURL(SITE_URL).catch(() => {});
+      }
+    },
+    {
       label: 'Quit BreakingNews.lk',
       click: () => {
         isQuitting = true;
@@ -251,11 +420,17 @@ function createWindow() {
       spellcheck: false
     }
   });
+  siteView.setBackgroundColor('#0A0A0A');
 
   mainWindow.contentView.addChildView(siteView);
   layoutSiteView();
 
   const wc = siteView.webContents;
+  const cleanUa = buildCleanUserAgent(wc.getUserAgent());
+  if (cleanUa) {
+    wc.setUserAgent(cleanUa);
+    persistentSession.setUserAgent(cleanUa);
+  }
 
   wc.setWindowOpenHandler(({ url }) => {
     if (isBreakingNewsHost(url)) {
@@ -296,6 +471,31 @@ function createWindow() {
   wc.on('did-navigate', () => pushUiState());
   wc.on('did-navigate-in-page', () => pushUiState());
 
+  wc.on('did-fail-load', (_event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+    // Ignore benign ERR_ABORTED (-3) caused by redirects or clicking another link
+    if (!isMainFrame || errorCode === -3) return;
+    if (String(validatedURL || '').startsWith('data:text/html')) return;
+    isLoading = false;
+    pushUiState();
+    showLoadErrorPage(
+      wc,
+      'Could not load breakingnews.lk',
+      `Please check your internet connection or firewall and click Try Again. (${errorDescription || 'Network error'} / code ${errorCode})`
+    );
+  });
+
+  wc.on('render-process-gone', (_event, details) => {
+    isLoading = false;
+    pushUiState();
+    if (details && details.reason !== 'clean-exit') {
+      showLoadErrorPage(
+        wc,
+        'Page stopped unexpectedly',
+        `The viewer process exited (${details.reason}). Click Try Again to reload breakingnews.lk.`
+      );
+    }
+  });
+
   wc.on('enter-html-full-screen', () => {
     if (!mainWindow || mainWindow.isDestroyed()) return;
     const [w, h] = mainWindow.getContentSize();
@@ -308,22 +508,36 @@ function createWindow() {
 
   wc.on('before-input-event', (event, input) => {
     if (input.type !== 'keyDown') return;
-    if (input.key === 'F5' || (input.control && input.key.toLowerCase() === 'r')) {
+    const mod = input.control || input.meta;
+    if (input.key === 'F5' || (mod && input.key.toLowerCase() === 'r')) {
       event.preventDefault();
       performRefresh();
-    } else if (input.alt && input.key === 'ArrowLeft' && wc.navigationHistory.canGoBack()) {
+    } else if (((input.alt && input.key === 'ArrowLeft') || (input.meta && input.key === '[')) && wc.navigationHistory.canGoBack()) {
       event.preventDefault();
       wc.navigationHistory.goBack();
-    } else if (input.alt && input.key === 'ArrowRight' && wc.navigationHistory.canGoForward()) {
+    } else if (((input.alt && input.key === 'ArrowRight') || (input.meta && input.key === ']')) && wc.navigationHistory.canGoForward()) {
       event.preventDefault();
       wc.navigationHistory.goForward();
-    } else if (input.control && input.key === 'Home') {
+    } else if (mod && (input.key === 'Home' || (process.platform === 'darwin' && input.key === 'ArrowUp'))) {
       event.preventDefault();
       wc.executeJavaScript('window.scrollTo({ top: 0, behavior: "smooth" });').catch(() => {});
     }
   });
 
-  wc.loadURL(SITE_URL);
+  wc.loadURL(SITE_URL).catch(() => {});
+
+  const scheduleRelayout = () => {
+    layoutSiteView();
+    setTimeout(layoutSiteView, 60);
+  };
+
+  mainWindow.on('ready-to-show', scheduleRelayout);
+  mainWindow.on('show', scheduleRelayout);
+  mainWindow.on('maximize', scheduleRelayout);
+  mainWindow.on('unmaximize', scheduleRelayout);
+  mainWindow.on('restore', scheduleRelayout);
+  mainWindow.on('enter-full-screen', scheduleRelayout);
+  mainWindow.on('leave-full-screen', scheduleRelayout);
 
   mainWindow.on('resize', () => {
     layoutSiteView();
@@ -343,14 +557,22 @@ function createWindow() {
   });
 
   try {
-    tray = new Tray(getAppIcon());
-    tray.setToolTip('BreakingNews.lk — Hourly Auto-Sync');
+    tray = new Tray(getTrayIcon());
+    tray.setToolTip('BreakingNews.lk — Hourly Auto-Refresh');
     tray.on('double-click', () => {
       if (mainWindow) {
         mainWindow.show();
         mainWindow.focus();
       }
     });
+    if (process.platform === 'darwin') {
+      tray.on('click', () => {
+        if (mainWindow) {
+          mainWindow.show();
+          mainWindow.focus();
+        }
+      });
+    }
     rebuildTrayMenu();
   } catch (_) {}
 
@@ -435,7 +657,10 @@ if (!gotLock) {
   });
 
   app.whenReady().then(() => {
-    app.setAppUserModelId('lk.breakingnews.desktop');
+    if (process.platform === 'win32') {
+      app.setAppUserModelId('lk.breakingnews.desktop');
+    }
+    setupAppMenu();
     createWindow();
 
     app.on('activate', () => {

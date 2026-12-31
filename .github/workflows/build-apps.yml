@@ -1,4 +1,4 @@
-name: Build & Publish BreakingNews.lk (.exe & .apk)
+name: Build & Publish BreakingNews.lk (All Platforms)
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-windows-exe:
-    name: Build Windows Desktop (.exe)
+    name: Build Windows (.exe)
     runs-on: windows-latest
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -60,8 +60,116 @@ jobs:
           path: release-win/*.exe
           if-no-files-found: error
 
+  build-macos-dmg:
+    name: Build macOS (Apple Silicon & Intel)
+    runs-on: macos-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build macOS DMG & ZIP (arm64 + x64)
+        working-directory: desktop
+        run: npm run dist:mac
+
+      - name: Prepare fixed-name macOS release files
+        run: |
+          mkdir -p release-mac
+          ls -lh desktop/dist/
+          for f in desktop/dist/*.dmg desktop/dist/*.zip; do
+            [ -f "$f" ] || continue
+            base=$(basename "$f")
+            case "$base" in
+              *blockmap*) continue ;;
+              *arm64*.dmg) cp "$f" release-mac/BreakingNews.lk-mac-arm64.dmg ;;
+              *arm64*.zip) cp "$f" release-mac/BreakingNews.lk-mac-arm64.zip ;;
+              *x64*.dmg|*amd64*.dmg) cp "$f" release-mac/BreakingNews.lk-mac-x64.dmg ;;
+              *x64*.zip|*amd64*.zip) cp "$f" release-mac/BreakingNews.lk-mac-x64.zip ;;
+            esac
+          done
+          ls -lh release-mac/
+          test "$(ls -1 release-mac/ | wc -l)" -gt 0
+
+      - name: Upload macOS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BreakingNews.lk-macOS
+          path: release-mac/*
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux (All Distros x64 & ARM64)
+    runs-on: ubuntu-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install RPM packaging tool
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y rpm
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build Linux AppImage, DEB & tar.gz (x64 + arm64)
+        working-directory: desktop
+        run: npx electron-builder --linux AppImage deb tar.gz --x64 --arm64
+
+      - name: Build Linux RPM (x64 + arm64)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --linux rpm --x64 --arm64
+
+      - name: Prepare fixed-name Linux release files
+        run: |
+          mkdir -p release-linux
+          ls -lh desktop/dist/
+          for f in desktop/dist/*; do
+            [ -f "$f" ] || continue
+            base=$(basename "$f")
+            case "$base" in
+              *blockmap*|*.yml) continue ;;
+              *arm64*.AppImage|*aarch64*.AppImage) cp "$f" release-linux/BreakingNews.lk-linux-arm64.AppImage ;;
+              *.AppImage) cp "$f" release-linux/BreakingNews.lk-linux-x64.AppImage ;;
+              *arm64*.deb|*aarch64*.deb) cp "$f" release-linux/BreakingNews.lk-linux-arm64.deb ;;
+              *.deb) cp "$f" release-linux/BreakingNews.lk-linux-x64.deb ;;
+              *arm64*.rpm|*aarch64*.rpm) cp "$f" release-linux/BreakingNews.lk-linux-arm64.rpm ;;
+              *.rpm) cp "$f" release-linux/BreakingNews.lk-linux-x64.rpm ;;
+              *arm64*.tar.gz|*aarch64*.tar.gz) cp "$f" release-linux/BreakingNews.lk-linux-arm64.tar.gz ;;
+              *.tar.gz) cp "$f" release-linux/BreakingNews.lk-linux-x64.tar.gz ;;
+            esac
+          done
+          ls -lh release-linux/
+          test "$(ls -1 release-linux/ | wc -l)" -gt 0
+
+      - name: Upload Linux Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BreakingNews.lk-Linux
+          path: release-linux/*
+          if-no-files-found: error
+
   build-android-apk:
-    name: Build Android App (.apk)
+    name: Build Android & Chromebook (.apk)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -103,8 +211,8 @@ jobs:
   publish-release:
     name: Publish Permanent Download Links
     runs-on: ubuntu-latest
-    needs: [ build-windows-exe, build-android-apk ]
-    if: always() && (needs.build-windows-exe.result == 'success' || needs.build-android-apk.result == 'success')
+    needs: [ build-windows-exe, build-macos-dmg, build-linux, build-android-apk ]
+    if: always() && (needs.build-windows-exe.result == 'success' || needs.build-macos-dmg.result == 'success' || needs.build-linux.result == 'success' || needs.build-android-apk.result == 'success')
     steps:
       - name: Prepare release folder
         run: mkdir -p release-assets
@@ -125,6 +233,22 @@ jobs:
           name: BreakingNews.lk-Windows-EXE
           path: release-assets
 
+      - name: Download macOS artifact
+        if: needs.build-macos-dmg.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: BreakingNews.lk-macOS
+          path: release-assets
+
+      - name: Download Linux artifact
+        if: needs.build-linux.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: BreakingNews.lk-Linux
+          path: release-assets
+
       - name: List final release assets
         run: ls -lh release-assets/
 
@@ -132,25 +256,52 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: BreakingNews.lk — Latest Downloads (APK & EXE)
+          name: BreakingNews.lk — Latest Downloads (All Platforms)
           make_latest: "true"
           draft: false
           prerelease: false
           fail_on_unmatched_files: false
           body: |
-            ## Direct Download Links (No login required)
+            ## Direct Download Links (Always up to date — no login required)
 
-            - **Android Phone (APK):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk.apk
-            - **Windows PC Portable (EXE):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Portable.exe
-            - **Windows Setup Installer (EXE):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Setup.exe
+            ### Android & Chromebook
+            - **APK (Phones, Tablets & Chromebooks):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk.apk
+
+            ### Windows 10 / 11
+            - **Installer (Recommended):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Setup.exe
+            - **Portable (No install):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Portable.exe
+
+            ### macOS (Apple Silicon M1–M4 & Intel)
+            - **Apple Silicon (M1/M2/M3/M4) DMG:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-arm64.dmg
+            - **Apple Silicon (M1/M2/M3/M4) ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-arm64.zip
+            - **Intel Mac DMG:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-x64.dmg
+            - **Intel Mac ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-x64.zip
+
+            ### Linux (x64 — Ubuntu, Debian, Mint, Fedora, Arch, openSUSE, etc.)
+            - **Universal AppImage:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.AppImage
+            - **Debian / Ubuntu / Mint (.deb):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.deb
+            - **Fedora / RHEL / openSUSE (.rpm):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.rpm
+            - **Portable Archive (.tar.gz):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.tar.gz
+
+            ### Linux (ARM64 — Raspberry Pi OS 64-bit & ARM Laptops)
+            - **Universal AppImage (ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.AppImage
+            - **Debian / Ubuntu / Pi OS (.deb ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.deb
+            - **Fedora / RHEL (.rpm ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.rpm
+            - **Portable Archive (.tar.gz ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.tar.gz
 
             ### Build Status
-            - Windows EXE job: **${{ needs.build-windows-exe.result }}**
-            - Android APK job: **${{ needs.build-android-apk.result }}**
+            - Android / Chromebook APK: **${{ needs.build-android-apk.result }}**
+            - Windows EXE: **${{ needs.build-windows-exe.result }}**
+            - macOS DMG/ZIP: **${{ needs.build-macos-dmg.result }}**
+            - Linux (All Distros): **${{ needs.build-linux.result }}**
 
             ### Quick Install Tips
-            - **Android:** Tap the `.apk` link on your phone, open the downloaded file, and allow "Install unknown apps" if prompted.
-            - **Windows:** Double-click `BreakingNews.lk-Portable.exe` to run immediately (or run `BreakingNews.lk-Setup.exe` for Desktop & Start Menu shortcuts). If Windows SmartScreen appears, click **More info → Run anyway**.
+            - **Android / Chromebook:** Tap the `.apk` link, open it, and allow installing unknown apps if prompted.
+            - **Windows:** Run `BreakingNews.lk-Setup.exe` (if SmartScreen appears, click **More info → Run anyway**).
+            - **macOS:** Open the `.dmg` and drag **BreakingNews.lk** to **Applications**. First launch on unsigned apps: right-click → **Open** (or allow in **System Settings → Privacy & Security → Open Anyway**).
+            - **Linux:**
+              - `.AppImage`: Right-click → **Properties → Permissions → Allow executing as program** (or `chmod +x BreakingNews.lk-*.AppImage`), then run. *(Add `--no-sandbox` if Ubuntu 24.04+ prompts.)*
+              - `.deb`: `sudo apt install ./BreakingNews.lk-linux-*.deb`
+              - `.rpm`: `sudo dnf install ./BreakingNews.lk-linux-*.rpm`
           files: |
-            release-assets/*.apk
-            release-assets/*.exe
+            release-assets/*

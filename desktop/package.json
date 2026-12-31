@@ -1,7 +1,7 @@
 {
   "name": "breakingnews-lk-desktop",
   "version": "1.0.0",
-  "description": "BreakingNews.lk desktop application with red, white, and black identity, persistent cookies, system tray, and hourly automatic updates.",
+  "description": "BreakingNews.lk desktop application for Windows, macOS, and Linux with persistent cookies, system tray, and hourly automatic refresh.",
   "main": "main.js",
   "author": "BreakingNews.lk",
   "license": "MIT",
@@ -9,7 +9,9 @@
     "start": "electron .",
     "dist:win": "electron-builder --win nsis portable",
     "dist:installer": "electron-builder --win nsis",
-    "dist:portable": "electron-builder --win portable"
+    "dist:portable": "electron-builder --win portable",
+    "dist:mac": "electron-builder --mac dmg zip --arm64 --x64",
+    "dist:linux": "electron-builder --linux AppImage deb rpm tar.gz --x64 --arm64"
   },
   "devDependencies": {
     "electron": "33.2.1",
@@ -55,6 +57,59 @@
     },
     "portable": {
       "artifactName": "BreakingNews.lk-Portable-${version}.exe"
+    },
+    "mac": {
+      "category": "public.app-category.news",
+      "icon": "assets/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64", "x64"]
+        }
+      ],
+      "artifactName": "BreakingNews.lk-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "BreakingNews.lk",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "category": "Network;News",
+      "icon": "assets/icon.png",
+      "maintainer": "BreakingNews.lk <info@breakingnews.lk>",
+      "synopsis": "BreakingNews.lk live news desktop app",
+      "executableName": "breakingnews-lk",
+      "desktop": {
+        "Name": "BreakingNews.lk",
+        "Comment": "BreakingNews.lk live news desktop app",
+        "Categories": "Network;News;"
+      },
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "rpm",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "tar.gz",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "artifactName": "BreakingNews.lk-linux-${arch}.${ext}"
     }
   }
 }
