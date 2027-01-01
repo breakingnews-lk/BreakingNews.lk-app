@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('breakingNewsDesktop', {
   toggleAlwaysOnTop: () => ipcRenderer.send('bn:toggle-top'),
   toggleHourlyRefresh: () => ipcRenderer.send('bn:toggle-hourly'),
   toggleNotifications: () => ipcRenderer.send('bn:toggle-notifications'),
+  setLanguage: (lang) => ipcRenderer.send('bn:set-lang', lang),
   onStateChange: (callback) => {
     ipcRenderer.on('bn:state', (_event, payload) => callback(payload));
   }

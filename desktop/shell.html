@@ -110,6 +110,22 @@
       background: #C41D02;
     }
 
+    select.lang-select {
+      background: var(--brand-surface);
+      color: var(--brand-white);
+      border: 1px solid var(--brand-border);
+      border-radius: 6px;
+      height: 34px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    select.lang-select:hover {
+      border-color: var(--brand-red);
+    }
+
     .spacer {
       flex: 1;
     }
@@ -201,6 +217,11 @@
     </div>
 
     <div class="btn-group">
+      <select id="langSelect" class="lang-select" title="Translate BreakingNews.lk">
+        <option value="si">සිංහල</option>
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+      </select>
       <button id="notifBtn" title="Toggle Desktop Notifications">&#128276;</button>
       <button id="pinBtn" title="Toggle Always on Top">&#128204;</button>
       <button id="extBtn" title="Open in Default Browser">&#8599;</button>
@@ -224,6 +245,7 @@
     const notifBtn = document.getElementById('notifBtn');
     const pinBtn = document.getElementById('pinBtn');
     const extBtn = document.getElementById('extBtn');
+    const langSelect = document.getElementById('langSelect');
     const progressBar = document.getElementById('progressBar');
 
     function applyState(state) {
@@ -232,6 +254,9 @@
       progressBar.classList.toggle('loading', Boolean(state.isLoading));
       pinBtn.classList.toggle('active', Boolean(state.alwaysOnTop));
       notifBtn.classList.toggle('active', Boolean(state.notificationsEnabled));
+      if (state.selectedLang && langSelect.value !== state.selectedLang) {
+        langSelect.value = state.selectedLang;
+      }
       syncDot.classList.toggle('paused', !state.hourlyRefreshEnabled);
       syncText.textContent = state.hourlyRefreshEnabled
         ? `NEXT REFRESH ${state.countdown}`
@@ -252,6 +277,7 @@
     notifBtn.addEventListener('click', () => api.toggleNotifications());
     pinBtn.addEventListener('click', () => api.toggleAlwaysOnTop());
     extBtn.addEventListener('click', () => api.openExternal());
+    langSelect.addEventListener('change', () => api.setLanguage(langSelect.value));
 
     api.onStateChange(applyState);
     api.getState().then(applyState);

@@ -54,8 +54,11 @@ import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -109,6 +112,65 @@ private fun isBreakingNewsHost(rawUrl: String): Boolean {
     }
 }
 
+private val TRANSLATE_GOOGLE_HOST_REGEX = Regex("^translate\\.google(\\.[a-z]{2,3}){1,2}$")
+
+private fun isInAppAllowedHost(rawUrl: String): Boolean {
+    return try {
+        val host = Uri.parse(rawUrl).host?.lowercase().orEmpty()
+        host == "breakingnews.lk" ||
+            host.endsWith(".breakingnews.lk") ||
+            TRANSLATE_GOOGLE_HOST_REGEX.matches(host) ||
+            host.endsWith(".translate.google.com") ||
+            host.endsWith(".translate.goog") ||
+            host == "translate.googleapis.com" ||
+            host == "translate-pa.googleapis.com" ||
+            host == "gtranslate.io" ||
+            host.endsWith(".gtranslate.io") ||
+            host == "gtranslate.net" ||
+            host.endsWith(".gtranslate.net") ||
+            host == "weglot.com" ||
+            host.endsWith(".weglot.com")
+    } catch (_: Exception) {
+        false
+    }
+}
+
+private fun buildTranslatedUrl(currentUrl: String, targetLang: String, fallbackHomeUrl: String): String {
+    val base = if (currentUrl.startsWith("https://") || currentUrl.startsWith("http://")) {
+        currentUrl
+    } else {
+        fallbackHomeUrl
+    }
+    return try {
+        val parsed = Uri.parse(base)
+        val path = parsed.encodedPath.orEmpty().ifEmpty { "/" }
+        val keptParams = mutableListOf<String>()
+        parsed.queryParameterNames.forEach { key ->
+            if (!key.startsWith("_x_tr_")) {
+                parsed.getQueryParameters(key).forEach { value ->
+                    keptParams.add("${Uri.encode(key)}=${Uri.encode(value)}")
+                }
+            }
+        }
+        if (targetLang == "si") {
+            val query = if (keptParams.isNotEmpty()) "?${keptParams.joinToString("&")}" else ""
+            "https://breakingnews.lk$path$query"
+        } else {
+            keptParams.add("_x_tr_sl=si")
+            keptParams.add("_x_tr_tl=$targetLang")
+            keptParams.add("_x_tr_hl=$targetLang")
+            keptParams.add("_x_tr_pto=wapp")
+            "https://breakingnews-lk.translate.goog$path?${keptParams.joinToString("&")}"
+        }
+    } catch (_: Exception) {
+        if (targetLang == "si") {
+            fallbackHomeUrl
+        } else {
+            "https://breakingnews-lk.translate.goog/?_x_tr_sl=si&_x_tr_tl=$targetLang&_x_tr_hl=$targetLang&_x_tr_pto=wapp"
+        }
+    }
+}
+
 private fun formatCountdown(remainingMs: Long): String {
     val totalSec = (remainingMs.coerceAtLeast(0L) / 1000L)
     val mins = totalSec / 60L
@@ -135,6 +197,7 @@ fun LiveWebScreen(
     var isLoading by remember { mutableStateOf(true) }
     var hasLoadError by remember { mutableStateOf(false) }
     var currentUrl by remember { mutableStateOf(initialUrl) }
+    var selectedLang by remember { mutableStateOf("si") }
     var canGoBack by remember { mutableStateOf(false) }
     var canGoForward by remember { mutableStateOf(false) }
     var notifiedVerified by remember { mutableStateOf(false) }
@@ -144,6 +207,16 @@ fun LiveWebScreen(
     // Fullscreen HTML5 video state matching Electron's enter/leave-html-full-screen
     var fullscreenView by remember { mutableStateOf<View?>(null) }
     var fullscreenCallback by remember { mutableStateOf<WebChromeClient.CustomViewCallback?>(null) }
+
+    val applyTranslation: (String) -> Unit = { lang ->
+        selectedLang = lang
+        nextRefreshAt = System.currentTimeMillis() + HOUR_MILLIS
+        hasLoadError = false
+        isLoading = true
+        val target = buildTranslatedUrl(currentUrl, lang, initialUrl)
+        currentUrl = target
+        webViewRef?.loadUrl(target)
+    }
 
     val triggerRefresh: (Boolean) -> Unit = { isAuto ->
         nextRefreshAt = System.currentTimeMillis() + HOUR_MILLIS
@@ -155,7 +228,7 @@ fun LiveWebScreen(
             if (activeUrl.startsWith("http")) {
                 view.reload()
             } else {
-                view.loadUrl(initialUrl)
+                view.loadUrl(buildTranslatedUrl(initialUrl, selectedLang, initialUrl))
             }
         }
         if (isAuto) {
@@ -169,7 +242,9 @@ fun LiveWebScreen(
         nextRefreshAt = System.currentTimeMillis() + HOUR_MILLIS
         hasLoadError = false
         isLoading = true
-        webViewRef?.loadUrl(initialUrl)
+        val homeTarget = buildTranslatedUrl(initialUrl, selectedLang, initialUrl)
+        currentUrl = homeTarget
+        webViewRef?.loadUrl(homeTarget)
     }
 
     val scrollTop: () -> Unit = {
@@ -254,6 +329,8 @@ fun LiveWebScreen(
                             hourlySyncEnabled = hourlySyncEnabled,
                             notificationsEnabled = notificationsEnabled,
                             countdownText = countdownText,
+                            selectedLang = selectedLang,
+                            onSelectLang = applyTranslation,
                             onHome = goHome,
                             onBack = { webViewRef?.goBack() },
                             onForward = { webViewRef?.goForward() },
@@ -343,6 +420,11 @@ fun LiveWebScreen(
                             settings.setSupportZoom(true)
                             settings.builtInZoomControls = true
                             settings.displayZoomControls = false
+                            // Strip '; wv' so Google Translate scripts treat this as standard mobile Chrome
+                            settings.userAgentString = settings.userAgentString
+                                .replace("; wv", "")
+                                .replace(Regex("Version/\\d+\\.\\d+\\s*"), "")
+                                .trim()
 
                             try {
                                 CookieManager.getInstance().setAcceptCookie(true)
@@ -383,7 +465,7 @@ fun LiveWebScreen(
                                     canGoForward = view?.canGoForward() == true
                                     val title = view?.title.orEmpty().lowercase()
                                     val verified = url != null &&
-                                        isBreakingNewsHost(url) &&
+                                        isInAppAllowedHost(url) &&
                                         title.isNotBlank() &&
                                         !title.contains("one moment") &&
                                         !title.contains("just a moment")
@@ -414,10 +496,12 @@ fun LiveWebScreen(
                                     view: WebView?,
                                     request: WebResourceRequest?
                                 ): Boolean {
+                                    // Never hijack embedded iframes (e.g., Google Translate widgets)
+                                    if (request != null && !request.isForMainFrame) return false
                                     val target = request?.url?.toString().orEmpty()
                                     if (target.isBlank()) return false
-                                    // Match desktop/main.js: keep breakingnews.lk in-app, open external links in browser
-                                    return if ((target.startsWith("https://") || target.startsWith("http://")) && isBreakingNewsHost(target)) {
+                                    // Keep breakingnews.lk & translation services in-app; open other links externally
+                                    return if ((target.startsWith("https://") || target.startsWith("http://")) && isInAppAllowedHost(target)) {
                                         false
                                     } else {
                                         ShareHelper.openExternalUrl(ctx, target)
@@ -524,6 +608,11 @@ fun LiveWebScreen(
                                     tint = PureWhite
                                 )
                             }
+
+                            TranslateMenuButton(
+                                selectedLang = selectedLang,
+                                onSelectLang = applyTranslation
+                            )
 
                             IconButton(
                                 onClick = { ShareHelper.openExternalUrl(context, currentUrl) },
@@ -637,12 +726,61 @@ private fun CompactPhoneToolbar(
 }
 
 @Composable
+private fun TranslateMenuButton(
+    selectedLang: String,
+    onSelectLang: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val active = selectedLang != "si"
+    Box {
+        IconButton(
+            onClick = { expanded = true },
+            modifier = Modifier.testTag("web_translate_button")
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Translate,
+                contentDescription = "Translate page",
+                tint = if (active) BrandRedCoral else PureWhite
+            )
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DropdownMenuItem(
+                text = { Text(if (selectedLang == "si") "✓ සිංහල (Original)" else "සිංහල (Original)") },
+                onClick = {
+                    expanded = false
+                    onSelectLang("si")
+                }
+            )
+            DropdownMenuItem(
+                text = { Text(if (selectedLang == "en") "✓ English" else "English") },
+                onClick = {
+                    expanded = false
+                    onSelectLang("en")
+                }
+            )
+            DropdownMenuItem(
+                text = { Text(if (selectedLang == "ta") "✓ தமிழ் (Tamil)" else "தமிழ் (Tamil)") },
+                onClick = {
+                    expanded = false
+                    onSelectLang("ta")
+                }
+            )
+        }
+    }
+}
+
+@Composable
 private fun WideDesktopToolbar(
     canGoBack: Boolean,
     canGoForward: Boolean,
     hourlySyncEnabled: Boolean,
     notificationsEnabled: Boolean,
     countdownText: String,
+    selectedLang: String,
+    onSelectLang: (String) -> Unit,
     onHome: () -> Unit,
     onBack: () -> Unit,
     onForward: () -> Unit,
@@ -737,6 +875,11 @@ private fun WideDesktopToolbar(
             },
             onClick = onToggleHourly,
             modifier = Modifier.testTag("exe_hourly_pill")
+        )
+
+        TranslateMenuButton(
+            selectedLang = selectedLang,
+            onSelectLang = onSelectLang
         )
 
         IconButton(

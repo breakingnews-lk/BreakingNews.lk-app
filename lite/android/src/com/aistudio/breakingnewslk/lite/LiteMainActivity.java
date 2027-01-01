@@ -61,10 +61,12 @@ public class LiteMainActivity extends Activity {
 
     private TextView brandBtn;
     private TextView refreshBtn;
+    private TextView langBtn;
     private TextView timerText;
     private View timerDot;
     private TextView backBtn;
     private TextView forwardBtn;
+    private String selectedLang = "si";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private int secondsLeft = REFRESH_INTERVAL_SECONDS;
@@ -191,6 +193,27 @@ public class LiteMainActivity extends Activity {
             }
         });
         toolbar.addView(refreshBtn, marginEnd(dp(4)));
+
+        // Language / Translate cycle button (සිං -> EN -> த)
+        langBtn = new TextView(this);
+        langBtn.setText("\u0DC3\u0DD2\u0D82");
+        langBtn.setTextColor(COLOR_WHITE);
+        langBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        langBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        langBtn.setSingleLine(true);
+        langBtn.setGravity(Gravity.CENTER);
+        langBtn.setMinimumWidth(dp(48));
+        langBtn.setMinimumHeight(dp(48));
+        langBtn.setPadding(dp(8), dp(6), dp(8), dp(6));
+        langBtn.setBackground(roundRect(COLOR_SURFACE, COLOR_BORDER, dp(1), dp(6)));
+        langBtn.setContentDescription("Switch language: Sinhala, English, Tamil");
+        langBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                cycleLanguage();
+            }
+        });
+        toolbar.addView(langBtn, marginEnd(dp(4)));
 
         // Spacer
         View spacer = new View(this);
@@ -363,6 +386,10 @@ public class LiteMainActivity extends Activity {
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
+        String ua = settings.getUserAgentString();
+        if (ua != null) {
+            settings.setUserAgentString(ua.replace("; wv", "").replaceAll("Version/\\d+\\.\\d+\\s*", "").trim());
+        }
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -371,13 +398,27 @@ public class LiteMainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (request != null && !request.isForMainFrame()) return false;
                 Uri uri = request.getUrl();
                 if (uri == null) return false;
                 String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
                 String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase(Locale.ROOT);
 
-                if ("https".equals(scheme) &&
-                        (host.equals("breakingnews.lk") || host.endsWith(".breakingnews.lk"))) {
+                boolean allowedHost = host.equals("breakingnews.lk")
+                        || host.endsWith(".breakingnews.lk")
+                        || host.matches("^translate\\.google(\\.[a-z]{2,3}){1,2}$")
+                        || host.endsWith(".translate.google.com")
+                        || host.endsWith(".translate.goog")
+                        || host.equals("translate.googleapis.com")
+                        || host.equals("translate-pa.googleapis.com")
+                        || host.equals("gtranslate.io")
+                        || host.endsWith(".gtranslate.io")
+                        || host.equals("gtranslate.net")
+                        || host.endsWith(".gtranslate.net")
+                        || host.equals("weglot.com")
+                        || host.endsWith(".weglot.com");
+
+                if ("https".equals(scheme) && allowedHost) {
                     return false;
                 }
 
@@ -564,13 +605,65 @@ public class LiteMainActivity extends Activity {
         }
     }
 
+    private void cycleLanguage() {
+        if ("si".equals(selectedLang)) {
+            selectedLang = "en";
+            langBtn.setText("EN");
+            langBtn.setBackground(roundRect(COLOR_RED, COLOR_RED, 0, dp(6)));
+            Toast.makeText(this, "Translating to English…", Toast.LENGTH_SHORT).show();
+        } else if ("en".equals(selectedLang)) {
+            selectedLang = "ta";
+            langBtn.setText("\u0BA4");
+            langBtn.setBackground(roundRect(COLOR_RED, COLOR_RED, 0, dp(6)));
+            Toast.makeText(this, "Translating to Tamil…", Toast.LENGTH_SHORT).show();
+        } else {
+            selectedLang = "si";
+            langBtn.setText("\u0DC3\u0DD2\u0D82");
+            langBtn.setBackground(roundRect(COLOR_SURFACE, COLOR_BORDER, dp(1), dp(6)));
+            Toast.makeText(this, "Original Sinhala", Toast.LENGTH_SHORT).show();
+        }
+        secondsLeft = REFRESH_INTERVAL_SECONDS;
+        mainFrameError = false;
+        errorOverlay.setVisibility(View.GONE);
+        updateTimerUi();
+        if (webView != null) {
+            webView.loadUrl(buildTranslatedUrl(webView.getUrl(), selectedLang));
+        }
+    }
+
+    private String buildTranslatedUrl(String currentUrl, String lang) {
+        String base = (currentUrl != null && currentUrl.startsWith("http")) ? currentUrl : HOME_URL;
+        try {
+            Uri parsed = Uri.parse(base);
+            String path = parsed.getEncodedPath();
+            if (path == null || path.isEmpty()) path = "/";
+            StringBuilder query = new StringBuilder();
+            for (String key : parsed.getQueryParameterNames()) {
+                if (key.startsWith("_x_tr_")) continue;
+                for (String value : parsed.getQueryParameters(key)) {
+                    if (query.length() > 0) query.append("&");
+                    query.append(Uri.encode(key)).append("=").append(Uri.encode(value));
+                }
+            }
+            if ("si".equals(lang)) {
+                return "https://breakingnews.lk" + path + (query.length() > 0 ? "?" + query : "");
+            }
+            if (query.length() > 0) query.append("&");
+            query.append("_x_tr_sl=si&_x_tr_tl=").append(lang).append("&_x_tr_hl=").append(lang).append("&_x_tr_pto=wapp");
+            return "https://breakingnews-lk.translate.goog" + path + "?" + query;
+        } catch (Exception ignored) {
+            if ("si".equals(lang)) return HOME_URL;
+            return "https://breakingnews-lk.translate.goog/?_x_tr_sl=si&_x_tr_tl=" + lang + "&_x_tr_hl=" + lang + "&_x_tr_pto=wapp";
+        }
+    }
+
     private void goHome() {
         secondsLeft = REFRESH_INTERVAL_SECONDS;
         mainFrameError = false;
         errorOverlay.setVisibility(View.GONE);
         updateTimerUi();
         if (webView != null) {
-            webView.loadUrl(HOME_URL);
+            webView.loadUrl(buildTranslatedUrl(HOME_URL, selectedLang));
         }
     }
 

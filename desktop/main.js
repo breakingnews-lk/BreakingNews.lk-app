@@ -38,6 +38,7 @@ let nextRefreshAt = Date.now() + HOUR_MS;
 let lastSyncAt = null;
 let isLoading = true;
 let lastSeenTitle = '';
+let selectedLang = 'si';
 
 function loadSettings() {
   try {
@@ -136,6 +137,52 @@ function isBreakingNewsHost(rawUrl) {
     return parsed.hostname === 'breakingnews.lk' || parsed.hostname.endsWith('.breakingnews.lk');
   } catch (_) {
     return false;
+  }
+}
+
+function isInAppAllowedHost(rawUrl) {
+  try {
+    const host = new URL(rawUrl).hostname.toLowerCase();
+    return (
+      host === 'breakingnews.lk' ||
+      host.endsWith('.breakingnews.lk') ||
+      /^translate\.google(\.[a-z]{2,3}){1,2}$/.test(host) ||
+      host.endsWith('.translate.google.com') ||
+      host.endsWith('.translate.goog') ||
+      host === 'translate.googleapis.com' ||
+      host === 'translate-pa.googleapis.com' ||
+      host === 'gtranslate.io' ||
+      host.endsWith('.gtranslate.io') ||
+      host === 'gtranslate.net' ||
+      host.endsWith('.gtranslate.net') ||
+      host === 'weglot.com' ||
+      host.endsWith('.weglot.com')
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
+function buildTranslatedUrl(currentUrl, lang) {
+  const base = currentUrl && /^https?:\/\//i.test(currentUrl) ? currentUrl : SITE_URL;
+  try {
+    const parsed = new URL(base);
+    const params = new URLSearchParams(parsed.search);
+    for (const key of Array.from(params.keys())) {
+      if (key.startsWith('_x_tr_')) params.delete(key);
+    }
+    if (lang === 'si') {
+      const qs = params.toString();
+      return `https://breakingnews.lk${parsed.pathname || '/'}${qs ? `?${qs}` : ''}`;
+    }
+    params.set('_x_tr_sl', 'si');
+    params.set('_x_tr_tl', lang);
+    params.set('_x_tr_hl', lang);
+    params.set('_x_tr_pto', 'wapp');
+    return `https://breakingnews-lk.translate.goog${parsed.pathname || '/'}?${params.toString()}`;
+  } catch (_) {
+    if (lang === 'si') return SITE_URL;
+    return `https://breakingnews-lk.translate.goog/?_x_tr_sl=si&_x_tr_tl=${lang}&_x_tr_hl=${lang}&_x_tr_pto=wapp`;
   }
 }
 
@@ -244,6 +291,7 @@ function buildUiState() {
     alwaysOnTop: settings.alwaysOnTop,
     hourlyRefreshEnabled: settings.hourlyRefreshEnabled,
     notificationsEnabled: settings.notificationsEnabled,
+    selectedLang,
     countdown: formatCountdown(nextRefreshAt),
     lastSyncLabel: lastSyncAt
       ? new Date(lastSyncAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -433,7 +481,7 @@ function createWindow() {
   }
 
   wc.setWindowOpenHandler(({ url }) => {
-    if (isBreakingNewsHost(url)) {
+    if (isInAppAllowedHost(url)) {
       wc.loadURL(url);
     } else if (url.startsWith('http://') || url.startsWith('https://')) {
       shell.openExternal(url);
@@ -442,7 +490,7 @@ function createWindow() {
   });
 
   wc.on('will-navigate', (event, url) => {
-    if (!isBreakingNewsHost(url) && (url.startsWith('http://') || url.startsWith('https://'))) {
+    if (!isInAppAllowedHost(url) && (url.startsWith('http://') || url.startsWith('https://'))) {
       event.preventDefault();
       shell.openExternal(url);
     }
@@ -602,7 +650,18 @@ ipcMain.on('bn:refresh', () => performRefresh({ isAutoHourly: false }));
 ipcMain.on('bn:go-home', () => {
   if (siteView) {
     nextRefreshAt = Date.now() + HOUR_MS;
-    siteView.webContents.loadURL(SITE_URL);
+    siteView.webContents.loadURL(buildTranslatedUrl(SITE_URL, selectedLang));
+  }
+});
+ipcMain.on('bn:set-lang', (_event, lang) => {
+  if (!['si', 'en', 'ta'].includes(lang)) return;
+  selectedLang = lang;
+  if (siteView && !siteView.webContents.isDestroyed()) {
+    nextRefreshAt = Date.now() + HOUR_MS;
+    isLoading = true;
+    pushUiState();
+    const target = buildTranslatedUrl(siteView.webContents.getURL(), lang);
+    siteView.webContents.loadURL(target).catch(() => {});
   }
 });
 ipcMain.on('bn:scroll-down', () => {
