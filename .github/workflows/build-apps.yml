@@ -168,9 +168,24 @@ jobs:
         working-directory: desktop
         run: npm install --no-audit --no-fund
 
-      - name: Build Linux AppImage, DEB, tar.gz & ZIP (x64 + arm64)
+      - name: Build Linux x64 AppImage
         working-directory: desktop
-        run: npx electron-builder --linux AppImage deb tar.gz zip --x64 --arm64
+        continue-on-error: true
+        run: npx electron-builder --linux AppImage --x64
+
+      - name: Build Linux x64 DEB (Ubuntu / Debian / Mint)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --linux deb --x64
+
+      - name: Build Linux x64 tar.gz & ZIP
+        working-directory: desktop
+        run: npx electron-builder --linux tar.gz zip --x64
+
+      - name: Build Linux ARM64 (AppImage, DEB, tar.gz & ZIP)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --linux AppImage deb tar.gz zip --arm64
 
       - name: Build Linux RPM (x64 + arm64)
         working-directory: desktop

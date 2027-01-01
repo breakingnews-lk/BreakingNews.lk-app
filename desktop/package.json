@@ -4,6 +4,7 @@
   "description": "BreakingNews.lk desktop application for Windows (x64, ia32, arm64), macOS (Apple Silicon, Intel, Universal), and Linux (x64, arm64, armv7l — all distros).",
   "main": "main.js",
   "author": "BreakingNews.lk",
+  "homepage": "https://breakingnews.lk",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
