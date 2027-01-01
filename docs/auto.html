@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <title>BreakingNews.lk — Smart Download</title>
+  <style>
+    :root {
+      --red: #E02204;
+      --coral: #F16648;
+      --black: #0A0A0A;
+      --card: #161616;
+      --border: #2C2C2C;
+      --white: #FFFFFF;
+      --muted: #B8B8B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--black);
+      border-bottom: 4px solid var(--red);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      background: var(--white);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--red); }
+
+    .tagline {
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 2px solid var(--red);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(224, 34, 4, 0.16);
+      color: var(--coral);
+      border: 1px solid rgba(224, 34, 4, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .file-box {
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    .file-name {
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .file-meta {
+      color: var(--coral);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--border);
+      min-height: 48px;
+      font-size: 13px;
+    }
+
+    .btn-outline:hover { border-color: var(--coral); }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 0 14px;
+      min-height: 20px;
+    }
+
+    .status strong { color: var(--white); }
+
+    .cancel-btn {
+      background: none;
+      border: none;
+      color: var(--coral);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 48px;
+      padding: 0 12px;
+    }
+
+    .ios-steps {
+      text-align: left;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .ios-steps strong { color: var(--white); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .footer-links a {
+      color: var(--coral);
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: #888888;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews<span>.lk</span></a>
+    <span class="tagline">Smart Device Download</span>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="badge" id="badge">Detecting your device…</div>
+      <h1 id="title">Finding the right version</h1>
+      <p class="desc" id="desc">Checking your operating system and processor so we can grab the exact BreakingNews.lk app for you.</p>
+
+      <div class="file-box" id="fileBox" style="display:none;">
+        <div class="file-name" id="fileName"></div>
+        <div class="file-meta" id="fileMeta"></div>
+      </div>
+
+      <div class="ios-steps" id="iosSteps" style="display:none;">
+        <strong>Install on iPhone / iPad:</strong><br />
+        1. Open <strong>breakingnews.lk</strong> in <strong>Safari</strong>.<br />
+        2. Tap the <strong>Share</strong> button.<br />
+        3. Tap <strong>Add to Home Screen</strong>.
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <a class="btn btn-red" id="primaryBtn" href="https://github.com/breakingnews-lk/BreakingNews.lk-app/releases" style="display:none;">Download Now</a>
+      <a class="btn btn-outline" id="altBtn" href="#" style="display:none;">Alternate Version</a>
+      <button class="cancel-btn" id="cancelBtn" type="button" style="display:none;">Cancel automatic download</button>
+
+      <div class="footer-links">
+        <a href="index.html">Choose manually</a>
+        <a href="https://github.com/breakingnews-lk/BreakingNews.lk-app/releases" target="_blank" rel="noopener">All Releases</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>&copy; <span id="year"></span> BreakingNews.lk &bull; Automatic download link</footer>
+
+  <script>
+    const REPO = "breakingnews-lk/BreakingNews.lk-app";
+    const BASE = "https://github.com/" + REPO + "/releases/latest/download/";
+    const RELEASES_PAGE = "https://github.com/" + REPO + "/releases";
+    const params = new URLSearchParams(window.location.search);
+    const noAuto = params.get("nodownload") === "1";
+
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    async function detectDevice() {
+      const ua = navigator.userAgent || "";
+      const plat = (navigator.platform || "").toLowerCase();
+      const touch = navigator.maxTouchPoints || 0;
+
+      let hintPlatform = "";
+      let hintArch = "";
+      let hintBits = "";
+
+      if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        try {
+          const h = await navigator.userAgentData.getHighEntropyValues(["architecture", "bitness", "platform"]);
+          hintPlatform = String(h.platform || "").toLowerCase();
+          hintArch = String(h.architecture || "").toLowerCase();
+          hintBits = String(h.bitness || "").toLowerCase();
+        } catch (e) {
+          // Fall back to UA string below.
+        }
+      }
+
+      const isIPadOS = plat === "macintel" && touch > 1;
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || isIPadOS;
+      if (isIOS) {
+        return {
+          os: "iPhone / iPad (iOS)",
+          isIOS: true,
+          candidates: [],
+          alt: null,
+          note: "Apple requires Safari's Add to Home Screen for web apps instead of direct downloads."
+        };
+      }
+
+      if (/CrOS/i.test(ua) || hintPlatform.includes("chrome os")) {
+        return {
+          os: "Chromebook (ChromeOS)",
+          candidates: ["BreakingNews.lk.apk", "BreakingNews.lk-Lite.apk"],
+          alt: { label: "Download Lite APK (~45 KB)", file: "BreakingNews.lk-Lite.apk" },
+          note: "Install the APK directly on ChromeOS."
+        };
+      }
+
+      if (/Android/i.test(ua) || hintPlatform.includes("android")) {
+        return {
+          os: "Android",
+          candidates: ["BreakingNews.lk.apk", "BreakingNews.lk-Lite.apk"],
+          alt: { label: "Need smaller? Download Lite APK (~45 KB)", file: "BreakingNews.lk-Lite.apk" },
+          note: "Works on Samsung, Pixel, Xiaomi, Oppo, Vivo, OnePlus, Motorola, Huawei & more."
+        };
+      }
+
+      if (/Windows/i.test(ua) || hintPlatform.includes("windows") || plat.includes("win")) {
+        const isArm = hintArch.includes("arm") || /ARM64|AARCH64/i.test(ua);
+        const is64UA = /Win64|WOW64|x64|AMD64/i.test(ua);
+        const is32 = !isArm && (hintBits === "32" || (!is64UA && /\b(Win32|i[3-6]86|x86)\b/i.test(ua)));
+
+        if (isArm) {
+          return {
+            os: "Windows (ARM64)",
+            candidates: ["BreakingNews.lk-Setup-ARM64.exe", "BreakingNews.lk-win-arm64.zip", "BreakingNews.lk-Setup.exe"],
+            alt: { label: "Download Portable ZIP (ARM64)", file: "BreakingNews.lk-win-arm64.zip" },
+            note: "Matched your ARM64 Windows PC (Surface / Snapdragon)."
+          };
+        }
+        if (is32) {
+          return {
+            os: "Windows (32-bit)",
+            candidates: ["BreakingNews.lk-Setup-32bit.exe", "BreakingNews.lk-Portable-32bit.exe", "BreakingNews.lk-Setup.exe"],
+            alt: { label: "Download 32-bit Portable EXE", file: "BreakingNews.lk-Portable-32bit.exe" },
+            note: "Matched your 32-bit Windows PC."
+          };
+        }
+        return {
+          os: "Windows (64-bit)",
+          candidates: ["BreakingNews.lk-Setup.exe", "BreakingNews.lk-Portable.exe", "BreakingNews.lk-win-x64.zip"],
+          alt: { label: "Need no-install? Download Portable EXE", file: "BreakingNews.lk-Portable.exe" },
+          note: "Matched your 64-bit Windows 10 / 11 PC."
+        };
+      }
+
+      if (/Macintosh|Mac OS X/i.test(ua) || hintPlatform.includes("mac") || plat.includes("mac")) {
+        if (hintArch.includes("arm")) {
+          return {
+            os: "macOS (Apple Silicon)",
+            candidates: ["BreakingNews.lk-mac-arm64.dmg", "BreakingNews.lk-mac-universal.dmg", "BreakingNews.lk-mac-arm64.zip"],
+            alt: { label: "Download Universal DMG (All Macs)", file: "BreakingNews.lk-mac-universal.dmg" },
+            note: "Matched your Apple Silicon Mac (M1–M4)."
+          };
+        }
+        if (hintArch.includes("x86")) {
+          return {
+            os: "macOS (Intel)",
+            candidates: ["BreakingNews.lk-mac-x64.dmg", "BreakingNews.lk-mac-universal.dmg", "BreakingNews.lk-mac-x64.zip"],
+            alt: { label: "Download Universal DMG (All Macs)", file: "BreakingNews.lk-mac-universal.dmg" },
+            note: "Matched your Intel Mac."
+          };
+        }
+        return {
+          os: "macOS (Universal)",
+          candidates: ["BreakingNews.lk-mac-universal.dmg", "BreakingNews.lk-mac-arm64.dmg", "BreakingNews.lk-mac-x64.dmg"],
+          alt: { label: "Download Apple Silicon DMG", file: "BreakingNews.lk-mac-arm64.dmg" },
+          note: "Universal DMG works on both Apple Silicon and Intel Macs."
+        };
+      }
+
+      if (/Linux/i.test(ua) || hintPlatform.includes("linux") || plat.includes("linux")) {
+        const isArmv7 = /armv7|armv6|armhf/i.test(ua + " " + plat);
+        const isArm64 = !isArmv7 && (hintArch.includes("arm") || /aarch64|arm64/i.test(ua + " " + plat));
+
+        if (isArmv7) {
+          return {
+            os: "Linux (ARMv7l / 32-bit)",
+            candidates: ["BreakingNews.lk-linux-armv7l.AppImage", "BreakingNews.lk-linux-armv7l.deb", "BreakingNews.lk-linux-armv7l.tar.gz"],
+            alt: { label: "Download Debian (.deb) ARMv7l", file: "BreakingNews.lk-linux-armv7l.deb" },
+            note: "Matched your 32-bit ARM / Raspberry Pi Linux device."
+          };
+        }
+        if (isArm64) {
+          return {
+            os: "Linux (ARM64)",
+            candidates: ["BreakingNews.lk-linux-arm64.AppImage", "BreakingNews.lk-linux-arm64.deb", "BreakingNews.lk-linux-arm64.tar.gz"],
+            alt: { label: "Download Ubuntu / Debian (.deb) ARM64", file: "BreakingNews.lk-linux-arm64.deb" },
+            note: "Matched your 64-bit ARM Linux device."
+          };
+        }
+        return {
+          os: "Linux (64-bit)",
+          candidates: ["BreakingNews.lk-linux-x64.AppImage", "BreakingNews.lk-linux-x64.deb", "BreakingNews.lk-linux-x64.rpm"],
+          alt: { label: "Ubuntu / Debian / Mint? Download .deb", file: "BreakingNews.lk-linux-x64.deb" },
+          note: "Matched your 64-bit Linux PC."
+        };
+      }
+
+      return {
+        os: "Unknown Device",
+        candidates: [],
+        alt: null,
+        note: "We couldn't tell your device automatically—pick your version from the list."
+      };
+    }
+
+    async function fetchLatestAssets() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch("https://api.github.com/repos/" + REPO + "/releases/latest", { signal: controller.signal });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return Array.isArray(data.assets) ? data.assets : null;
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function safeGithubUrl(url, fallbackFile) {
+      if (url && typeof url === "string" && url.startsWith("https://github.com/" + REPO + "/")) {
+        return url;
+      }
+      return BASE + fallbackFile;
+    }
+
+    async function start() {
+      const badge = document.getElementById("badge");
+      const title = document.getElementById("title");
+      const desc = document.getElementById("desc");
+      const fileBox = document.getElementById("fileBox");
+      const fileName = document.getElementById("fileName");
+      const fileMeta = document.getElementById("fileMeta");
+      const iosSteps = document.getElementById("iosSteps");
+      const status = document.getElementById("status");
+      const primaryBtn = document.getElementById("primaryBtn");
+      const altBtn = document.getElementById("altBtn");
+      const cancelBtn = document.getElementById("cancelBtn");
+
+      const [device, assets] = await Promise.all([detectDevice(), fetchLatestAssets()]);
+      const findAsset = (name) => (assets ? assets.find((a) => a && a.name === name) : null);
+
+      badge.textContent = "Detected: " + device.os;
+
+      if (device.isIOS) {
+        title.textContent = "Add BreakingNews.lk to your Home Screen";
+        desc.textContent = device.note;
+        iosSteps.style.display = "block";
+        primaryBtn.textContent = "Open BreakingNews.lk";
+        primaryBtn.href = "https://breakingnews.lk/";
+        primaryBtn.style.display = "flex";
+        altBtn.textContent = "Download PWA Package (ZIP)";
+        altBtn.href = BASE + "BreakingNews.lk-PWA-Web.zip";
+        altBtn.style.display = "flex";
+        return;
+      }
+
+      if (!device.candidates.length) {
+        title.textContent = "Pick your version";
+        desc.textContent = device.note;
+        primaryBtn.textContent = "Choose Your Device";
+        primaryBtn.href = "index.html";
+        primaryBtn.style.display = "flex";
+        return;
+      }
+
+      let chosenName = device.candidates[0];
+      let chosenAsset = null;
+      if (assets) {
+        for (const name of device.candidates) {
+          const found = findAsset(name);
+          if (found) {
+            chosenName = name;
+            chosenAsset = found;
+            break;
+          }
+        }
+      }
+
+      const downloadUrl = safeGithubUrl(chosenAsset && chosenAsset.browser_download_url, chosenName);
+
+      title.textContent = "Ready for " + device.os;
+      desc.textContent = device.note;
+      fileBox.style.display = "block";
+      fileName.textContent = chosenName;
+      fileMeta.textContent = chosenAsset ? ("Latest release • " + formatSize(chosenAsset.size)) : "Latest GitHub release link";
+
+      primaryBtn.textContent = "Download Now";
+      primaryBtn.href = downloadUrl;
+      primaryBtn.setAttribute("download", chosenName);
+      primaryBtn.style.display = "flex";
+
+      if (device.alt) {
+        const altAsset = findAsset(device.alt.file);
+        if (!assets || altAsset) {
+          altBtn.textContent = device.alt.label;
+          altBtn.href = safeGithubUrl(altAsset && altAsset.browser_download_url, device.alt.file);
+          altBtn.setAttribute("download", device.alt.file);
+          altBtn.style.display = "flex";
+        }
+      }
+
+      if (assets && !chosenAsset) {
+        status.textContent = "This build hasn't finished publishing yet — check All Releases below.";
+        primaryBtn.href = RELEASES_PAGE;
+        primaryBtn.removeAttribute("download");
+        primaryBtn.textContent = "Open Releases Page";
+        return;
+      }
+
+      if (noAuto) {
+        status.textContent = "Auto-download paused (preview mode). Tap Download Now to start.";
+        return;
+      }
+
+      let secondsLeft = 2;
+      let cancelled = false;
+      cancelBtn.style.display = "inline-block";
+      status.textContent = "Starting download in " + secondsLeft + " seconds…";
+
+      const tick = setInterval(() => {
+        if (cancelled) {
+          clearInterval(tick);
+          return;
+        }
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          clearInterval(tick);
+          cancelBtn.style.display = "none";
+          status.textContent = "Download started! If nothing happens, tap Download Now above.";
+          window.location.href = downloadUrl;
+        } else {
+          status.textContent = "Starting download in " + secondsLeft + " second" + (secondsLeft === 1 ? "" : "s") + "…";
+        }
+      }, 1000);
+
+      cancelBtn.addEventListener("click", () => {
+        cancelled = true;
+        clearInterval(tick);
+        cancelBtn.style.display = "none";
+        status.textContent = "Automatic download cancelled. Tap Download Now whenever you're ready.";
+      });
+    }
+
+    start();
+  </script>
+</body>
+</html>
