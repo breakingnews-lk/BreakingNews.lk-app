@@ -116,9 +116,11 @@
       "synopsis": "BreakingNews.lk live news desktop app",
       "executableName": "breakingnews-lk",
       "desktop": {
-        "Name": "BreakingNews.lk",
-        "Comment": "BreakingNews.lk live news desktop app",
-        "Categories": "Network;News;"
+        "entry": {
+          "Name": "BreakingNews.lk",
+          "Comment": "BreakingNews.lk live news desktop app",
+          "Categories": "Network;News;"
+        }
       },
       "target": [
         {
