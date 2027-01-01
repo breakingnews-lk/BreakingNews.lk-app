@@ -12,6 +12,12 @@
     <uses-feature
         android:name="android.hardware.faketouch"
         android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
 
     <supports-screens
         android:anyDensity="true"

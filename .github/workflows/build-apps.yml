@@ -1,4 +1,4 @@
-name: Build & Publish BreakingNews.lk (All Platforms)
+name: Build & Publish BreakingNews.lk (Every Platform & Format)
 
 on:
   push:
@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  build-windows-exe:
-    name: Build Windows (.exe)
+  build-windows:
+    name: Build Windows (x64, 32-bit, ARM64, MSI, ZIP)
     runs-on: windows-latest
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -27,41 +27,65 @@ jobs:
         working-directory: desktop
         run: npm install --no-audit --no-fund
 
-      - name: Build Windows Installer & Portable EXE
+      - name: Build Windows x64 Installer & Portable EXE
         working-directory: desktop
-        run: npm run dist:win
+        run: npx electron-builder --win nsis portable --x64
+
+      - name: Build Windows 32-bit (ia32) EXE
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --win nsis portable --ia32
+
+      - name: Build Windows ARM64 Installer & ZIP
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --win nsis zip --arm64
+
+      - name: Build Windows x64 Portable ZIP
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --win zip --x64
+
+      - name: Build Windows x64 MSI Installer
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --win msi --x64
 
       - name: Prepare fixed-name Windows release files
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path release-win | Out-Null
-          $allExe = Get-ChildItem -Path "desktop/dist" -Filter "*.exe" -File
-          Write-Host "Built EXEs:"
-          $allExe | ForEach-Object { Write-Host " - $($_.Name) ($([math]::Round($_.Length / 1MB, 1)) MB)" }
-          $portable = $allExe | Where-Object { $_.Name -match "Portable" } | Select-Object -First 1
-          $installer = $allExe | Where-Object { $_.Name -notmatch "Portable" } | Select-Object -First 1
-          if ($portable) {
-            Copy-Item $portable.FullName "release-win/BreakingNews.lk-Portable.exe" -Force
-          } elseif ($installer) {
-            Copy-Item $installer.FullName "release-win/BreakingNews.lk-Portable.exe" -Force
+          $files = Get-ChildItem -Path "desktop/dist" -File
+          Write-Host "Built Windows files:"
+          $files | ForEach-Object { Write-Host " - $($_.Name) ($([math]::Round($_.Length / 1MB, 1)) MB)" }
+
+          foreach ($f in $files) {
+            if ($f.Name -match "blockmap|\.yml$") { continue }
+            if ($f.Name -match "Setup-x64\.exe$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-Setup.exe" -Force }
+            elseif ($f.Name -match "Portable-x64\.exe$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-Portable.exe" -Force }
+            elseif ($f.Name -match "Setup-ia32\.exe$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-Setup-32bit.exe" -Force }
+            elseif ($f.Name -match "Portable-ia32\.exe$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-Portable-32bit.exe" -Force }
+            elseif ($f.Name -match "Setup-arm64\.exe$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-Setup-ARM64.exe" -Force }
+            elseif ($f.Name -match "win-x64\.msi$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-win-x64.msi" -Force }
+            elseif ($f.Name -match "win-x64\.zip$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-win-x64.zip" -Force }
+            elseif ($f.Name -match "win-arm64\.zip$") { Copy-Item $f.FullName "release-win/BreakingNews.lk-win-arm64.zip" -Force }
           }
-          if ($installer) {
-            Copy-Item $installer.FullName "release-win/BreakingNews.lk-Setup.exe" -Force
-          }
-          if (-not (Test-Path "release-win/BreakingNews.lk-Portable.exe")) {
-            throw "No Windows .exe file was generated in desktop/dist/"
+          if (-not (Test-Path "release-win/BreakingNews.lk-Setup.exe")) {
+            $fallback = $files | Where-Object { $_.Extension -eq ".exe" } | Select-Object -First 1
+            if ($fallback) { Copy-Item $fallback.FullName "release-win/BreakingNews.lk-Setup.exe" -Force }
+            else { throw "No Windows .exe was generated" }
           }
           Get-ChildItem release-win
 
-      - name: Upload Windows EXE Artifacts
+      - name: Upload Windows Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: BreakingNews.lk-Windows-EXE
-          path: release-win/*.exe
+          name: BreakingNews.lk-Windows
+          path: release-win/*
           if-no-files-found: error
 
-  build-macos-dmg:
-    name: Build macOS (Apple Silicon & Intel)
+  build-macos:
+    name: Build macOS (Apple Silicon, Intel, Universal, PKG)
     runs-on: macos-latest
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -80,21 +104,35 @@ jobs:
 
       - name: Build macOS DMG & ZIP (arm64 + x64)
         working-directory: desktop
-        run: npm run dist:mac
+        run: npx electron-builder --mac dmg zip --arm64 --x64
+
+      - name: Build macOS Universal DMG & ZIP (Apple Silicon + Intel in one)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --mac dmg zip --universal
+
+      - name: Build macOS Universal PKG Installer
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --mac pkg --universal
 
       - name: Prepare fixed-name macOS release files
         run: |
           mkdir -p release-mac
           ls -lh desktop/dist/
-          for f in desktop/dist/*.dmg desktop/dist/*.zip; do
+          for f in desktop/dist/*.dmg desktop/dist/*.zip desktop/dist/*.pkg; do
             [ -f "$f" ] || continue
             base=$(basename "$f")
             case "$base" in
               *blockmap*) continue ;;
+              *universal*.dmg) cp "$f" release-mac/BreakingNews.lk-mac-universal.dmg ;;
+              *universal*.zip) cp "$f" release-mac/BreakingNews.lk-mac-universal.zip ;;
+              *universal*.pkg) cp "$f" release-mac/BreakingNews.lk-mac-universal.pkg ;;
               *arm64*.dmg) cp "$f" release-mac/BreakingNews.lk-mac-arm64.dmg ;;
               *arm64*.zip) cp "$f" release-mac/BreakingNews.lk-mac-arm64.zip ;;
               *x64*.dmg|*amd64*.dmg) cp "$f" release-mac/BreakingNews.lk-mac-x64.dmg ;;
               *x64*.zip|*amd64*.zip) cp "$f" release-mac/BreakingNews.lk-mac-x64.zip ;;
+              *.pkg) cp "$f" release-mac/BreakingNews.lk-mac-universal.pkg ;;
             esac
           done
           ls -lh release-mac/
@@ -108,7 +146,7 @@ jobs:
           if-no-files-found: error
 
   build-linux:
-    name: Build Linux (All Distros x64 & ARM64)
+    name: Build Linux (AppImage, DEB, RPM, Pacman, tar.gz, ZIP)
     runs-on: ubuntu-latest
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -121,23 +159,33 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install RPM packaging tool
+      - name: Install Linux packaging tools (rpm & libarchive)
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y rpm
+          sudo apt-get install -y rpm libarchive-tools
 
       - name: Install desktop dependencies
         working-directory: desktop
         run: npm install --no-audit --no-fund
 
-      - name: Build Linux AppImage, DEB & tar.gz (x64 + arm64)
+      - name: Build Linux AppImage, DEB, tar.gz & ZIP (x64 + arm64)
         working-directory: desktop
-        run: npx electron-builder --linux AppImage deb tar.gz --x64 --arm64
+        run: npx electron-builder --linux AppImage deb tar.gz zip --x64 --arm64
 
       - name: Build Linux RPM (x64 + arm64)
         working-directory: desktop
         continue-on-error: true
         run: npx electron-builder --linux rpm --x64 --arm64
+
+      - name: Build Linux Pacman (Arch / Manjaro / SteamOS)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --linux pacman --x64 --arm64
+
+      - name: Build Linux ARMv7l (32-bit Raspberry Pi / ARM)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --linux AppImage deb tar.gz --armv7l
 
       - name: Prepare fixed-name Linux release files
         run: |
@@ -148,14 +196,21 @@ jobs:
             base=$(basename "$f")
             case "$base" in
               *blockmap*|*.yml) continue ;;
+              *armv7l*.AppImage) cp "$f" release-linux/BreakingNews.lk-linux-armv7l.AppImage ;;
+              *armv7l*.deb) cp "$f" release-linux/BreakingNews.lk-linux-armv7l.deb ;;
+              *armv7l*.tar.gz) cp "$f" release-linux/BreakingNews.lk-linux-armv7l.tar.gz ;;
               *arm64*.AppImage|*aarch64*.AppImage) cp "$f" release-linux/BreakingNews.lk-linux-arm64.AppImage ;;
               *.AppImage) cp "$f" release-linux/BreakingNews.lk-linux-x64.AppImage ;;
               *arm64*.deb|*aarch64*.deb) cp "$f" release-linux/BreakingNews.lk-linux-arm64.deb ;;
               *.deb) cp "$f" release-linux/BreakingNews.lk-linux-x64.deb ;;
               *arm64*.rpm|*aarch64*.rpm) cp "$f" release-linux/BreakingNews.lk-linux-arm64.rpm ;;
               *.rpm) cp "$f" release-linux/BreakingNews.lk-linux-x64.rpm ;;
+              *arm64*.pacman|*aarch64*.pacman) cp "$f" release-linux/BreakingNews.lk-linux-arm64.pacman ;;
+              *.pacman) cp "$f" release-linux/BreakingNews.lk-linux-x64.pacman ;;
               *arm64*.tar.gz|*aarch64*.tar.gz) cp "$f" release-linux/BreakingNews.lk-linux-arm64.tar.gz ;;
               *.tar.gz) cp "$f" release-linux/BreakingNews.lk-linux-x64.tar.gz ;;
+              *arm64*.zip|*aarch64*.zip) cp "$f" release-linux/BreakingNews.lk-linux-arm64.zip ;;
+              *.zip) cp "$f" release-linux/BreakingNews.lk-linux-x64.zip ;;
             esac
           done
           ls -lh release-linux/
@@ -168,8 +223,8 @@ jobs:
           path: release-linux/*
           if-no-files-found: error
 
-  build-android-apk:
-    name: Build Android & Chromebook (.apk)
+  build-android-and-pwa:
+    name: Build Android/Chromebook (APK & AAB) + Universal PWA
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -191,50 +246,61 @@ jobs:
             keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Build Debug APK
+      - name: Build Universal Android APK (All brands + ChromeOS + Fire OS)
         run: ./gradlew :app:assembleDebug --no-daemon
 
-      - name: Prepare fixed-name Android release file
-        run: |
-          mkdir -p release-android
-          APK_FILE=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
-          cp "$APK_FILE" release-android/BreakingNews.lk.apk
-          ls -lh release-android/
+      - name: Build Android App Bundle (AAB for Google Play / Galaxy Store)
+        continue-on-error: true
+        run: ./gradlew :app:bundleDebug --no-daemon
 
-      - name: Upload Android APK Artifact
+      - name: Prepare Android & PWA release files
+        run: |
+          mkdir -p release-mobile
+          APK_FILE=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          cp "$APK_FILE" release-mobile/BreakingNews.lk.apk
+          AAB_FILE=$(ls app/build/outputs/bundle/debug/*.aab 2>/dev/null | head -n 1 || true)
+          if [ -n "$AAB_FILE" ]; then
+            cp "$AAB_FILE" release-mobile/BreakingNews.lk.aab
+          fi
+          if [ -d pwa ]; then
+            (cd pwa && zip -r ../release-mobile/BreakingNews.lk-PWA-Web.zip .)
+          fi
+          ls -lh release-mobile/
+
+      - name: Upload Android & PWA Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: BreakingNews.lk-Android-APK
-          path: release-android/BreakingNews.lk.apk
+          name: BreakingNews.lk-Mobile-PWA
+          path: release-mobile/*
           if-no-files-found: error
 
   publish-release:
     name: Publish Permanent Download Links
     runs-on: ubuntu-latest
-    needs: [ build-windows-exe, build-macos-dmg, build-linux, build-android-apk ]
-    if: always() && (needs.build-windows-exe.result == 'success' || needs.build-macos-dmg.result == 'success' || needs.build-linux.result == 'success' || needs.build-android-apk.result == 'success')
+    needs: [ build-windows, build-macos, build-linux, build-android-and-pwa ]
+    if: always() && (needs.build-windows.result == 'success' || needs.build-macos.result == 'success' || needs.build-linux.result == 'success' || needs.build-android-and-pwa.result == 'success')
     steps:
       - name: Prepare release folder
         run: mkdir -p release-assets
 
-      - name: Download Android APK artifact
-        if: needs.build-android-apk.result == 'success'
+      - name: Download Android & PWA artifact
+        if: needs.build-android-and-pwa.result == 'success'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: BreakingNews.lk-Android-APK
+          name: BreakingNews.lk-Mobile-PWA
           path: release-assets
 
-      - name: Download Windows EXE artifact
-        if: needs.build-windows-exe.result == 'success'
+      - name: Download Windows artifact
+        if: needs.build-windows.result == 'success'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: BreakingNews.lk-Windows-EXE
+          name: BreakingNews.lk-Windows
           path: release-assets
 
       - name: Download macOS artifact
-        if: needs.build-macos-dmg.result == 'success'
+        if: needs.build-macos.result == 'success'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -256,52 +322,48 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: BreakingNews.lk — Latest Downloads (All Platforms)
+          name: BreakingNews.lk — Latest Downloads (All Platforms & Formats)
           make_latest: "true"
           draft: false
           prerelease: false
           fail_on_unmatched_files: false
           body: |
-            ## Direct Download Links (Always up to date — no login required)
+            ## Permanent Download Links (Always up to date — no login required)
 
-            ### Android & Chromebook
-            - **APK (Phones, Tablets & Chromebooks):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk.apk
+            ### Android (All Brands: Samsung, Pixel, Xiaomi, Oppo, Vivo, OnePlus, Huawei, Honor, Motorola, Sony, Nokia, Nothing, Amazon Fire & Chromebooks)
+            - **Universal APK:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk.apk
+            - **Play / Store App Bundle (AAB):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk.aab
 
-            ### Windows 10 / 11
-            - **Installer (Recommended):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Setup.exe
-            - **Portable (No install):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Portable.exe
+            ### iPhone, iPad & Any Web Browser (Universal PWA)
+            - **Installable Web / PWA Package:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-PWA-Web.zip
+            *(Note: Apple requires a paid Apple Developer account + Xcode on a Mac to publish signed iOS `.ipa` files. Host this PWA on HTTPS so iPhone/iPad users can tap Safari → Share → **Add to Home Screen**.)*
 
-            ### macOS (Apple Silicon M1–M4 & Intel)
-            - **Apple Silicon (M1/M2/M3/M4) DMG:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-arm64.dmg
-            - **Apple Silicon (M1/M2/M3/M4) ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-arm64.zip
-            - **Intel Mac DMG:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-x64.dmg
-            - **Intel Mac ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-x64.zip
+            ### Windows (64-bit, 32-bit & ARM64)
+            - **Setup Installer (64-bit — Recommended):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Setup.exe
+            - **Portable EXE (64-bit):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Portable.exe
+            - **Enterprise MSI (64-bit):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-win-x64.msi
+            - **Portable ZIP (64-bit):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-win-x64.zip
+            - **32-bit Installer (older PCs):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Setup-32bit.exe
+            - **32-bit Portable:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Portable-32bit.exe
+            - **ARM64 Installer (Surface/Snapdragon):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Setup-ARM64.exe
+            - **ARM64 Portable ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-win-arm64.zip
 
-            ### Linux (x64 — Ubuntu, Debian, Mint, Fedora, Arch, openSUSE, etc.)
-            - **Universal AppImage:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.AppImage
-            - **Debian / Ubuntu / Mint (.deb):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.deb
-            - **Fedora / RHEL / openSUSE (.rpm):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.rpm
-            - **Portable Archive (.tar.gz):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-x64.tar.gz
+            ### macOS (Apple Silicon M1–M4, Intel & Universal)
+            - **Universal DMG (All Macs):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-universal.dmg
+            - **Universal PKG Installer:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-universal.pkg
+            - **Universal ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-universal.zip
+            - **Apple Silicon DMG / ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-arm64.dmg | https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-arm64.zip
+            - **Intel Mac DMG / ZIP:** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-x64.dmg | https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-mac-x64.zip
 
-            ### Linux (ARM64 — Raspberry Pi OS 64-bit & ARM Laptops)
-            - **Universal AppImage (ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.AppImage
-            - **Debian / Ubuntu / Pi OS (.deb ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.deb
-            - **Fedora / RHEL (.rpm ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.rpm
-            - **Portable Archive (.tar.gz ARM64):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-linux-arm64.tar.gz
+            ### Linux (All Distros — x64, ARM64 & 32-bit Raspberry Pi ARMv7l)
+            - **x64:** `.AppImage`, `.deb`, `.rpm`, `.pacman`, `.tar.gz`, `.zip`
+            - **ARM64 (Raspberry Pi OS 64-bit / ARM laptops):** `.AppImage`, `.deb`, `.rpm`, `.pacman`, `.tar.gz`, `.zip`
+            - **ARMv7l (32-bit Raspberry Pi / ARM):** `.AppImage`, `.deb`, `.tar.gz`
 
             ### Build Status
-            - Android / Chromebook APK: **${{ needs.build-android-apk.result }}**
-            - Windows EXE: **${{ needs.build-windows-exe.result }}**
-            - macOS DMG/ZIP: **${{ needs.build-macos-dmg.result }}**
-            - Linux (All Distros): **${{ needs.build-linux.result }}**
-
-            ### Quick Install Tips
-            - **Android / Chromebook:** Tap the `.apk` link, open it, and allow installing unknown apps if prompted.
-            - **Windows:** Run `BreakingNews.lk-Setup.exe` (if SmartScreen appears, click **More info → Run anyway**).
-            - **macOS:** Open the `.dmg` and drag **BreakingNews.lk** to **Applications**. First launch on unsigned apps: right-click → **Open** (or allow in **System Settings → Privacy & Security → Open Anyway**).
-            - **Linux:**
-              - `.AppImage`: Right-click → **Properties → Permissions → Allow executing as program** (or `chmod +x BreakingNews.lk-*.AppImage`), then run. *(Add `--no-sandbox` if Ubuntu 24.04+ prompts.)*
-              - `.deb`: `sudo apt install ./BreakingNews.lk-linux-*.deb`
-              - `.rpm`: `sudo dnf install ./BreakingNews.lk-linux-*.rpm`
+            - Android / Chromebook / PWA: **${{ needs.build-android-and-pwa.result }}**
+            - Windows (all architectures): **${{ needs.build-windows.result }}**
+            - macOS (all architectures): **${{ needs.build-macos.result }}**
+            - Linux (all distros/arches): **${{ needs.build-linux.result }}**
           files: |
             release-assets/*

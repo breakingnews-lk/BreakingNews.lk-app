@@ -1,17 +1,24 @@
 {
   "name": "breakingnews-lk-desktop",
   "version": "1.0.0",
-  "description": "BreakingNews.lk desktop application for Windows, macOS, and Linux with persistent cookies, system tray, and hourly automatic refresh.",
+  "description": "BreakingNews.lk desktop application for Windows (x64, ia32, arm64), macOS (Apple Silicon, Intel, Universal), and Linux (x64, arm64, armv7l — all distros).",
   "main": "main.js",
   "author": "BreakingNews.lk",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis portable",
-    "dist:installer": "electron-builder --win nsis",
-    "dist:portable": "electron-builder --win portable",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:installer": "electron-builder --win nsis --x64",
+    "dist:portable": "electron-builder --win portable --x64",
+    "dist:win:all": "electron-builder --win nsis portable zip --x64 --ia32 --arm64",
+    "dist:win:msi": "electron-builder --win msi --x64",
     "dist:mac": "electron-builder --mac dmg zip --arm64 --x64",
-    "dist:linux": "electron-builder --linux AppImage deb rpm tar.gz --x64 --arm64"
+    "dist:mac:universal": "electron-builder --mac dmg zip --universal",
+    "dist:mac:pkg": "electron-builder --mac pkg --universal",
+    "dist:linux": "electron-builder --linux AppImage deb tar.gz zip --x64 --arm64",
+    "dist:linux:rpm": "electron-builder --linux rpm --x64 --arm64",
+    "dist:linux:pacman": "electron-builder --linux pacman --x64 --arm64",
+    "dist:linux:armv7l": "electron-builder --linux AppImage deb tar.gz --armv7l"
   },
   "devDependencies": {
     "electron": "33.2.1",
@@ -36,14 +43,22 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": ["x64", "ia32", "arm64"]
         },
         {
           "target": "portable",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "msi",
           "arch": ["x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
         }
       ],
-      "artifactName": "BreakingNews.lk-${version}-${arch}.${ext}"
+      "artifactName": "BreakingNews.lk-win-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -53,10 +68,14 @@
       "createStartMenuShortcut": true,
       "shortcutName": "BreakingNews.lk",
       "installerIcon": "assets/icon.ico",
-      "uninstallerIcon": "assets/icon.ico"
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "BreakingNews.lk-Setup-${arch}.${ext}"
     },
     "portable": {
-      "artifactName": "BreakingNews.lk-Portable-${version}.exe"
+      "artifactName": "BreakingNews.lk-Portable-${arch}.${ext}"
+    },
+    "msi": {
+      "artifactName": "BreakingNews.lk-win-${arch}.${ext}"
     },
     "mac": {
       "category": "public.app-category.news",
@@ -67,11 +86,15 @@
       "target": [
         {
           "target": "dmg",
-          "arch": ["arm64", "x64"]
+          "arch": ["arm64", "x64", "universal"]
         },
         {
           "target": "zip",
-          "arch": ["arm64", "x64"]
+          "arch": ["arm64", "x64", "universal"]
+        },
+        {
+          "target": "pkg",
+          "arch": ["universal"]
         }
       ],
       "artifactName": "BreakingNews.lk-mac-${arch}.${ext}"
@@ -79,6 +102,11 @@
     "dmg": {
       "title": "BreakingNews.lk",
       "icon": "assets/icon.png"
+    },
+    "pkg": {
+      "allowAnywhere": true,
+      "allowCurrentUserHome": true,
+      "allowRootDirectory": true
     },
     "linux": {
       "category": "Network;News",
@@ -94,18 +122,26 @@
       "target": [
         {
           "target": "AppImage",
-          "arch": ["x64", "arm64"]
+          "arch": ["x64", "arm64", "armv7l"]
         },
         {
           "target": "deb",
-          "arch": ["x64", "arm64"]
+          "arch": ["x64", "arm64", "armv7l"]
         },
         {
           "target": "rpm",
           "arch": ["x64", "arm64"]
         },
         {
+          "target": "pacman",
+          "arch": ["x64", "arm64"]
+        },
+        {
           "target": "tar.gz",
+          "arch": ["x64", "arm64", "armv7l"]
+        },
+        {
+          "target": "zip",
           "arch": ["x64", "arm64"]
         }
       ],
