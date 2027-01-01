@@ -89,8 +89,8 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    name: Build macOS (Apple Silicon, Intel, Universal, PKG)
-    runs-on: macos-15
+    name: Build macOS (Apple Silicon, Intel & Universal ZIP)
+    runs-on: ubuntu-latest
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
@@ -108,22 +108,12 @@ jobs:
 
       - name: Build macOS ZIP (arm64 + x64)
         working-directory: desktop
-        run: npx electron-builder --mac zip --arm64 --x64
+        run: npx electron-builder --mac zip --arm64 --x64 -c.mac.identity=null -c.mac.hardenedRuntime=false -c.mac.gatekeeperAssess=false
 
-      - name: Build macOS DMG (arm64 + x64)
+      - name: Build macOS Universal ZIP (Apple Silicon + Intel in one)
         working-directory: desktop
         continue-on-error: true
-        run: npx electron-builder --mac dmg --arm64 --x64
-
-      - name: Build macOS Universal DMG & ZIP (Apple Silicon + Intel in one)
-        working-directory: desktop
-        continue-on-error: true
-        run: npx electron-builder --mac dmg zip --universal
-
-      - name: Build macOS Universal PKG Installer
-        working-directory: desktop
-        continue-on-error: true
-        run: npx electron-builder --mac pkg --universal
+        run: npx electron-builder --mac zip --universal -c.mac.identity=null -c.mac.hardenedRuntime=false -c.mac.gatekeeperAssess=false
 
       - name: Prepare fixed-name macOS release files
         run: |
