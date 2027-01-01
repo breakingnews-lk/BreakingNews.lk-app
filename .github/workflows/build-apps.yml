@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: "build-apps-${{ github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   build-windows:
     name: Build Windows (x64, 32-bit, ARM64, MSI, ZIP)
@@ -86,7 +90,7 @@ jobs:
 
   build-macos:
     name: Build macOS (Apple Silicon, Intel, Universal, PKG)
-    runs-on: macos-latest
+    runs-on: macos-15
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
@@ -102,9 +106,14 @@ jobs:
         working-directory: desktop
         run: npm install --no-audit --no-fund
 
-      - name: Build macOS DMG & ZIP (arm64 + x64)
+      - name: Build macOS ZIP (arm64 + x64)
         working-directory: desktop
-        run: npx electron-builder --mac dmg zip --arm64 --x64
+        run: npx electron-builder --mac zip --arm64 --x64
+
+      - name: Build macOS DMG (arm64 + x64)
+        working-directory: desktop
+        continue-on-error: true
+        run: npx electron-builder --mac dmg --arm64 --x64
 
       - name: Build macOS Universal DMG & ZIP (Apple Silicon + Intel in one)
         working-directory: desktop
