@@ -187,6 +187,11 @@
       color: var(--pure-white);
     }
 
+    .platform-lite {
+      background: rgba(241, 102, 72, 0.16);
+      color: #B31900;
+    }
+
     .file-meta {
       font-size: 12px;
       color: var(--muted);
@@ -399,6 +404,18 @@
         <a id="linuxArmLink" class="secondary-link" href="#" style="display:none;" download>ARM64 / Raspberry Pi (.AppImage)</a>
         <div id="linuxUrlBox" class="link-preview">Connecting to latest release…</div>
       </article>
+
+      <!-- Lite Edition Card -->
+      <article class="card">
+        <div class="card-header">
+          <span class="platform-label platform-lite">Lite Edition • Separate App</span>
+          <span id="liteSize" class="file-meta">Tiny Build</span>
+        </div>
+        <h2>BreakingNews.lk Lite</h2>
+        <p class="desc">Completely separate lightweight Android/Chromebook app (~45 KB) for older or low-storage devices. Keeps all normal full versions untouched.</p>
+        <a id="liteApkBtn" class="btn btn-red disabled" href="#" download>Download Lite APK (~45 KB)</a>
+        <div id="liteUrlBox" class="link-preview">Connecting to latest release…</div>
+      </article>
     </section>
 
     <section class="tips">
@@ -445,8 +462,9 @@
       return "";
     }
 
-    function formatMB(bytes) {
+    function formatSize(bytes) {
       if (!bytes) return "";
+      if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
       return (bytes / (1024 * 1024)).toFixed(1) + " MB";
     }
 
@@ -510,6 +528,7 @@
         const linuxRpm = byName("BreakingNews.lk-linux-x64.rpm");
         const linuxTar = byName("BreakingNews.lk-linux-x64.tar.gz");
         const linuxArmApp = byName("BreakingNews.lk-linux-arm64.AppImage");
+        const liteApk = byName("BreakingNews.lk-Lite.apk");
 
         const published = data.published_at ? new Date(data.published_at).toLocaleDateString() : "";
         banner.innerHTML = `<strong>Live &amp; Ready!</strong> Release files found${published ? " (updated " + published + ")" : ""}. <a href="${releasesPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">View all files on Releases page</a>`;
@@ -517,13 +536,13 @@
 
         setLink("apkBtn", apk?.browser_download_url, releasesPage);
         document.getElementById("apkUrlBox").textContent = apk?.browser_download_url || apkFallback;
-        document.getElementById("apkSize").textContent = apk ? `APK • ${formatMB(apk.size)}` : "APK";
+        document.getElementById("apkSize").textContent = apk ? `APK • ${formatSize(apk.size)}` : "APK";
         wireCopy("apkCopy", apk?.browser_download_url || apkFallback);
 
         const winPrimary = setup || portable;
         setLink("exeBtn", winPrimary?.browser_download_url, releasesPage);
         document.getElementById("exeUrlBox").textContent = winPrimary?.browser_download_url || setupFallback;
-        document.getElementById("exeSize").textContent = winPrimary ? `EXE • ${formatMB(winPrimary.size)}` : "EXE";
+        document.getElementById("exeSize").textContent = winPrimary ? `EXE • ${formatSize(winPrimary.size)}` : "EXE";
         wireCopy("exeCopy", winPrimary?.browser_download_url || setupFallback);
         if (setup && portable) setLink("portableLink", portable.browser_download_url);
 
@@ -532,7 +551,7 @@
         if (macArmZip) setLink("macArmZip", macArmZip.browser_download_url);
         if (macX64Zip) setLink("macX64Zip", macX64Zip.browser_download_url);
         document.getElementById("macUrlBox").textContent = macArmDmg?.browser_download_url || `${base}/BreakingNews.lk-mac-arm64.dmg`;
-        document.getElementById("macSize").textContent = macArmDmg ? `DMG • ${formatMB(macArmDmg.size)}` : "Building on next push";
+        document.getElementById("macSize").textContent = macArmDmg ? `DMG • ${formatSize(macArmDmg.size)}` : "Building on next push";
 
         setLink("linuxAppBtn", linuxApp?.browser_download_url, releasesPage);
         setLink("linuxDebBtn", linuxDeb?.browser_download_url, releasesPage);
@@ -540,7 +559,11 @@
         if (linuxTar) setLink("linuxTarLink", linuxTar.browser_download_url);
         if (linuxArmApp) setLink("linuxArmLink", linuxArmApp.browser_download_url);
         document.getElementById("linuxUrlBox").textContent = linuxApp?.browser_download_url || `${base}/BreakingNews.lk-linux-x64.AppImage`;
-        document.getElementById("linuxSize").textContent = linuxApp ? `AppImage • ${formatMB(linuxApp.size)}` : "Building on next push";
+        document.getElementById("linuxSize").textContent = linuxApp ? `AppImage • ${formatSize(linuxApp.size)}` : "Building on next push";
+
+        setLink("liteApkBtn", liteApk?.browser_download_url, releasesPage);
+        document.getElementById("liteUrlBox").textContent = liteApk?.browser_download_url || `${base}/BreakingNews.lk-Lite.apk`;
+        document.getElementById("liteSize").textContent = liteApk ? `APK • ${formatSize(liteApk.size)}` : "Building on next push";
       } catch {
         banner.innerHTML = `<strong>Waiting for build:</strong> Open <a href="${actionsPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">GitHub Actions for ${repo}</a> and wait for all platform jobs to turn green.`;
         banner.className = "status-banner";
@@ -550,6 +573,7 @@
         setLink("macX64Btn", "", actionsPage);
         setLink("linuxAppBtn", "", actionsPage);
         setLink("linuxDebBtn", "", actionsPage);
+        setLink("liteApkBtn", "", actionsPage);
         wireCopy("apkCopy", apkFallback);
         wireCopy("exeCopy", setupFallback);
       }

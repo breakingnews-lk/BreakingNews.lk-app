@@ -274,11 +274,81 @@ jobs:
           path: release-mobile/*
           if-no-files-found: error
 
+  build-lite:
+    name: Build Lite Android/Chromebook APK (~45 KB)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (for tiny Android Lite APK)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build Zero-Dependency Android Lite APK
+        run: |
+          set -e
+          mkdir -p release-lite
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR=$(ls -d "$SDK_ROOT"/build-tools/* 2>/dev/null | sort -V | tail -n 1)
+          PLATFORM_JAR=$(ls "$SDK_ROOT"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+          echo "Using android.jar: $PLATFORM_JAR"
+          test -n "$BUILD_TOOLS_DIR" && test -f "$PLATFORM_JAR"
+
+          WORK=$(mktemp -d)
+          mkdir -p "$WORK/res/mipmap-xxxhdpi" "$WORK/compiled" "$WORK/gen" "$WORK/classes" "$WORK/dex"
+          cp app/src/main/res/mipmap-xxxhdpi/ic_launcher.png "$WORK/res/mipmap-xxxhdpi/ic_launcher.png"
+
+          "$BUILD_TOOLS_DIR/aapt2" compile --dir "$WORK/res" -o "$WORK/compiled/res.zip"
+          "$BUILD_TOOLS_DIR/aapt2" link \
+            -I "$PLATFORM_JAR" \
+            --manifest lite/android/AndroidManifest.xml \
+            --java "$WORK/gen" \
+            -o "$WORK/unsigned.apk" \
+            "$WORK/compiled/res.zip"
+
+          javac -source 1.8 -target 1.8 -cp "$PLATFORM_JAR" -d "$WORK/classes" \
+            "$WORK/gen/com/aistudio/breakingnewslk/lite/R.java" \
+            lite/android/src/com/aistudio/breakingnewslk/lite/LiteMainActivity.java
+
+          CLASS_FILES=$(find "$WORK/classes" -name '*.class')
+          "$BUILD_TOOLS_DIR/d8" --lib "$PLATFORM_JAR" --min-api 24 --output "$WORK/dex" $CLASS_FILES
+
+          (cd "$WORK/dex" && zip -q "$WORK/unsigned.apk" classes.dex)
+          "$BUILD_TOOLS_DIR/zipalign" -f -p 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
+
+          KEYSTORE="$PWD/debug.keystore"
+          if [ ! -f "$KEYSTORE" ]; then
+            KEYSTORE="$WORK/debug.keystore"
+            keytool -genkeypair -v -keystore "$KEYSTORE" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --ks-key-alias androiddebugkey \
+            --out release-lite/BreakingNews.lk-Lite.apk \
+            "$WORK/aligned.apk"
+
+          rm -rf "$WORK"
+          ls -lh release-lite/
+
+      - name: Upload Lite Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: BreakingNews.lk-Lite
+          path: release-lite/*
+          if-no-files-found: error
+
   publish-release:
     name: Publish Permanent Download Links
     runs-on: ubuntu-latest
-    needs: [ build-windows, build-macos, build-linux, build-android-and-pwa ]
-    if: always() && (needs.build-windows.result == 'success' || needs.build-macos.result == 'success' || needs.build-linux.result == 'success' || needs.build-android-and-pwa.result == 'success')
+    needs: [ build-windows, build-macos, build-linux, build-android-and-pwa, build-lite ]
+    if: always() && (needs.build-windows.result == 'success' || needs.build-macos.result == 'success' || needs.build-linux.result == 'success' || needs.build-android-and-pwa.result == 'success' || needs.build-lite.result == 'success')
     steps:
       - name: Prepare release folder
         run: mkdir -p release-assets
@@ -313,6 +383,14 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: BreakingNews.lk-Linux
+          path: release-assets
+
+      - name: Download Lite artifact
+        if: needs.build-lite.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: BreakingNews.lk-Lite
           path: release-assets
 
       - name: List final release assets
@@ -360,7 +438,11 @@ jobs:
             - **ARM64 (Raspberry Pi OS 64-bit / ARM laptops):** `.AppImage`, `.deb`, `.rpm`, `.pacman`, `.tar.gz`, `.zip`
             - **ARMv7l (32-bit Raspberry Pi / ARM):** `.AppImage`, `.deb`, `.tar.gz`
 
+            ### Lite Edition (Separate App — Does NOT replace full versions)
+            - **Lite Android / Chromebook APK (~45 KB):** https://github.com/${{ github.repository }}/releases/latest/download/BreakingNews.lk-Lite.apk
+
             ### Build Status
+            - Lite APK: **${{ needs.build-lite.result }}**
             - Android / Chromebook / PWA: **${{ needs.build-android-and-pwa.result }}**
             - Windows (all architectures): **${{ needs.build-windows.result }}**
             - macOS (all architectures): **${{ needs.build-macos.result }}**
