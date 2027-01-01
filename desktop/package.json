@@ -101,8 +101,7 @@
       "artifactName": "BreakingNews.lk-mac-${arch}.${ext}"
     },
     "dmg": {
-      "title": "BreakingNews.lk",
-      "icon": "assets/icon.png"
+      "title": "BreakingNews.lk"
     },
     "pkg": {
       "allowAnywhere": true,
