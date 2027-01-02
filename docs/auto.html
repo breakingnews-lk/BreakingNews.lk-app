@@ -38,7 +38,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", "Helvetica Neue", Arial, sans-serif;
       background: var(--surface);
       color: var(--black);
       min-height: 100vh;
@@ -474,6 +474,58 @@
     .social-section .social-bar {
       padding: 0;
     }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid var(--coral);
+      background: #FFFFFF;
+      color: #0A0A0A;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease, background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
+      box-shadow: 0 0 12px rgba(241, 102, 72, 0.55);
+      transform: scale(1.04);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.95);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    html[lang="si"] body,
+    html[lang="si"] h1,
+    html[lang="si"] .badge,
+    html[lang="si"] .tagline,
+    html[lang="si"] .btn,
+    html[lang="si"] .social-heading {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html[lang="si"] .desc,
+    html[lang="si"] .status,
+    html[lang="si"] .ios-steps {
+      line-height: 1.7;
+    }
   </style>
 </head>
 <body data-theme="light">
@@ -483,7 +535,8 @@
       <span class="logo-fallback" style="display:none;">BreakingNews<span>.lk</span></span>
     </a>
     <div class="header-right">
-      <span class="tagline">Official Smart Download</span>
+      <span class="tagline" data-i18n="tagline">Official Smart Download</span>
+      <button class="lang-btn" id="langToggle" type="button" aria-pressed="false" aria-label="සිංහලට මාරු කරන්න" title="සිංහල / English">සිංහල</button>
       <div class="theme-wrap">
         <div class="theme-text">
           <span class="theme-label" id="themeLabel">Light Mode</span>
@@ -510,7 +563,7 @@
         <div class="file-meta" id="fileMeta"></div>
       </div>
 
-      <div class="ios-steps" id="iosSteps" style="display:none;">
+      <div class="ios-steps" id="iosSteps" style="display:none;" data-i18n-html="ios_steps">
         <strong>Install on iPhone / iPad:</strong><br />
         1. Open <strong>breakingnews.lk</strong> in <strong>Safari</strong>.<br />
         2. Tap the <strong>Share</strong> button.<br />
@@ -523,14 +576,14 @@
       <a class="btn btn-outline" id="altBtn" href="#" style="display:none;">Alternate Version</a>
 
       <div class="footer-links">
-        <a href="index.html">Choose manually</a>
-        <a href="https://github.com/breakingnews-lk/BreakingNews.lk-app/releases" target="_blank" rel="noopener">All Releases</a>
+        <a href="index.html" data-i18n="choose_manually_link">Choose manually</a>
+        <a href="https://github.com/breakingnews-lk/BreakingNews.lk-app/releases" target="_blank" rel="noopener" data-i18n="all_releases">All Releases</a>
       </div>
     </div>
   </main>
 
   <section class="social-section" aria-label="Official links">
-    <div class="social-heading">Follow &amp; Visit Our Official Pages</div>
+    <div class="social-heading" data-i18n="social_heading">Follow &amp; Visit Our Official Pages</div>
     <nav class="social-bar" aria-label="Official links">
       <a class="social-btn social-yt" href="https://www.youtube.com/channel/UCqlAV95kOOIO9jdKWf3ZTFw" target="_blank" rel="noopener">YouTube</a>
       <a class="social-btn social-fb" href="https://www.facebook.com/www.breakingnews.lk/" target="_blank" rel="noopener">Facebook</a>
@@ -539,7 +592,7 @@
     </nav>
   </section>
 
-  <footer>&copy; <span id="year"></span> Official BreakingNews.lk &bull; Smart download link</footer>
+  <footer>&copy; <span id="year"></span> <span data-i18n="footer_text">Official BreakingNews.lk • Smart download link</span></footer>
 
   <script>
     const REPO = "breakingnews-lk/BreakingNews.lk-app";
@@ -548,29 +601,216 @@
 
     document.getElementById("year").textContent = String(new Date().getFullYear());
 
+    const I18N = {
+      en: {
+        page_title: "Official BreakingNews.lk — Smart Download",
+        tagline: "Official Smart Download",
+        lang_btn: "සිංහල",
+        lang_aria: "සිංහලට මාරු කරන්න",
+        theme_light: "Light Mode",
+        theme_dark: "Dark Mode",
+        theme_hint_light: "Bright white screen • tap for dark",
+        theme_hint_dark: "Dark screen (easy on eyes) • tap for light",
+        detecting_badge: "Detecting your device…",
+        detecting_title: "Finding the right version",
+        detecting_desc: "Checking your operating system and processor so we can grab the exact BreakingNews.lk app for you.",
+        detected_prefix: "Detected: ",
+        ready_title: (os) => "Ready for " + os,
+        ready_status: "Ready to download. Tap Download Now whenever you're ready.",
+        missing_status: "We couldn't find this exact build automatically — tap Choose Manually below.",
+        btn_download_now: "Download Now",
+        btn_choose_manually: "Choose Manually",
+        btn_choose_device: "Choose Your Device",
+        btn_open_site: "Open BreakingNews.lk",
+        btn_pwa_zip: "Download PWA Package (ZIP)",
+        ios_title: "Add BreakingNews.lk to your Home Screen",
+        ios_steps: "<strong>Install on iPhone / iPad:</strong><br />1. Open <strong>breakingnews.lk</strong> in <strong>Safari</strong>.<br />2. Tap the <strong>Share</strong> button.<br />3. Tap <strong>Add to Home Screen</strong>.",
+        unknown_title: "Pick your version",
+        meta_release: (sz) => "Latest release • " + sz,
+        meta_fallback: "Latest GitHub release link",
+        choose_manually_link: "Choose manually",
+        all_releases: "All Releases",
+        social_heading: "Follow & Visit Our Official Pages",
+        footer_text: "Official BreakingNews.lk • Smart download link",
+        os_ios: "iPhone / iPad (iOS)",
+        note_ios: "Apple requires Safari's Add to Home Screen for web apps instead of direct downloads.",
+        os_chromeos: "Chromebook (ChromeOS)",
+        alt_chromeos: "Download Lite APK (~45 KB)",
+        note_chromeos: "Install the APK directly on ChromeOS.",
+        os_android: "Android",
+        alt_android: "Need smaller? Download Lite APK (~45 KB)",
+        note_android: "Works on Samsung, Pixel, Xiaomi, Oppo, Vivo, OnePlus, Motorola, Huawei & more.",
+        os_win_arm: "Windows (ARM64)",
+        alt_win_arm: "Download Portable ZIP (ARM64)",
+        note_win_arm: "Matched your ARM64 Windows PC (Surface / Snapdragon).",
+        os_win_32: "Windows (32-bit)",
+        alt_win_32: "Download 32-bit Portable EXE",
+        note_win_32: "Matched your 32-bit Windows PC.",
+        os_win_64: "Windows (64-bit)",
+        alt_win_64: "Need no-install? Download Portable EXE",
+        note_win_64: "Matched your 64-bit Windows 10 / 11 PC.",
+        os_mac_arm: "macOS (Apple Silicon)",
+        alt_mac_arm: "Using an Intel Mac? Download Intel ZIP",
+        note_mac_arm: "Matched your Apple Silicon Mac (M1–M4).",
+        os_mac_x64: "macOS (Intel)",
+        alt_mac_x64: "Using Apple Silicon (M1–M4)? Download ARM64 ZIP",
+        note_mac_x64: "Matched your Intel Mac.",
+        os_mac_any: "macOS (Apple Silicon / Intel)",
+        alt_mac_any: "Using an Intel Mac? Download Intel ZIP",
+        note_mac_any: "Download Apple Silicon ZIP (M1–M4), or choose Intel ZIP below.",
+        os_linux_armv7: "Linux (ARMv7l / 32-bit)",
+        alt_linux_armv7: "Download Debian (.deb) ARMv7l",
+        note_linux_armv7: "Matched your 32-bit ARM / Raspberry Pi Linux device.",
+        os_linux_arm64: "Linux (ARM64)",
+        alt_linux_arm64: "Download Ubuntu / Debian (.deb) ARM64",
+        note_linux_arm64: "Matched your 64-bit ARM Linux device.",
+        os_linux_x64: "Linux (64-bit)",
+        alt_linux_x64: "Ubuntu / Debian / Mint? Download .deb",
+        note_linux_x64: "Matched your 64-bit Linux PC.",
+        os_unknown: "Unknown Device",
+        note_unknown: "We couldn't tell your device automatically—pick your version from the list."
+      },
+      si: {
+        page_title: "නිල BreakingNews.lk — ස්මාර්ට් බාගත කිරීම",
+        tagline: "නිල ස්මාර්ට් බාගත කිරීම",
+        lang_btn: "English (ඉංග්‍රීසි)",
+        lang_aria: "ඉංග්‍රීසියට මාරු කරන්න / Switch to English",
+        theme_light: "ආලෝක මාදිලිය",
+        theme_dark: "අඳුරු මාදිලිය",
+        theme_hint_light: "දීප්තිමත් සුදු තිරය • අඳුරු කිරීමට ඔබන්න",
+        theme_hint_dark: "අඳුරු තිරය (ඇසට පහසුයි) • ආලෝක කිරීමට ඔබන්න",
+        detecting_badge: "ඔබේ උපාංගය හඳුනාගනිමින්…",
+        detecting_title: "සුදුසු අනුවාදය සොයමින්",
+        detecting_desc: "ඔබේ උපාංගයට හරියටම ගැලපෙන BreakingNews.lk ඇප් එක තෝරා ගැනීමට පද්ධතිය පරීක්ෂා කරමින්.",
+        detected_prefix: "හඳුනාගත්තේ: ",
+        ready_title: (os) => os + " සඳහා සූදානම්",
+        ready_status: "බාගත කිරීමට සූදානම්. ඔබ සූදානම් විට \"දැන් බාගත කරන්න\" ඔබන්න.",
+        missing_status: "මෙම ගොනුව ස්වයංක්‍රීයව සොයාගත නොහැකි විය — පහත \"අතින් තෝරන්න\" ඔබන්න.",
+        btn_download_now: "දැන් බාගත කරන්න",
+        btn_choose_manually: "අතින් තෝරන්න",
+        btn_choose_device: "ඔබේ උපාංගය තෝරන්න",
+        btn_open_site: "BreakingNews.lk විවෘත කරන්න",
+        btn_pwa_zip: "PWA පැකේජය බාගත කරන්න (ZIP)",
+        ios_title: "BreakingNews.lk ඔබේ මුල් තිරයට එක් කරන්න",
+        ios_steps: "<strong>iPhone / iPad හි ස්ථාපනය කරන්න:</strong><br />1. <strong>Safari</strong> බ්‍රවුසරයෙන් <strong>breakingnews.lk</strong> විවෘත කරන්න.<br />2. <strong>Share</strong> බොත්තම ඔබන්න.<br />3. <strong>Add to Home Screen</strong> ඔබන්න.",
+        unknown_title: "ඔබේ අනුවාදය තෝරන්න",
+        meta_release: (sz) => "නවතම නිකුතුව • " + sz,
+        meta_fallback: "නවතම GitHub නිකුතු සබැඳිය",
+        choose_manually_link: "අතින් තෝරන්න",
+        all_releases: "සියලුම නිකුතු",
+        social_heading: "අපගේ නිල පිටු අනුගමනය කර පිවිසෙන්න",
+        footer_text: "නිල BreakingNews.lk • ස්මාර්ට් බාගත සබැඳිය",
+        os_ios: "iPhone / iPad (iOS)",
+        note_ios: "Apple iPhone / iPad සඳහා Safari හි \"Add to Home Screen\" භාවිතා කර ඇප් එක එක් කරන්න.",
+        os_chromeos: "Chromebook (ChromeOS)",
+        alt_chromeos: "Lite APK බාගත කරන්න (~45 KB)",
+        note_chromeos: "ChromeOS මත APK ගොනුව කෙලින්ම ස්ථාපනය කරන්න.",
+        os_android: "Android",
+        alt_android: "කුඩා ගොනුවක් අවශ්‍යද? Lite APK (~45 KB)",
+        note_android: "Samsung, Pixel, Xiaomi, Oppo, Vivo, OnePlus, Motorola, Huawei සහ සියලුම Android දුරකථන සඳහා.",
+        os_win_arm: "Windows (ARM64)",
+        alt_win_arm: "Portable ZIP බාගත කරන්න (ARM64)",
+        note_win_arm: "ඔබේ ARM64 Windows පරිගණකයට ගැලපෙන අනුවාදය (Surface / Snapdragon).",
+        os_win_32: "Windows (32-bit)",
+        alt_win_32: "32-bit Portable EXE බාගත කරන්න",
+        note_win_32: "ඔබේ 32-bit Windows පරිගණකයට ගැලපෙන අනුවාදය.",
+        os_win_64: "Windows (64-bit)",
+        alt_win_64: "ස්ථාපනය නොකර භාවිතා කිරීමට? Portable EXE",
+        note_win_64: "ඔබේ 64-bit Windows 10 / 11 පරිගණකයට ගැලපෙන අනුවාදය.",
+        os_mac_arm: "macOS (Apple Silicon)",
+        alt_mac_arm: "Intel Mac එකක්ද? Intel ZIP බාගත කරන්න",
+        note_mac_arm: "ඔබේ Apple Silicon Mac (M1–M4) පරිගණකයට ගැලපෙන අනුවාදය.",
+        os_mac_x64: "macOS (Intel)",
+        alt_mac_x64: "Apple Silicon (M1–M4) ද? ARM64 ZIP බාගත කරන්න",
+        note_mac_x64: "ඔබේ Intel Mac පරිගණකයට ගැලපෙන අනුවාදය.",
+        os_mac_any: "macOS (Apple Silicon / Intel)",
+        alt_mac_any: "Intel Mac එකක්ද? Intel ZIP බාගත කරන්න",
+        note_mac_any: "Apple Silicon ZIP (M1–M4) බාගත කරන්න, නැතහොත් පහතින් Intel ZIP තෝරන්න.",
+        os_linux_armv7: "Linux (ARMv7l / 32-bit)",
+        alt_linux_armv7: "Debian (.deb) ARMv7l බාගත කරන්න",
+        note_linux_armv7: "ඔබේ 32-bit ARM / Raspberry Pi Linux උපාංගයට ගැලපෙන අනුවාදය.",
+        os_linux_arm64: "Linux (ARM64)",
+        alt_linux_arm64: "Ubuntu / Debian (.deb) ARM64 බාගත කරන්න",
+        note_linux_arm64: "ඔබේ 64-bit ARM Linux උපාංගයට ගැලපෙන අනුවාදය.",
+        os_linux_x64: "Linux (64-bit)",
+        alt_linux_x64: "Ubuntu / Debian / Mint? .deb බාගත කරන්න",
+        note_linux_x64: "ඔබේ 64-bit Linux පරිගණකයට ගැලපෙන අනුවාදය.",
+        os_unknown: "නොදන්නා උපාංගයකි",
+        note_unknown: "ඔබේ උපාංගය ස්වයංක්‍රීයව හඳුනාගත නොහැකි විය — ලැයිස්තුවෙන් ඔබේ අනුවාදය තෝරන්න."
+      }
+    };
+
+    let currentLang = "en";
+    try { currentLang = localStorage.getItem("bn_lang") === "si" ? "si" : "en"; } catch (e) {}
+    function t() { return I18N[currentLang] || I18N.en; }
+
+    let lastRenderState = null;
+
     function applyTheme(theme) {
       const isDark = theme === "dark";
+      const dict = t();
       document.body.setAttribute("data-theme", isDark ? "dark" : "light");
       const btn = document.getElementById("themeToggle");
       const lbl = document.getElementById("themeLabel");
       const hint = document.getElementById("themeHint");
       if (btn) btn.setAttribute("aria-checked", String(isDark));
-      if (lbl) lbl.textContent = isDark ? "Dark Mode" : "Light Mode";
-      if (hint) hint.textContent = isDark
-        ? "Dark screen (easy on eyes) • tap for light"
-        : "Bright white screen • tap for dark";
+      if (lbl) lbl.textContent = isDark ? dict.theme_dark : dict.theme_light;
+      if (hint) hint.textContent = isDark ? dict.theme_hint_dark : dict.theme_hint_light;
     }
 
-    (function initTheme() {
-      let saved = "light";
-      try { saved = localStorage.getItem("bn_theme") || "light"; } catch (e) {}
-      applyTheme(saved);
-      const btn = document.getElementById("themeToggle");
-      if (btn) {
-        btn.addEventListener("click", () => {
+    function applyLanguage(lang) {
+      currentLang = lang === "si" ? "si" : "en";
+      const dict = t();
+      document.documentElement.lang = currentLang;
+      document.title = dict.page_title;
+
+      const langBtn = document.getElementById("langToggle");
+      if (langBtn) {
+        langBtn.textContent = dict.lang_btn;
+        langBtn.setAttribute("aria-pressed", String(currentLang === "si"));
+        langBtn.setAttribute("aria-label", dict.lang_aria);
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      applyTheme(document.body.getAttribute("data-theme") || "light");
+      if (lastRenderState) {
+        renderResult(lastRenderState);
+      } else {
+        document.getElementById("badge").textContent = dict.detecting_badge;
+        document.getElementById("title").textContent = dict.detecting_title;
+        document.getElementById("desc").textContent = dict.detecting_desc;
+      }
+    }
+
+    (function initThemeAndLang() {
+      let savedTheme = "light";
+      try { savedTheme = localStorage.getItem("bn_theme") || "light"; } catch (e) {}
+      applyTheme(savedTheme);
+      applyLanguage(currentLang);
+
+      const themeBtn = document.getElementById("themeToggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
           const next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
           try { localStorage.setItem("bn_theme", next); } catch (e) {}
           applyTheme(next);
+        });
+      }
+
+      const langBtn = document.getElementById("langToggle");
+      if (langBtn) {
+        langBtn.addEventListener("click", () => {
+          const next = currentLang === "si" ? "en" : "si";
+          try { localStorage.setItem("bn_lang", next); } catch (e) {}
+          applyLanguage(next);
         });
       }
     })();
@@ -605,29 +845,29 @@
       const isIOS = /iPhone|iPad|iPod/i.test(ua) || isIPadOS;
       if (isIOS) {
         return {
-          os: "iPhone / iPad (iOS)",
+          osKey: "os_ios",
+          noteKey: "note_ios",
           isIOS: true,
           candidates: [],
-          alt: null,
-          note: "Apple requires Safari's Add to Home Screen for web apps instead of direct downloads."
+          alt: null
         };
       }
 
       if (/CrOS/i.test(ua) || hintPlatform.includes("chrome os")) {
         return {
-          os: "Chromebook (ChromeOS)",
+          osKey: "os_chromeos",
+          noteKey: "note_chromeos",
           candidates: ["BreakingNews.lk.apk", "BreakingNews.lk-Lite.apk"],
-          alt: { label: "Download Lite APK (~45 KB)", file: "BreakingNews.lk-Lite.apk" },
-          note: "Install the APK directly on ChromeOS."
+          alt: { labelKey: "alt_chromeos", file: "BreakingNews.lk-Lite.apk" }
         };
       }
 
       if (/Android/i.test(ua) || hintPlatform.includes("android")) {
         return {
-          os: "Android",
+          osKey: "os_android",
+          noteKey: "note_android",
           candidates: ["BreakingNews.lk.apk", "BreakingNews.lk-Lite.apk"],
-          alt: { label: "Need smaller? Download Lite APK (~45 KB)", file: "BreakingNews.lk-Lite.apk" },
-          note: "Works on Samsung, Pixel, Xiaomi, Oppo, Vivo, OnePlus, Motorola, Huawei & more."
+          alt: { labelKey: "alt_android", file: "BreakingNews.lk-Lite.apk" }
         };
       }
 
@@ -638,50 +878,50 @@
 
         if (isArm) {
           return {
-            os: "Windows (ARM64)",
+            osKey: "os_win_arm",
+            noteKey: "note_win_arm",
             candidates: ["BreakingNews.lk-Setup-ARM64.exe", "BreakingNews.lk-win-arm64.zip", "BreakingNews.lk-Setup.exe"],
-            alt: { label: "Download Portable ZIP (ARM64)", file: "BreakingNews.lk-win-arm64.zip" },
-            note: "Matched your ARM64 Windows PC (Surface / Snapdragon)."
+            alt: { labelKey: "alt_win_arm", file: "BreakingNews.lk-win-arm64.zip" }
           };
         }
         if (is32) {
           return {
-            os: "Windows (32-bit)",
+            osKey: "os_win_32",
+            noteKey: "note_win_32",
             candidates: ["BreakingNews.lk-Setup-32bit.exe", "BreakingNews.lk-Portable-32bit.exe", "BreakingNews.lk-Setup.exe"],
-            alt: { label: "Download 32-bit Portable EXE", file: "BreakingNews.lk-Portable-32bit.exe" },
-            note: "Matched your 32-bit Windows PC."
+            alt: { labelKey: "alt_win_32", file: "BreakingNews.lk-Portable-32bit.exe" }
           };
         }
         return {
-          os: "Windows (64-bit)",
+          osKey: "os_win_64",
+          noteKey: "note_win_64",
           candidates: ["BreakingNews.lk-Setup.exe", "BreakingNews.lk-Portable.exe", "BreakingNews.lk-win-x64.zip"],
-          alt: { label: "Need no-install? Download Portable EXE", file: "BreakingNews.lk-Portable.exe" },
-          note: "Matched your 64-bit Windows 10 / 11 PC."
+          alt: { labelKey: "alt_win_64", file: "BreakingNews.lk-Portable.exe" }
         };
       }
 
       if (/Macintosh|Mac OS X/i.test(ua) || hintPlatform.includes("mac") || plat.includes("mac")) {
         if (hintArch.includes("arm")) {
           return {
-            os: "macOS (Apple Silicon)",
+            osKey: "os_mac_arm",
+            noteKey: "note_mac_arm",
             candidates: ["BreakingNews.lk-mac-arm64.zip", "BreakingNews.lk-mac-x64.zip"],
-            alt: { label: "Using an Intel Mac? Download Intel ZIP", file: "BreakingNews.lk-mac-x64.zip" },
-            note: "Matched your Apple Silicon Mac (M1–M4)."
+            alt: { labelKey: "alt_mac_arm", file: "BreakingNews.lk-mac-x64.zip" }
           };
         }
         if (hintArch.includes("x86")) {
           return {
-            os: "macOS (Intel)",
+            osKey: "os_mac_x64",
+            noteKey: "note_mac_x64",
             candidates: ["BreakingNews.lk-mac-x64.zip", "BreakingNews.lk-mac-arm64.zip"],
-            alt: { label: "Using Apple Silicon (M1–M4)? Download ARM64 ZIP", file: "BreakingNews.lk-mac-arm64.zip" },
-            note: "Matched your Intel Mac."
+            alt: { labelKey: "alt_mac_x64", file: "BreakingNews.lk-mac-arm64.zip" }
           };
         }
         return {
-          os: "macOS (Apple Silicon / Intel)",
+          osKey: "os_mac_any",
+          noteKey: "note_mac_any",
           candidates: ["BreakingNews.lk-mac-arm64.zip", "BreakingNews.lk-mac-x64.zip"],
-          alt: { label: "Using an Intel Mac? Download Intel ZIP", file: "BreakingNews.lk-mac-x64.zip" },
-          note: "Download Apple Silicon ZIP (M1–M4), or choose Intel ZIP below."
+          alt: { labelKey: "alt_mac_any", file: "BreakingNews.lk-mac-x64.zip" }
         };
       }
 
@@ -691,33 +931,33 @@
 
         if (isArmv7) {
           return {
-            os: "Linux (ARMv7l / 32-bit)",
+            osKey: "os_linux_armv7",
+            noteKey: "note_linux_armv7",
             candidates: ["BreakingNews.lk-linux-armv7l.AppImage", "BreakingNews.lk-linux-armv7l.deb", "BreakingNews.lk-linux-armv7l.tar.gz"],
-            alt: { label: "Download Debian (.deb) ARMv7l", file: "BreakingNews.lk-linux-armv7l.deb" },
-            note: "Matched your 32-bit ARM / Raspberry Pi Linux device."
+            alt: { labelKey: "alt_linux_armv7", file: "BreakingNews.lk-linux-armv7l.deb" }
           };
         }
         if (isArm64) {
           return {
-            os: "Linux (ARM64)",
+            osKey: "os_linux_arm64",
+            noteKey: "note_linux_arm64",
             candidates: ["BreakingNews.lk-linux-arm64.AppImage", "BreakingNews.lk-linux-arm64.deb", "BreakingNews.lk-linux-arm64.tar.gz"],
-            alt: { label: "Download Ubuntu / Debian (.deb) ARM64", file: "BreakingNews.lk-linux-arm64.deb" },
-            note: "Matched your 64-bit ARM Linux device."
+            alt: { labelKey: "alt_linux_arm64", file: "BreakingNews.lk-linux-arm64.deb" }
           };
         }
         return {
-          os: "Linux (64-bit)",
+          osKey: "os_linux_x64",
+          noteKey: "note_linux_x64",
           candidates: ["BreakingNews.lk-linux-x64.AppImage", "BreakingNews.lk-linux-x64.deb", "BreakingNews.lk-linux-x64.pacman"],
-          alt: { label: "Ubuntu / Debian / Mint? Download .deb", file: "BreakingNews.lk-linux-x64.deb" },
-          note: "Matched your 64-bit Linux PC."
+          alt: { labelKey: "alt_linux_x64", file: "BreakingNews.lk-linux-x64.deb" }
         };
       }
 
       return {
-        os: "Unknown Device",
+        osKey: "os_unknown",
+        noteKey: "note_unknown",
         candidates: [],
-        alt: null,
-        note: "We couldn't tell your device automatically—pick your version from the list."
+        alt: null
       };
     }
 
@@ -743,7 +983,8 @@
       return BASE + fallbackFile;
     }
 
-    async function start() {
+    function renderResult(state) {
+      const dict = t();
       const badge = document.getElementById("badge");
       const title = document.getElementById("title");
       const desc = document.getElementById("desc");
@@ -755,36 +996,78 @@
       const primaryBtn = document.getElementById("primaryBtn");
       const altBtn = document.getElementById("altBtn");
 
-      const [device, assets] = await Promise.all([detectDevice(), fetchLatestAssets()]);
-      const findAsset = (name) => (assets ? assets.find((a) => a && a.name === name) : null);
+      const { device, assets, chosenName, chosenAsset, altAsset, hasAlt, downloadUrl } = state;
+      const osLabel = dict[device.osKey] || device.osKey;
+      const noteText = dict[device.noteKey] || "";
 
-      badge.textContent = "Detected: " + device.os;
+      badge.textContent = dict.detected_prefix + osLabel;
 
       if (device.isIOS) {
-        title.textContent = "Add BreakingNews.lk to your Home Screen";
-        desc.textContent = device.note;
+        title.textContent = dict.ios_title;
+        desc.textContent = noteText;
         iosSteps.style.display = "block";
-        primaryBtn.textContent = "Open BreakingNews.lk";
+        iosSteps.innerHTML = dict.ios_steps;
+        primaryBtn.textContent = dict.btn_open_site;
         primaryBtn.href = "https://breakingnews.lk/";
+        primaryBtn.removeAttribute("download");
         primaryBtn.style.display = "flex";
-        altBtn.textContent = "Download PWA Package (ZIP)";
+        altBtn.textContent = dict.btn_pwa_zip;
         altBtn.href = BASE + "BreakingNews.lk-PWA-Web.zip";
         altBtn.style.display = "flex";
+        status.textContent = "";
         return;
       }
 
       if (!device.candidates.length) {
-        title.textContent = "Pick your version";
-        desc.textContent = device.note;
-        primaryBtn.textContent = "Choose Your Device";
+        title.textContent = dict.unknown_title;
+        desc.textContent = noteText;
+        primaryBtn.textContent = dict.btn_choose_device;
         primaryBtn.href = "index.html";
+        primaryBtn.removeAttribute("download");
+        primaryBtn.style.display = "flex";
+        altBtn.style.display = "none";
+        status.textContent = "";
+        return;
+      }
+
+      title.textContent = dict.ready_title(osLabel);
+      desc.textContent = noteText;
+      fileBox.style.display = "block";
+      fileName.textContent = chosenName;
+      fileMeta.textContent = chosenAsset ? dict.meta_release(formatSize(chosenAsset.size)) : dict.meta_fallback;
+
+      if (hasAlt) {
+        altBtn.textContent = dict[device.alt.labelKey] || device.alt.file;
+        altBtn.href = safeGithubUrl(altAsset && altAsset.browser_download_url, device.alt.file);
+        altBtn.setAttribute("download", device.alt.file);
+        altBtn.style.display = "flex";
+      } else {
+        altBtn.style.display = "none";
+      }
+
+      if (assets && !chosenAsset) {
+        status.textContent = dict.missing_status;
+        primaryBtn.href = "index.html";
+        primaryBtn.removeAttribute("download");
+        primaryBtn.textContent = dict.btn_choose_manually;
         primaryBtn.style.display = "flex";
         return;
       }
 
-      let chosenName = device.candidates[0];
+      primaryBtn.href = downloadUrl;
+      primaryBtn.setAttribute("download", chosenName);
+      primaryBtn.textContent = dict.btn_download_now;
+      primaryBtn.style.display = "flex";
+      status.textContent = dict.ready_status;
+    }
+
+    async function start() {
+      const [device, assets] = await Promise.all([detectDevice(), fetchLatestAssets()]);
+      const findAsset = (name) => (assets ? assets.find((a) => a && a.name === name) : null);
+
+      let chosenName = device.candidates[0] || "";
       let chosenAsset = null;
-      if (assets) {
+      if (assets && device.candidates.length) {
         for (const name of device.candidates) {
           const found = findAsset(name);
           if (found) {
@@ -795,47 +1078,12 @@
         }
       }
 
-      const downloadUrl = safeGithubUrl(chosenAsset && chosenAsset.browser_download_url, chosenName);
+      const altAsset = device.alt ? findAsset(device.alt.file) : null;
+      const hasAlt = Boolean(device.alt && (!assets || altAsset));
+      const downloadUrl = chosenName ? safeGithubUrl(chosenAsset && chosenAsset.browser_download_url, chosenName) : "index.html";
 
-      title.textContent = "Ready for " + device.os;
-      desc.textContent = device.note;
-      fileBox.style.display = "block";
-      fileName.textContent = chosenName;
-      fileMeta.textContent = chosenAsset ? ("Latest release • " + formatSize(chosenAsset.size)) : "Latest GitHub release link";
-
-      const showButtons = (label) => {
-        primaryBtn.textContent = label || "Download Now";
-        primaryBtn.style.display = "flex";
-        if (hasAlt) altBtn.style.display = "flex";
-      };
-
-      let hasAlt = false;
-      primaryBtn.textContent = "Download Now";
-      primaryBtn.href = downloadUrl;
-      primaryBtn.setAttribute("download", chosenName);
-      primaryBtn.style.display = "none";
-      altBtn.style.display = "none";
-
-      if (device.alt) {
-        const altAsset = findAsset(device.alt.file);
-        if (!assets || altAsset) {
-          hasAlt = true;
-          altBtn.textContent = device.alt.label;
-          altBtn.href = safeGithubUrl(altAsset && altAsset.browser_download_url, device.alt.file);
-          altBtn.setAttribute("download", device.alt.file);
-        }
-      }
-
-      if (assets && !chosenAsset) {
-        status.textContent = "We couldn't find this exact build automatically — tap Choose Manually below.";
-        primaryBtn.href = "index.html";
-        primaryBtn.removeAttribute("download");
-        showButtons("Choose Manually");
-        return;
-      }
-
-      status.textContent = "Ready to download. Tap Download Now whenever you're ready.";
-      showButtons("Download Now");
+      lastRenderState = { device, assets, chosenName, chosenAsset, altAsset, hasAlt, downloadUrl };
+      renderResult(lastRenderState);
     }
 
     start();
