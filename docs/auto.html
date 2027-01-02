@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -740,8 +740,8 @@
       }
     };
 
-    let currentLang = "en";
-    try { currentLang = localStorage.getItem("bn_lang") === "si" ? "si" : "en"; } catch (e) {}
+    let currentLang = "si";
+    try { currentLang = localStorage.getItem("bn_lang") === "en" ? "en" : "si"; } catch (e) {}
     function t() { return I18N[currentLang] || I18N.en; }
 
     let lastRenderState = null;
