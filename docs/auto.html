@@ -38,7 +38,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
+    .logo-pill {
       background: var(--white);
       color: var(--black);
       font-weight: 900;
@@ -46,10 +46,35 @@
       letter-spacing: -0.02em;
       padding: 6px 12px;
       border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
       text-decoration: none;
     }
 
-    .brand span { color: var(--red); }
+    .logo-pill img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-fallback span { color: var(--red); }
+
+    .card-logo {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card-logo img {
+      height: 44px;
+      max-width: 100%;
+      width: auto;
+      display: block;
+    }
 
     .tagline {
       color: var(--coral);
@@ -226,12 +251,18 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews<span>.lk</span></a>
+    <a class="logo-pill" href="https://breakingnews.lk/" target="_blank" rel="noopener">
+      <img src="logo.png" alt="BreakingNews.lk" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+      <span class="logo-fallback" style="display:none;">BreakingNews<span>.lk</span></span>
+    </a>
     <span class="tagline">Smart Device Download</span>
   </header>
 
   <main>
     <div class="card">
+      <div class="card-logo">
+        <img src="logo.png" alt="BreakingNews.lk" onerror="this.parentElement.style.display='none';" />
+      </div><br />
       <div class="badge" id="badge">Detecting your device…</div>
       <h1 id="title">Finding the right version</h1>
       <p class="desc" id="desc">Checking your operating system and processor so we can grab the exact BreakingNews.lk app for you.</p>
@@ -501,18 +532,26 @@
       fileName.textContent = chosenName;
       fileMeta.textContent = chosenAsset ? ("Latest release • " + formatSize(chosenAsset.size)) : "Latest GitHub release link";
 
+      const showButtons = (label) => {
+        primaryBtn.textContent = label || "Download Now";
+        primaryBtn.style.display = "flex";
+        if (hasAlt) altBtn.style.display = "flex";
+      };
+
+      let hasAlt = false;
       primaryBtn.textContent = "Download Now";
       primaryBtn.href = downloadUrl;
       primaryBtn.setAttribute("download", chosenName);
-      primaryBtn.style.display = "flex";
+      primaryBtn.style.display = "none";
+      altBtn.style.display = "none";
 
       if (device.alt) {
         const altAsset = findAsset(device.alt.file);
         if (!assets || altAsset) {
+          hasAlt = true;
           altBtn.textContent = device.alt.label;
           altBtn.href = safeGithubUrl(altAsset && altAsset.browser_download_url, device.alt.file);
           altBtn.setAttribute("download", device.alt.file);
-          altBtn.style.display = "flex";
         }
       }
 
@@ -520,12 +559,13 @@
         status.textContent = "This build hasn't finished publishing yet — check All Releases below.";
         primaryBtn.href = RELEASES_PAGE;
         primaryBtn.removeAttribute("download");
-        primaryBtn.textContent = "Open Releases Page";
+        showButtons("Open Releases Page");
         return;
       }
 
       if (noAuto) {
         status.textContent = "Auto-download paused (preview mode). Tap Download Now to start.";
+        showButtons("Download Now");
         return;
       }
 
@@ -543,8 +583,13 @@
         if (secondsLeft <= 0) {
           clearInterval(tick);
           cancelBtn.style.display = "none";
-          status.textContent = "Download started! If nothing happens, tap Download Now above.";
+          status.textContent = "Downloading " + chosenName + "…";
           window.location.href = downloadUrl;
+          setTimeout(() => {
+            if (cancelled) return;
+            status.textContent = "Download started! Didn't get the file? Tap Download Again below.";
+            showButtons("Download Again");
+          }, 1500);
         } else {
           status.textContent = "Starting download in " + secondsLeft + " second" + (secondsLeft === 1 ? "" : "s") + "…";
         }
@@ -555,6 +600,7 @@
         clearInterval(tick);
         cancelBtn.style.display = "none";
         status.textContent = "Automatic download cancelled. Tap Download Now whenever you're ready.";
+        showButtons("Download Now");
       });
     }
 
