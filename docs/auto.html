@@ -361,24 +361,24 @@
         if (hintArch.includes("arm")) {
           return {
             os: "macOS (Apple Silicon)",
-            candidates: ["BreakingNews.lk-mac-arm64.dmg", "BreakingNews.lk-mac-universal.dmg", "BreakingNews.lk-mac-arm64.zip"],
-            alt: { label: "Download Universal DMG (All Macs)", file: "BreakingNews.lk-mac-universal.dmg" },
+            candidates: ["BreakingNews.lk-mac-arm64.zip", "BreakingNews.lk-mac-x64.zip"],
+            alt: { label: "Using an Intel Mac? Download Intel ZIP", file: "BreakingNews.lk-mac-x64.zip" },
             note: "Matched your Apple Silicon Mac (M1–M4)."
           };
         }
         if (hintArch.includes("x86")) {
           return {
             os: "macOS (Intel)",
-            candidates: ["BreakingNews.lk-mac-x64.dmg", "BreakingNews.lk-mac-universal.dmg", "BreakingNews.lk-mac-x64.zip"],
-            alt: { label: "Download Universal DMG (All Macs)", file: "BreakingNews.lk-mac-universal.dmg" },
+            candidates: ["BreakingNews.lk-mac-x64.zip", "BreakingNews.lk-mac-arm64.zip"],
+            alt: { label: "Using Apple Silicon (M1–M4)? Download ARM64 ZIP", file: "BreakingNews.lk-mac-arm64.zip" },
             note: "Matched your Intel Mac."
           };
         }
         return {
-          os: "macOS (Universal)",
-          candidates: ["BreakingNews.lk-mac-universal.dmg", "BreakingNews.lk-mac-arm64.dmg", "BreakingNews.lk-mac-x64.dmg"],
-          alt: { label: "Download Apple Silicon DMG", file: "BreakingNews.lk-mac-arm64.dmg" },
-          note: "Universal DMG works on both Apple Silicon and Intel Macs."
+          os: "macOS (Apple Silicon / Intel)",
+          candidates: ["BreakingNews.lk-mac-arm64.zip", "BreakingNews.lk-mac-x64.zip"],
+          alt: { label: "Using an Intel Mac? Download Intel ZIP", file: "BreakingNews.lk-mac-x64.zip" },
+          note: "Download Apple Silicon ZIP (M1–M4), or choose Intel ZIP below."
         };
       }
 
@@ -404,7 +404,7 @@
         }
         return {
           os: "Linux (64-bit)",
-          candidates: ["BreakingNews.lk-linux-x64.AppImage", "BreakingNews.lk-linux-x64.deb", "BreakingNews.lk-linux-x64.rpm"],
+          candidates: ["BreakingNews.lk-linux-x64.AppImage", "BreakingNews.lk-linux-x64.deb", "BreakingNews.lk-linux-x64.pacman"],
           alt: { label: "Ubuntu / Debian / Mint? Download .deb", file: "BreakingNews.lk-linux-x64.deb" },
           note: "Matched your 64-bit Linux PC."
         };
