@@ -526,6 +526,105 @@
     html[lang="si"] .ios-steps {
       line-height: 1.7;
     }
+    .install-guide {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--black);
+    }
+
+    body[data-theme="dark"] .install-guide {
+      color: var(--white);
+    }
+
+    .install-guide-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    body[data-theme="dark"] .install-guide-title {
+      color: var(--coral);
+    }
+
+    .install-steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      counter-reset: step;
+    }
+
+    .install-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .install-steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .install-steps li strong {
+      color: var(--black);
+    }
+
+    body[data-theme="dark"] .install-steps li strong {
+      color: var(--white);
+    }
+
+    .install-steps code {
+      background: rgba(0, 0, 0, 0.07);
+      color: var(--black);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    body[data-theme="dark"] .install-steps code {
+      background: #242424;
+      color: #FFFFFF;
+    }
+
+    .install-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    html[lang="si"] .install-guide-title {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html[lang="si"] .install-steps li {
+      line-height: 1.75;
+    }
   </style>
 </head>
 <body data-theme="light">
@@ -572,10 +671,12 @@
 
       <div class="status" id="status"></div>
 
+      <div class="install-guide" id="installGuide" style="display:none;"></div>
+
       <a class="btn btn-red" id="primaryBtn" href="https://github.com/breakingnews-lk/BreakingNews.lk-app/releases" style="display:none;">Download Now</a>
       <a class="btn btn-outline" id="altBtn" href="#" style="display:none;">Alternate Version</a>
 
-      <div class="footer-links">
+      <div class="footer-links" id="footerLinks">
         <a href="index.html" data-i18n="choose_manually_link">Choose manually</a>
         <a href="https://github.com/breakingnews-lk/BreakingNews.lk-app/releases" target="_blank" rel="noopener" data-i18n="all_releases">All Releases</a>
       </div>
@@ -668,7 +769,53 @@
         alt_linux_x64: "Ubuntu / Debian / Mint? Download .deb",
         note_linux_x64: "Matched your 64-bit Linux PC.",
         os_unknown: "Unknown Device",
-        note_unknown: "We couldn't tell your device automatically—pick your version from the list."
+        note_unknown: "We couldn't tell your device automatically—pick your version from the list.",
+        dl_started_badge: (os) => "Download Started • " + os,
+        dl_started_title: "Follow these steps to install",
+        dl_started_status: (file) => file ? ("Downloading: " + file) : "Your download has started.",
+        dl_safe_note: "If your browser finishes downloading, check your Downloads folder or notification bar.",
+        guide_windows_title: "How to install on Windows (and pass Windows Defender)",
+        guide_windows: [
+          "Open the downloaded file from your browser's <strong>Downloads</strong> list (or your <strong>Downloads</strong> folder).",
+          "If <strong>Windows Defender SmartScreen</strong> shows <em>\"Windows protected your PC\"</em>, click the small <strong>More info</strong> link.",
+          "Click the <strong>Run anyway</strong> button that appears at the bottom.",
+          "Follow the setup steps (if you chose a <strong>.zip</strong>, extract it first) and launch <strong>BreakingNews.lk</strong>."
+        ],
+        guide_android_title: "How to install on Android",
+        guide_android: [
+          "Tap the downloaded <strong>.apk</strong> file from your notification bar (or open <strong>Files → Downloads</strong>).",
+          "If blocked, tap <strong>Settings</strong> and turn ON <strong>Allow from this source</strong> (Install unknown apps).",
+          "Go back and tap <strong>Install</strong>. If <strong>Google Play Protect</strong> shows a warning, tap <strong>More details → Install anyway</strong>.",
+          "Tap <strong>Open</strong> to start reading <strong>BreakingNews.lk</strong>."
+        ],
+        guide_chromeos_title: "How to install on Chromebook (ChromeOS)",
+        guide_chromeos: [
+          "Open the <strong>Files</strong> app → <strong>Downloads</strong> and find the downloaded <strong>.apk</strong> file.",
+          "If ChromeOS asks for permission to install APK apps, go to <strong>Settings → Developers → Linux development environment</strong> and allow app sideloading (if prompted).",
+          "Double-click the <strong>.apk</strong> file and click <strong>Install</strong>.",
+          "Open <strong>BreakingNews.lk</strong> from your Chromebook app launcher."
+        ],
+        guide_mac_title: "How to install on Mac (and pass Gatekeeper)",
+        guide_mac: [
+          "Double-click the downloaded <strong>.zip</strong> file to unzip it, then drag <strong>BreakingNews.lk</strong> into your <strong>Applications</strong> folder.",
+          "Because the Mac app is unsigned, macOS may say <em>\"cannot be opened\"</em> or <em>\"unidentified developer\"</em> on first launch.",
+          "<strong>Right-click</strong> (or Control-click) <strong>BreakingNews.lk</strong> inside <strong>Applications</strong> → click <strong>Open</strong> → click <strong>Open</strong> again. (Or go to <strong>System Settings → Privacy &amp; Security</strong> → <strong>Open Anyway</strong>.)",
+          "After that first time, open <strong>BreakingNews.lk</strong> normally from Applications or Spotlight."
+        ],
+        guide_linux_title: "How to install on Linux",
+        guide_linux: [
+          "Open your <strong>Terminal</strong> and go to your Downloads folder: <code>cd ~/Downloads</code>",
+          "For <strong>.AppImage</strong>: run <code>chmod +x BreakingNews.lk-*.AppImage</code> then <code>./BreakingNews.lk-*.AppImage</code>",
+          "For <strong>.deb</strong> (Ubuntu / Debian / Mint): run <code>sudo apt install ./BreakingNews.lk-*.deb</code>",
+          "For <strong>.pacman</strong> (Arch / Manjaro / SteamOS): run <code>sudo pacman -U ./BreakingNews.lk-*.pacman</code> (or extract <code>.tar.gz</code> / <code>.zip</code>)."
+        ],
+        guide_ios_title: "How to add BreakingNews.lk on iPhone / iPad",
+        guide_ios: [
+          "Open <strong>breakingnews.lk</strong> in the <strong>Safari</strong> browser.",
+          "Tap the <strong>Share</strong> icon (square with arrow pointing up).",
+          "Scroll down and tap <strong>Add to Home Screen</strong>.",
+          "Tap <strong>Add</strong> in the top-right corner to place the app on your Home Screen."
+        ]
       },
       si: {
         page_title: "නිල BreakingNews.lk — ස්මාර්ට් බාගත කිරීම",
@@ -736,7 +883,53 @@
         alt_linux_x64: "Ubuntu / Debian / Mint? .deb බාගත කරන්න",
         note_linux_x64: "ඔබේ 64-bit Linux පරිගණකයට ගැලපෙන අනුවාදය.",
         os_unknown: "නොදන්නා උපාංගයකි",
-        note_unknown: "ඔබේ උපාංගය ස්වයංක්‍රීයව හඳුනාගත නොහැකි විය — ලැයිස්තුවෙන් ඔබේ අනුවාදය තෝරන්න."
+        note_unknown: "ඔබේ උපාංගය ස්වයංක්‍රීයව හඳුනාගත නොහැකි විය — ලැයිස්තුවෙන් ඔබේ අනුවාදය තෝරන්න.",
+        dl_started_badge: (os) => "බාගත වීම ආරම්භ විය • " + os,
+        dl_started_title: "ස්ථාපනය කිරීමට මෙම පියවර අනුගමනය කරන්න",
+        dl_started_status: (file) => file ? ("බාගත වෙමින්: " + file) : "ඔබේ ගොනුව බාගත වීම ආරම්භ විය.",
+        dl_safe_note: "බාගත වූ පසු ඔබේ Downloads ෆෝල්ඩරය හෝ නිවේදන තීරුව පරීක්ෂා කරන්න.",
+        guide_windows_title: "Windows හි ස්ථාපනය කරන ආකාරය (Windows Defender පසු කරන්න)",
+        guide_windows: [
+          "බ්‍රවුසරයේ <strong>Downloads</strong> ලැයිස්තුවෙන් (හෝ <strong>Downloads</strong> ෆෝල්ඩරයෙන්) බාගත වූ ගොනුව විවෘත කරන්න.",
+          "<strong>Windows Defender SmartScreen</strong> මගින් <em>\"Windows protected your PC\"</em> යැයි පෙන්වුවහොත්, කුඩා <strong>More info</strong> සබැඳිය ඔබන්න.",
+          "පහළින් දිස්වන <strong>Run anyway</strong> බොත්තම ඔබන්න.",
+          "ස්ථාපන පියවර අනුගමනය කර (<strong>.zip</strong> ගොනුවක් නම් පළමුව extract කරන්න) <strong>BreakingNews.lk</strong> විවෘත කරන්න."
+        ],
+        guide_android_title: "Android හි ස්ථාපනය කරන ආකාරය",
+        guide_android: [
+          "නිවේදන තීරුවෙන් (හෝ <strong>Files → Downloads</strong> වෙතින්) බාගත වූ <strong>.apk</strong> ගොනුව ඔබන්න.",
+          "අවහිර කළහොත් <strong>Settings</strong> ඔබා <strong>Allow from this source</strong> (Install unknown apps) ON කරන්න.",
+          "ආපසු ගොස් <strong>Install</strong> ඔබන්න. <strong>Google Play Protect</strong> අනතුරු ඇඟවීමක් ආවොත් <strong>More details → Install anyway</strong> ඔබන්න.",
+          "<strong>Open</strong> ඔබා <strong>BreakingNews.lk</strong> භාවිතා කරන්න."
+        ],
+        guide_chromeos_title: "Chromebook (ChromeOS) හි ස්ථාපනය කරන ආකාරය",
+        guide_chromeos: [
+          "<strong>Files</strong> ඇප් එක → <strong>Downloads</strong> විවෘත කර <strong>.apk</strong> ගොනුව සොයා ගන්න.",
+          "APK ස්ථාපනයට අවසර ඉල්ලුවහොත් <strong>Settings → Developers → Linux development environment</strong> වෙත ගොස් අවසර සක්‍රිය කරන්න.",
+          "<strong>.apk</strong> ගොනුව double-click කර <strong>Install</strong> ඔබන්න.",
+          "ඔබේ Chromebook app launcher එකෙන් <strong>BreakingNews.lk</strong> විවෘත කරන්න."
+        ],
+        guide_mac_title: "Mac හි ස්ථාපනය කරන ආකාරය (Gatekeeper පසු කරන්න)",
+        guide_mac: [
+          "බාගත වූ <strong>.zip</strong> ගොනුව double-click කර දිගහැර, <strong>BreakingNews.lk</strong> ඇප් එක <strong>Applications</strong> ෆෝල්ඩරයට ඇද දමන්න.",
+          "පළමු වරට විවෘත කරන විට macOS මගින් <em>\"cannot be opened\"</em> හෝ <em>\"unidentified developer\"</em> යැයි පෙන්විය හැක.",
+          "<strong>Applications</strong> තුළ <strong>BreakingNews.lk</strong> මත <strong>Right-click</strong> (හෝ Control-click) කර → <strong>Open</strong> → නැවත <strong>Open</strong> ඔබන්න. (නැතහොත් <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> ඔබන්න.)",
+          "ඉන්පසු සාමාන්‍ය පරිදි Applications හෝ Spotlight මගින් විවෘත කළ හැක."
+        ],
+        guide_linux_title: "Linux හි ස්ථාපනය කරන ආකාරය",
+        guide_linux: [
+          "<strong>Terminal</strong> විවෘත කර Downloads ෆෝල්ඩරයට යන්න: <code>cd ~/Downloads</code>",
+          "<strong>.AppImage</strong> සඳහා: <code>chmod +x BreakingNews.lk-*.AppImage</code> ඉන්පසු <code>./BreakingNews.lk-*.AppImage</code> ධාවනය කරන්න.",
+          "<strong>.deb</strong> (Ubuntu / Debian / Mint) සඳහා: <code>sudo apt install ./BreakingNews.lk-*.deb</code> ධාවනය කරන්න.",
+          "<strong>.pacman</strong> (Arch / Manjaro / SteamOS) සඳහා: <code>sudo pacman -U ./BreakingNews.lk-*.pacman</code> ධාවනය කරන්න (හෝ <code>.tar.gz</code> / <code>.zip</code> extract කරන්න)."
+        ],
+        guide_ios_title: "iPhone / iPad මත BreakingNews.lk එක් කරන ආකාරය",
+        guide_ios: [
+          "<strong>Safari</strong> බ්‍රවුසරයෙන් <strong>breakingnews.lk</strong> විවෘත කරන්න.",
+          "<strong>Share</strong> අයිකනය (ඊතලයක් සහිත කොටුව) ඔබන්න.",
+          "පහළට ගොස් <strong>Add to Home Screen</strong> ඔබන්න.",
+          "දකුණු ඉහළ කෙළවරේ <strong>Add</strong> ඔබා මුල් තිරයට එක් කරන්න."
+        ]
       }
     };
 
@@ -745,6 +938,8 @@
     function t() { return I18N[currentLang] || I18N.en; }
 
     let lastRenderState = null;
+    let hasDownloaded = false;
+    let downloadedFile = "";
 
     function applyTheme(theme) {
       const isDark = theme === "dark";
@@ -983,6 +1178,35 @@
       return BASE + fallbackFile;
     }
 
+    function getGuideForOs(osKey) {
+      const dict = t();
+      if (osKey === "os_win_64" || osKey === "os_win_32" || osKey === "os_win_arm") {
+        return { title: dict.guide_windows_title, steps: dict.guide_windows };
+      }
+      if (osKey === "os_android") {
+        return { title: dict.guide_android_title, steps: dict.guide_android };
+      }
+      if (osKey === "os_chromeos") {
+        return { title: dict.guide_chromeos_title, steps: dict.guide_chromeos };
+      }
+      if (osKey === "os_mac_arm" || osKey === "os_mac_x64" || osKey === "os_mac_any") {
+        return { title: dict.guide_mac_title, steps: dict.guide_mac };
+      }
+      if (osKey === "os_linux_x64" || osKey === "os_linux_arm64" || osKey === "os_linux_armv7") {
+        return { title: dict.guide_linux_title, steps: dict.guide_linux };
+      }
+      return { title: dict.guide_ios_title, steps: dict.guide_ios };
+    }
+
+    function showPostDownloadInstructions(file) {
+      hasDownloaded = true;
+      downloadedFile = file || downloadedFile;
+      if (lastRenderState) {
+        renderResult(lastRenderState);
+      }
+      resetScrollToTop();
+    }
+
     function renderResult(state) {
       const dict = t();
       const badge = document.getElementById("badge");
@@ -993,13 +1217,37 @@
       const fileMeta = document.getElementById("fileMeta");
       const iosSteps = document.getElementById("iosSteps");
       const status = document.getElementById("status");
+      const installGuide = document.getElementById("installGuide");
       const primaryBtn = document.getElementById("primaryBtn");
       const altBtn = document.getElementById("altBtn");
+      const footerLinks = document.getElementById("footerLinks");
 
       const { device, assets, chosenName, chosenAsset, altAsset, hasAlt, downloadUrl } = state;
       const osLabel = dict[device.osKey] || device.osKey;
       const noteText = dict[device.noteKey] || "";
 
+      if (hasDownloaded) {
+        const guide = getGuideForOs(device.osKey);
+        badge.textContent = dict.dl_started_badge(osLabel);
+        title.textContent = dict.dl_started_title;
+        desc.style.display = "none";
+        fileBox.style.display = "none";
+        iosSteps.style.display = "none";
+        primaryBtn.style.display = "none";
+        altBtn.style.display = "none";
+        if (footerLinks) footerLinks.style.display = "none";
+        status.textContent = dict.dl_started_status(downloadedFile || chosenName);
+        installGuide.innerHTML =
+          '<div class="install-guide-title">' + guide.title + '</div>' +
+          '<ol class="install-steps">' + guide.steps.map((s) => '<li><span>' + s + '</span></li>').join("") + '</ol>' +
+          '<div class="install-note">' + dict.dl_safe_note + '</div>';
+        installGuide.style.display = "block";
+        return;
+      }
+
+      installGuide.style.display = "none";
+      desc.style.display = "block";
+      if (footerLinks) footerLinks.style.display = "flex";
       badge.textContent = dict.detected_prefix + osLabel;
 
       if (device.isIOS) {
@@ -1013,6 +1261,7 @@
         primaryBtn.style.display = "flex";
         altBtn.textContent = dict.btn_pwa_zip;
         altBtn.href = BASE + "BreakingNews.lk-PWA-Web.zip";
+        altBtn.setAttribute("download", "BreakingNews.lk-PWA-Web.zip");
         altBtn.style.display = "flex";
         status.textContent = "";
         return;
@@ -1061,7 +1310,21 @@
       status.textContent = dict.ready_status;
     }
 
+    function wireDownloadTransitions() {
+      const primaryBtn = document.getElementById("primaryBtn");
+      const altBtn = document.getElementById("altBtn");
+      [primaryBtn, altBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const dlFile = btn.getAttribute("download");
+          if (!dlFile) return;
+          setTimeout(() => showPostDownloadInstructions(dlFile), 80);
+        });
+      });
+    }
+
     async function start() {
+      wireDownloadTransitions();
       const [device, assets] = await Promise.all([detectDevice(), fetchLatestAssets()]);
       const findAsset = (name) => (assets ? assets.find((a) => a && a.name === name) : null);
 
