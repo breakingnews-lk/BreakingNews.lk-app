@@ -614,7 +614,7 @@
     }
   </style>
 </head>
-<body data-theme="dark">
+<body data-theme="light">
   <header>
     <div class="header-inner">
       <a class="logo-pill" href="https://breakingnews.lk" target="_blank" rel="noopener">
@@ -625,10 +625,10 @@
         <span class="tagline">Truth Must Be Told</span>
         <div class="theme-wrap">
           <div class="theme-text">
-            <span class="theme-label" id="themeLabel">Dark Mode</span>
-            <span class="theme-hint" id="themeHint">Dark screen (easy on eyes) &bull; tap for light</span>
+            <span class="theme-label" id="themeLabel">Light Mode</span>
+            <span class="theme-hint" id="themeHint">Bright white screen &bull; tap for dark</span>
           </div>
-          <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Switch between light mode and dark mode" title="Switch between Dark Mode and Light Mode">
+          <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch between light mode and dark mode" title="Switch between Light Mode and Dark Mode">
             <span class="switch-track"><span class="switch-knob"></span></span>
           </button>
         </div>
@@ -816,8 +816,8 @@
     }
 
     (function initTheme() {
-      let saved = "dark";
-      try { saved = localStorage.getItem("bn_theme") || "dark"; } catch (e) {}
+      let saved = "light";
+      try { saved = localStorage.getItem("bn_theme") || "light"; } catch (e) {}
       applyTheme(saved);
       const btn = document.getElementById("themeToggle");
       if (btn) {
