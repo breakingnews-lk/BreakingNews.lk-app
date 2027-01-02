@@ -813,10 +813,10 @@
       }
 
       if (assets && !chosenAsset) {
-        status.textContent = "This build hasn't finished publishing yet — check All Releases below.";
-        primaryBtn.href = RELEASES_PAGE;
+        status.textContent = "We couldn't find this exact build automatically — tap Choose Manually below.";
+        primaryBtn.href = "index.html";
         primaryBtn.removeAttribute("download");
-        showButtons("Open Releases Page");
+        showButtons("Choose Manually");
         return;
       }
 
