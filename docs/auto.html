@@ -438,9 +438,27 @@
     .social-bn:hover {
       box-shadow: 0 0 18px rgba(224, 34, 4, 0.52), 0 6px 14px rgba(0, 0, 0, 0.12);
     }
+    .social-section {
+      width: 100%;
+      padding: 0 16px 22px;
+      text-align: center;
+    }
+
+    .social-heading {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .social-section .social-bar {
+      padding: 0;
+    }
   </style>
 </head>
-<body>
+<body data-theme="dark">
   <header>
     <a class="logo-pill" href="https://breakingnews.lk/" target="_blank" rel="noopener">
       <img src="logo.png" alt="BreakingNews.lk" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
@@ -450,10 +468,10 @@
       <span class="tagline">Official Smart Download</span>
       <div class="theme-wrap">
         <div class="theme-text">
-          <span class="theme-label" id="themeLabel">Light Mode</span>
-          <span class="theme-hint" id="themeHint">Bright white screen &bull; tap for dark</span>
+          <span class="theme-label" id="themeLabel">Dark Mode</span>
+          <span class="theme-hint" id="themeHint">Dark screen (easy on eyes) &bull; tap for light</span>
         </div>
-        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch between light mode and dark mode" title="Switch between Light Mode and Dark Mode">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Switch between light mode and dark mode" title="Switch between Dark Mode and Light Mode">
           <span class="switch-track"><span class="switch-knob"></span></span>
         </button>
       </div>
@@ -494,12 +512,15 @@
     </div>
   </main>
 
-  <nav class="social-bar" aria-label="Official links">
-    <a class="social-btn social-yt" href="https://www.youtube.com/channel/UCqlAV95kOOIO9jdKWf3ZTFw" target="_blank" rel="noopener">YouTube</a>
-    <a class="social-btn social-fb" href="https://www.facebook.com/www.breakingnews.lk/" target="_blank" rel="noopener">Facebook</a>
-    <a class="social-btn social-gh" href="https://github.com/breakingnews-lk/BreakingNews.lk-app" target="_blank" rel="noopener">GitHub</a>
-    <a class="social-btn social-bn" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews.lk</a>
-  </nav>
+  <section class="social-section" aria-label="Official links">
+    <div class="social-heading">Follow &amp; Visit Our Official Pages</div>
+    <nav class="social-bar" aria-label="Official links">
+      <a class="social-btn social-yt" href="https://www.youtube.com/channel/UCqlAV95kOOIO9jdKWf3ZTFw" target="_blank" rel="noopener">YouTube</a>
+      <a class="social-btn social-fb" href="https://www.facebook.com/www.breakingnews.lk/" target="_blank" rel="noopener">Facebook</a>
+      <a class="social-btn social-gh" href="https://github.com/breakingnews-lk/BreakingNews.lk-app" target="_blank" rel="noopener">GitHub</a>
+      <a class="social-btn social-bn" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews.lk</a>
+    </nav>
+  </section>
 
   <footer>&copy; <span id="year"></span> Official BreakingNews.lk &bull; Automatic download link</footer>
 
@@ -526,8 +547,8 @@
     }
 
     (function initTheme() {
-      let saved = "light";
-      try { saved = localStorage.getItem("bn_theme") || "light"; } catch (e) {}
+      let saved = "dark";
+      try { saved = localStorage.getItem("bn_theme") || "dark"; } catch (e) {}
       applyTheme(saved);
       const btn = document.getElementById("themeToggle");
       if (btn) {

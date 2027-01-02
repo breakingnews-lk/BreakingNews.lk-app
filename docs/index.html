@@ -559,9 +559,62 @@
     .social-bn:hover {
       box-shadow: 0 0 18px rgba(224, 34, 4, 0.52), 0 6px 14px rgba(0, 0, 0, 0.12);
     }
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 0 auto 24px;
+    }
+
+    .step-item {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .step-item strong {
+      display: block;
+      color: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-red);
+      margin-bottom: 3px;
+    }
+
+    body[data-theme="dark"] .step-item strong { color: var(--brand-coral); }
+    body[data-theme="dark"] .step-item { color: #CFCFCF; }
+
+    .social-section {
+      max-width: 840px;
+      width: 100%;
+      margin: 0 auto 26px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .social-heading {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .social-section .social-bar {
+      margin: 0 auto;
+      padding: 0;
+    }
   </style>
 </head>
-<body>
+<body data-theme="dark">
   <header>
     <div class="header-inner">
       <a class="logo-pill" href="https://breakingnews.lk" target="_blank" rel="noopener">
@@ -572,10 +625,10 @@
         <span class="tagline">Truth Must Be Told</span>
         <div class="theme-wrap">
           <div class="theme-text">
-            <span class="theme-label" id="themeLabel">Light Mode</span>
-            <span class="theme-hint" id="themeHint">Bright white screen &bull; tap for dark</span>
+            <span class="theme-label" id="themeLabel">Dark Mode</span>
+            <span class="theme-hint" id="themeHint">Dark screen (easy on eyes) &bull; tap for light</span>
           </div>
-          <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch between light mode and dark mode" title="Switch between Light Mode and Dark Mode">
+          <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Switch between light mode and dark mode" title="Switch between Dark Mode and Light Mode">
             <span class="switch-track"><span class="switch-knob"></span></span>
           </button>
         </div>
@@ -587,9 +640,15 @@
     <section class="hero">
       <span class="badge">Official Direct Download Links</span>
       <h1>Get Official BreakingNews.lk</h1>
-      <p>Download the official BreakingNews.lk app for <strong>Android</strong>, <strong>Chromebook</strong>, <strong>Windows</strong>, <strong>macOS</strong>, <strong>Linux</strong>, and <strong>iPhone / iPad</strong>—no login or app store required.</p>
-      <a class="auto-cta" href="auto.html">Auto-Detect My Device &amp; Download</a>
+      <p>Free official app for <strong>Android</strong>, <strong>Chromebook</strong>, <strong>Windows</strong>, <strong>macOS</strong>, <strong>Linux</strong>, and <strong>iPhone / iPad</strong>. Not sure which file to pick? Tap the red button below and it chooses automatically.</p>
+      <a class="auto-cta" href="auto.html">Auto-Detect My Device &amp; Download (Easiest)</a>
     </section>
+
+    <div class="steps-bar" aria-label="How to download">
+      <div class="step-item"><strong>Step 1 &bull; Pick your app</strong>Tap the red <em>Auto-Detect</em> button above, or scroll down to your device card.</div>
+      <div class="step-item"><strong>Step 2 &bull; Download the file</strong>Click the big button on your card (or a smaller option chip if you want a specific format).</div>
+      <div class="step-item"><strong>Step 3 &bull; Open &amp; install</strong>Open the downloaded file to install. Full instructions are at the bottom under <em>Quick Install Tips</em>.</div>
+    </div>
 
     <div id="statusBanner" class="status-banner">
       Checking latest release files…
@@ -714,12 +773,15 @@
     </section>
   </main>
 
-  <nav class="social-bar" aria-label="Official links">
-    <a class="social-btn social-yt" href="https://www.youtube.com/channel/UCqlAV95kOOIO9jdKWf3ZTFw" target="_blank" rel="noopener">YouTube</a>
-    <a class="social-btn social-fb" href="https://www.facebook.com/www.breakingnews.lk/" target="_blank" rel="noopener">Facebook</a>
-    <a class="social-btn social-gh" href="https://github.com/breakingnews-lk/BreakingNews.lk-app" target="_blank" rel="noopener">GitHub</a>
-    <a class="social-btn social-bn" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews.lk</a>
-  </nav>
+  <section class="social-section" aria-label="Official links">
+    <div class="social-heading">Follow &amp; Visit Our Official Pages</div>
+    <nav class="social-bar" aria-label="Official links">
+      <a class="social-btn social-yt" href="https://www.youtube.com/channel/UCqlAV95kOOIO9jdKWf3ZTFw" target="_blank" rel="noopener">YouTube</a>
+      <a class="social-btn social-fb" href="https://www.facebook.com/www.breakingnews.lk/" target="_blank" rel="noopener">Facebook</a>
+      <a class="social-btn social-gh" href="https://github.com/breakingnews-lk/BreakingNews.lk-app" target="_blank" rel="noopener">GitHub</a>
+      <a class="social-btn social-bn" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews.lk</a>
+    </nav>
+  </section>
 
   <footer>
     &copy; <span id="year"></span> BreakingNews.lk &bull; Live news feed at <a href="https://breakingnews.lk" target="_blank" rel="noopener">breakingnews.lk</a>
@@ -754,8 +816,8 @@
     }
 
     (function initTheme() {
-      let saved = "light";
-      try { saved = localStorage.getItem("bn_theme") || "light"; } catch (e) {}
+      let saved = "dark";
+      try { saved = localStorage.getItem("bn_theme") || "dark"; } catch (e) {}
       applyTheme(saved);
       const btn = document.getElementById("themeToggle");
       if (btn) {
