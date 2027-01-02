@@ -506,7 +506,6 @@
 
       <a class="btn btn-red" id="primaryBtn" href="https://github.com/breakingnews-lk/BreakingNews.lk-app/releases" style="display:none;">Download Now</a>
       <a class="btn btn-outline" id="altBtn" href="#" style="display:none;">Alternate Version</a>
-      <button class="cancel-btn" id="cancelBtn" type="button" style="display:none;">Cancel automatic download</button>
 
       <div class="footer-links">
         <a href="index.html">Choose manually</a>
@@ -525,14 +524,12 @@
     </nav>
   </section>
 
-  <footer>&copy; <span id="year"></span> Official BreakingNews.lk &bull; Automatic download link</footer>
+  <footer>&copy; <span id="year"></span> Official BreakingNews.lk &bull; Smart download link</footer>
 
   <script>
     const REPO = "breakingnews-lk/BreakingNews.lk-app";
     const BASE = "https://github.com/" + REPO + "/releases/latest/download/";
     const RELEASES_PAGE = "https://github.com/" + REPO + "/releases";
-    const params = new URLSearchParams(window.location.search);
-    const noAuto = params.get("nodownload") === "1";
 
     document.getElementById("year").textContent = String(new Date().getFullYear());
 
@@ -742,7 +739,6 @@
       const status = document.getElementById("status");
       const primaryBtn = document.getElementById("primaryBtn");
       const altBtn = document.getElementById("altBtn");
-      const cancelBtn = document.getElementById("cancelBtn");
 
       const [device, assets] = await Promise.all([detectDevice(), fetchLatestAssets()]);
       const findAsset = (name) => (assets ? assets.find((a) => a && a.name === name) : null);
@@ -823,45 +819,8 @@
         return;
       }
 
-      if (noAuto) {
-        status.textContent = "Auto-download paused (preview mode). Tap Download Now to start.";
-        showButtons("Download Now");
-        return;
-      }
-
-      let secondsLeft = 2;
-      let cancelled = false;
-      cancelBtn.style.display = "inline-block";
-      status.textContent = "Starting download in " + secondsLeft + " seconds…";
-
-      const tick = setInterval(() => {
-        if (cancelled) {
-          clearInterval(tick);
-          return;
-        }
-        secondsLeft -= 1;
-        if (secondsLeft <= 0) {
-          clearInterval(tick);
-          cancelBtn.style.display = "none";
-          status.textContent = "Downloading " + chosenName + "…";
-          window.location.href = downloadUrl;
-          setTimeout(() => {
-            if (cancelled) return;
-            status.textContent = "Download started! Didn't get the file? Tap Download Again below.";
-            showButtons("Download Again");
-          }, 1500);
-        } else {
-          status.textContent = "Starting download in " + secondsLeft + " second" + (secondsLeft === 1 ? "" : "s") + "…";
-        }
-      }, 1000);
-
-      cancelBtn.addEventListener("click", () => {
-        cancelled = true;
-        clearInterval(tick);
-        cancelBtn.style.display = "none";
-        status.textContent = "Automatic download cancelled. Tap Download Now whenever you're ready.";
-        showButtons("Download Now");
-      });
+      status.textContent = "Ready to download. Tap Download Now whenever you're ready.";
+      showButtons("Download Now");
     }
 
     start();
