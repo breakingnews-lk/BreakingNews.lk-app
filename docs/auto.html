@@ -4,24 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0A0A0A" />
-  <title>BreakingNews.lk — Smart Download</title>
+  <title>Official BreakingNews.lk — Smart Download</title>
   <style>
     :root {
       --red: #E02204;
       --coral: #F16648;
       --black: #0A0A0A;
-      --card: #161616;
-      --border: #2C2C2C;
+      --card: #FFFFFF;
+      --surface: #F7F7F7;
+      --border: #E3E3E3;
       --white: #FFFFFF;
-      --muted: #B8B8B8;
+      --muted: #5A5A5A;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--black);
-      color: var(--white);
+      background: var(--surface);
+      color: var(--black);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -61,6 +62,7 @@
 
     .card-logo {
       background: var(--white);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 18px;
       display: inline-flex;
@@ -100,13 +102,14 @@
       border-radius: 16px;
       padding: 28px 24px;
       text-align: center;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
     }
 
     .badge {
       display: inline-block;
-      background: rgba(224, 34, 4, 0.16);
-      color: var(--coral);
-      border: 1px solid rgba(224, 34, 4, 0.45);
+      background: rgba(224, 34, 4, 0.1);
+      color: var(--red);
+      border: 1px solid rgba(224, 34, 4, 0.3);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -131,7 +134,7 @@
     }
 
     .file-box {
-      background: var(--black);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
@@ -142,12 +145,12 @@
 
     .file-name {
       font-weight: 800;
-      color: var(--white);
+      color: var(--black);
       margin-bottom: 3px;
     }
 
     .file-meta {
-      color: var(--coral);
+      color: var(--red);
       font-size: 12px;
       font-weight: 700;
     }
@@ -176,14 +179,14 @@
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--white);
+      background: var(--white);
+      color: var(--black);
       border-color: var(--border);
       min-height: 48px;
       font-size: 13px;
     }
 
-    .btn-outline:hover { border-color: var(--coral); }
+    .btn-outline:hover { border-color: var(--black); }
 
     .status {
       font-size: 13px;
@@ -192,12 +195,12 @@
       min-height: 20px;
     }
 
-    .status strong { color: var(--white); }
+    .status strong { color: var(--black); }
 
     .cancel-btn {
       background: none;
       border: none;
-      color: var(--coral);
+      color: var(--red);
       font-size: 13px;
       font-weight: 700;
       text-decoration: underline;
@@ -208,7 +211,7 @@
 
     .ios-steps {
       text-align: left;
-      background: var(--black);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
@@ -218,7 +221,7 @@
       color: var(--muted);
     }
 
-    .ios-steps strong { color: var(--white); }
+    .ios-steps strong { color: var(--black); }
 
     .footer-links {
       display: flex;
@@ -230,7 +233,7 @@
     }
 
     .footer-links a {
-      color: var(--coral);
+      color: var(--red);
       font-weight: 700;
       text-decoration: none;
       min-height: 48px;
@@ -244,8 +247,196 @@
       text-align: center;
       padding: 14px 16px;
       font-size: 12px;
-      color: #888888;
+      color: var(--muted);
+      background: var(--white);
       border-top: 1px solid var(--border);
+    }
+    body[data-theme="dark"] {
+      --card: #161616;
+      --surface: #0A0A0A;
+      --border: #2C2C2C;
+      --muted: #B8B8B8;
+      color: var(--white);
+    }
+
+    body[data-theme="dark"] .file-name,
+    body[data-theme="dark"] .status strong,
+    body[data-theme="dark"] .ios-steps strong { color: var(--white); }
+
+    body[data-theme="dark"] .file-meta,
+    body[data-theme="dark"] .cancel-btn,
+    body[data-theme="dark"] .footer-links a { color: var(--coral); }
+
+    body[data-theme="dark"] .badge {
+      background: rgba(224, 34, 4, 0.16);
+      color: var(--coral);
+      border-color: rgba(224, 34, 4, 0.45);
+    }
+
+    body[data-theme="dark"] .btn-outline {
+      background: transparent;
+      color: var(--white);
+    }
+
+    body[data-theme="dark"] .btn-outline:hover { border-color: var(--coral); }
+
+    body[data-theme="dark"] footer { background: var(--surface); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .theme-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-text {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .theme-label {
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .theme-hint {
+      color: #C7C7C7;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid var(--coral);
+      position: relative;
+      transition: background 0.18s ease;
+    }
+
+    .switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    body[data-theme="dark"] .switch-track {
+      background: #242424;
+    }
+
+    body[data-theme="dark"] .switch-knob {
+      transform: translateX(22px);
+      background: var(--coral);
+    }
+    .social-bar {
+      width: 100%;
+      padding: 0 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      transform: scale(1);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 180ms ease;
+    }
+
+    .social-btn:hover {
+      transform: scale(1.06);
+      filter: brightness(1.04);
+    }
+
+    .social-btn:active {
+      transform: scale(0.92, 0.88);
+      transition-duration: 75ms;
+    }
+
+    .social-btn.is-squishing {
+      animation: cookieSquash 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cookieSquash {
+      0% { transform: scale(1, 1); }
+      28% { transform: scale(0.91, 0.86); }
+      62% { transform: scale(1.08, 0.94); }
+      84% { transform: scale(0.98, 1.02); }
+      100% { transform: scale(1, 1); }
+    }
+
+    .social-yt {
+      background: #FF6B6B;
+      color: #4A0000;
+      border-color: rgba(74, 0, 0, 0.16);
+    }
+    .social-yt:hover {
+      box-shadow: 0 0 18px rgba(255, 0, 0, 0.52), 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .social-fb {
+      background: #6EA8FE;
+      color: #082559;
+      border-color: rgba(8, 37, 89, 0.16);
+    }
+    .social-fb:hover {
+      box-shadow: 0 0 18px rgba(24, 119, 242, 0.55), 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .social-gh {
+      background: #C9D1D9;
+      color: #161B22;
+      border-color: rgba(22, 27, 34, 0.16);
+    }
+    .social-gh:hover {
+      box-shadow: 0 0 18px rgba(110, 118, 129, 0.55), 0 6px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .social-bn {
+      background: #FF8566;
+      color: #4A0A00;
+      border-color: rgba(74, 10, 0, 0.16);
+    }
+    .social-bn:hover {
+      box-shadow: 0 0 18px rgba(224, 34, 4, 0.52), 0 6px 14px rgba(0, 0, 0, 0.12);
     }
   </style>
 </head>
@@ -255,7 +446,18 @@
       <img src="logo.png" alt="BreakingNews.lk" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
       <span class="logo-fallback" style="display:none;">BreakingNews<span>.lk</span></span>
     </a>
-    <span class="tagline">Smart Device Download</span>
+    <div class="header-right">
+      <span class="tagline">Official Smart Download</span>
+      <div class="theme-wrap">
+        <div class="theme-text">
+          <span class="theme-label" id="themeLabel">Light Mode</span>
+          <span class="theme-hint" id="themeHint">Bright white screen &bull; tap for dark</span>
+        </div>
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch between light mode and dark mode" title="Switch between Light Mode and Dark Mode">
+          <span class="switch-track"><span class="switch-knob"></span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -292,7 +494,14 @@
     </div>
   </main>
 
-  <footer>&copy; <span id="year"></span> BreakingNews.lk &bull; Automatic download link</footer>
+  <nav class="social-bar" aria-label="Official links">
+    <a class="social-btn social-yt" href="https://www.youtube.com/channel/UCqlAV95kOOIO9jdKWf3ZTFw" target="_blank" rel="noopener">YouTube</a>
+    <a class="social-btn social-fb" href="https://www.facebook.com/www.breakingnews.lk/" target="_blank" rel="noopener">Facebook</a>
+    <a class="social-btn social-gh" href="https://github.com/breakingnews-lk/BreakingNews.lk-app" target="_blank" rel="noopener">GitHub</a>
+    <a class="social-btn social-bn" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews.lk</a>
+  </nav>
+
+  <footer>&copy; <span id="year"></span> Official BreakingNews.lk &bull; Automatic download link</footer>
 
   <script>
     const REPO = "breakingnews-lk/BreakingNews.lk-app";
@@ -302,6 +511,33 @@
     const noAuto = params.get("nodownload") === "1";
 
     document.getElementById("year").textContent = String(new Date().getFullYear());
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.body.setAttribute("data-theme", isDark ? "dark" : "light");
+      const btn = document.getElementById("themeToggle");
+      const lbl = document.getElementById("themeLabel");
+      const hint = document.getElementById("themeHint");
+      if (btn) btn.setAttribute("aria-checked", String(isDark));
+      if (lbl) lbl.textContent = isDark ? "Dark Mode" : "Light Mode";
+      if (hint) hint.textContent = isDark
+        ? "Dark screen (easy on eyes) • tap for light"
+        : "Bright white screen • tap for dark";
+    }
+
+    (function initTheme() {
+      let saved = "light";
+      try { saved = localStorage.getItem("bn_theme") || "light"; } catch (e) {}
+      applyTheme(saved);
+      const btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          try { localStorage.setItem("bn_theme", next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+    })();
 
     function formatSize(bytes) {
       if (!bytes) return "";
@@ -605,6 +841,14 @@
     }
 
     start();
+    document.querySelectorAll(".social-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.remove("is-squishing");
+        void btn.offsetWidth;
+        btn.classList.add("is-squishing");
+      });
+      btn.addEventListener("animationend", () => btn.classList.remove("is-squishing"));
+    });
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download BreakingNews.lk — Android, Chromebook, Windows, macOS &amp; Linux</title>
+  <title>Official BreakingNews.lk Download — Android, Chromebook, Windows, macOS &amp; Linux</title>
   <style>
     :root {
       --brand-red: #E02204;
@@ -192,6 +192,76 @@
       color: #B31900;
     }
 
+    .platform-ios {
+      background: #0A0A0A;
+      color: var(--brand-coral);
+    }
+
+    .auto-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 13px 22px;
+      background: var(--brand-red);
+      color: var(--pure-white);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .auto-cta:hover { background: #C41D02; }
+
+    .opt-group {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .opt-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .opt-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pitch-black);
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
+    .opt-chip:hover {
+      border-color: var(--brand-red);
+      color: var(--brand-red);
+    }
+
+    .opt-chip span {
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: 5px;
+      font-size: 11px;
+    }
+
     .file-meta {
       font-size: 12px;
       color: var(--muted);
@@ -314,6 +384,181 @@
     }
 
     footer a { color: var(--brand-red); font-weight: 700; text-decoration: none; }
+    body[data-theme="dark"] {
+      --surface-light: #0A0A0A;
+      --pure-white: #161616;
+      --border: #2C2C2C;
+      --muted: #B8B8B8;
+      color: #FFFFFF;
+    }
+
+    body[data-theme="dark"] .logo-pill { background: #FFFFFF; }
+    body[data-theme="dark"] .logo-fallback { color: #0A0A0A; }
+    body[data-theme="dark"] .status-banner,
+    body[data-theme="dark"] .card,
+    body[data-theme="dark"] .tips,
+    body[data-theme="dark"] footer { color: #FFFFFF; }
+    body[data-theme="dark"] .btn-outline { color: #FFFFFF; border-color: #3A3A3A; }
+    body[data-theme="dark"] .btn-outline:hover { border-color: var(--brand-coral); }
+    body[data-theme="dark"] .opt-chip { color: #FFFFFF; background: #0A0A0A; border-color: #2C2C2C; }
+    body[data-theme="dark"] .opt-chip:hover { color: var(--brand-coral); border-color: var(--brand-coral); }
+    body[data-theme="dark"] .platform-windows { background: #262626; color: #FFFFFF; }
+    body[data-theme="dark"] .platform-lite { color: var(--brand-coral); }
+    body[data-theme="dark"] .badge { color: var(--brand-coral); background: rgba(224, 34, 4, 0.16); border-color: rgba(224, 34, 4, 0.45); }
+    body[data-theme="dark"] .tips code { background: #242424; color: #FFFFFF; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .theme-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-text {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .theme-label {
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .theme-hint {
+      color: #C7C7C7;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid var(--brand-coral);
+      position: relative;
+      transition: background 0.18s ease;
+    }
+
+    .switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--brand-red);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    body[data-theme="dark"] .switch-track { background: #242424; }
+    body[data-theme="dark"] .switch-knob { transform: translateX(22px); background: var(--brand-coral); }
+    .social-bar {
+      max-width: 840px;
+      width: 100%;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      transform: scale(1);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 180ms ease;
+    }
+
+    .social-btn:hover {
+      transform: scale(1.06);
+      filter: brightness(1.04);
+    }
+
+    .social-btn:active {
+      transform: scale(0.92, 0.88);
+      transition-duration: 75ms;
+    }
+
+    .social-btn.is-squishing {
+      animation: cookieSquash 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cookieSquash {
+      0% { transform: scale(1, 1); }
+      28% { transform: scale(0.91, 0.86); }
+      62% { transform: scale(1.08, 0.94); }
+      84% { transform: scale(0.98, 1.02); }
+      100% { transform: scale(1, 1); }
+    }
+
+    .social-yt {
+      background: #FF6B6B;
+      color: #4A0000;
+      border-color: rgba(74, 0, 0, 0.16);
+    }
+    .social-yt:hover {
+      box-shadow: 0 0 18px rgba(255, 0, 0, 0.52), 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .social-fb {
+      background: #6EA8FE;
+      color: #082559;
+      border-color: rgba(8, 37, 89, 0.16);
+    }
+    .social-fb:hover {
+      box-shadow: 0 0 18px rgba(24, 119, 242, 0.55), 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .social-gh {
+      background: #C9D1D9;
+      color: #161B22;
+      border-color: rgba(22, 27, 34, 0.16);
+    }
+    .social-gh:hover {
+      box-shadow: 0 0 18px rgba(110, 118, 129, 0.55), 0 6px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .social-bn {
+      background: #FF8566;
+      color: #4A0A00;
+      border-color: rgba(74, 10, 0, 0.16);
+    }
+    .social-bn:hover {
+      box-shadow: 0 0 18px rgba(224, 34, 4, 0.52), 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
   </style>
 </head>
 <body>
@@ -323,15 +568,27 @@
         <img src="logo.png" alt="BreakingNews.lk" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
         <span class="logo-fallback" style="display:none;">BreakingNews<span>.lk</span></span>
       </a>
-      <span class="tagline">Truth Must Be Told</span>
+      <div class="header-right">
+        <span class="tagline">Truth Must Be Told</span>
+        <div class="theme-wrap">
+          <div class="theme-text">
+            <span class="theme-label" id="themeLabel">Light Mode</span>
+            <span class="theme-hint" id="themeHint">Bright white screen &bull; tap for dark</span>
+          </div>
+          <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Switch between light mode and dark mode" title="Switch between Light Mode and Dark Mode">
+            <span class="switch-track"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <span class="badge">Direct Download Links</span>
-      <h1>Get BreakingNews.lk</h1>
-      <p>Download the official BreakingNews.lk app for <strong>Android</strong>, <strong>Chromebook</strong>, <strong>Windows</strong>, <strong>macOS</strong>, and <strong>Linux</strong>—no login or app store required.</p>
+      <span class="badge">Official Direct Download Links</span>
+      <h1>Get Official BreakingNews.lk</h1>
+      <p>Download the official BreakingNews.lk app for <strong>Android</strong>, <strong>Chromebook</strong>, <strong>Windows</strong>, <strong>macOS</strong>, <strong>Linux</strong>, and <strong>iPhone / iPad</strong>—no login or app store required.</p>
+      <a class="auto-cta" href="auto.html">Auto-Detect My Device &amp; Download</a>
     </section>
 
     <div id="statusBanner" class="status-banner">
@@ -347,30 +604,37 @@
     </div>
 
     <section class="grid">
-      <!-- Android / Chromebook APK Card -->
+      <!-- Android / Chromebook APK & AAB Card -->
       <article class="card">
         <div class="card-header">
           <span class="platform-label platform-android">Android &amp; Chromebook</span>
-          <span id="apkSize" class="file-meta">APK</span>
+          <span id="apkSize" class="file-meta">APK / AAB</span>
         </div>
         <h2>BreakingNews.lk.apk</h2>
-        <p class="desc">Live breakingnews.lk app with hourly auto-refresh, fullscreen video, ChromeOS freeform window support (any ratio), and laptop shortcuts.</p>
+        <p class="desc">Universal app for all Android brands (Samsung, Pixel, Xiaomi, Oppo, Vivo, OnePlus, Huawei, Honor, Motorola, Sony, Nokia, Fire OS) and Chromebooks with hourly auto-refresh and translation.</p>
         <a id="apkBtn" class="btn btn-red disabled" href="#" download>Download Android / ChromeOS APK</a>
         <button id="apkCopy" class="btn btn-outline" type="button">Copy APK Link</button>
+        <div class="opt-group" id="androidOpts" style="display:none;">
+          <div class="opt-title">More Android Formats</div>
+          <div class="opt-list" id="androidOptList"></div>
+        </div>
         <div id="apkUrlBox" class="link-preview">Connecting to latest release…</div>
       </article>
 
-      <!-- Windows EXE Card -->
+      <!-- Windows EXE / MSI / ZIP Card -->
       <article class="card">
         <div class="card-header">
-          <span class="platform-label platform-windows">Windows 10 / 11</span>
-          <span id="exeSize" class="file-meta">EXE</span>
+          <span class="platform-label platform-windows">Windows (All PCs)</span>
+          <span id="exeSize" class="file-meta">64 / 32 / ARM64</span>
         </div>
         <h2>BreakingNews.lk-Setup.exe</h2>
-        <p class="desc">Recommended Windows installer with Desktop &amp; Start Menu shortcuts, hourly auto-refresh, system tray alerts, and persistent cookies.</p>
-        <a id="exeBtn" class="btn btn-black disabled" href="#" download>Download Windows Installer</a>
+        <p class="desc">Windows installer with Desktop &amp; Start Menu shortcuts, hourly auto-refresh, system tray alerts, language switcher, and persistent cookies.</p>
+        <a id="exeBtn" class="btn btn-black disabled" href="#" download>Download Windows 64-bit Installer</a>
         <button id="exeCopy" class="btn btn-outline" type="button">Copy Windows Link</button>
-        <a id="portableLink" class="secondary-link" href="#" style="display:none;" download>Need no-install USB version? Download Portable (.exe)</a>
+        <div class="opt-group" id="winOpts" style="display:none;">
+          <div class="opt-title">All Windows Options</div>
+          <div class="opt-list" id="winOptList"></div>
+        </div>
         <div id="exeUrlBox" class="link-preview">Connecting to latest release…</div>
       </article>
 
@@ -378,14 +642,12 @@
       <article class="card">
         <div class="card-header">
           <span class="platform-label platform-macos">macOS (All Macs)</span>
-          <span id="macSize" class="file-meta">DMG / ZIP</span>
+          <span id="macSize" class="file-meta">ZIP</span>
         </div>
         <h2>BreakingNews.lk for Mac</h2>
-        <p class="desc">Native Apple Silicon (M1–M4) &amp; Intel Mac builds with menu bar controls, Cmd+R refresh, hourly auto-refresh, and persistent login cookies.</p>
-        <a id="macArmBtn" class="btn btn-black disabled" href="#" download>Download Apple Silicon (.dmg)</a>
-        <a id="macX64Btn" class="btn btn-outline disabled" href="#" download>Download Intel Mac (.dmg)</a>
-        <a id="macArmZip" class="secondary-link" href="#" style="display:none;" download>Apple Silicon .zip</a>
-        <a id="macX64Zip" class="secondary-link" href="#" style="display:none;" download>Intel Mac .zip</a>
+        <p class="desc">Unsigned Apple Silicon (M1–M4) &amp; Intel Mac app archives with menu bar controls, Cmd+R refresh, hourly auto-refresh, and language switcher.</p>
+        <a id="macArmBtn" class="btn btn-black disabled" href="#" download>Apple Silicon Mac (.zip)</a>
+        <a id="macX64Btn" class="btn btn-outline disabled" href="#" download>Intel Mac (.zip)</a>
         <div id="macUrlBox" class="link-preview">Connecting to latest release…</div>
       </article>
 
@@ -393,16 +655,38 @@
       <article class="card">
         <div class="card-header">
           <span class="platform-label platform-linux">Linux (All Distros)</span>
-          <span id="linuxSize" class="file-meta">x64 / ARM64</span>
+          <span id="linuxSize" class="file-meta">x64 / ARM64 / ARMv7l</span>
         </div>
         <h2>BreakingNews.lk for Linux</h2>
-        <p class="desc">Universal AppImage, Ubuntu/Debian/Mint (.deb), Fedora/openSUSE (.rpm), and portable (.tar.gz) builds for both PC (x64) and ARM64 / Raspberry Pi.</p>
+        <p class="desc">AppImage, Ubuntu/Debian/Mint (.deb), Arch/Manjaro/SteamOS (.pacman), and portable (.tar.gz / .zip) builds for PC (x64), ARM64, and 32-bit Raspberry Pi (ARMv7l).</p>
         <a id="linuxAppBtn" class="btn btn-red disabled" href="#" download>Download AppImage (x64)</a>
         <a id="linuxDebBtn" class="btn btn-outline disabled" href="#" download>Download Ubuntu / Debian (.deb)</a>
-        <a id="linuxRpmLink" class="secondary-link" href="#" style="display:none;" download>Fedora / RHEL / openSUSE (.rpm x64)</a>
-        <a id="linuxTarLink" class="secondary-link" href="#" style="display:none;" download>Portable Archive (.tar.gz x64)</a>
-        <a id="linuxArmLink" class="secondary-link" href="#" style="display:none;" download>ARM64 / Raspberry Pi (.AppImage)</a>
+        <div class="opt-group" id="linuxX64Opts" style="display:none;">
+          <div class="opt-title">More x64 Options</div>
+          <div class="opt-list" id="linuxX64OptList"></div>
+        </div>
+        <div class="opt-group" id="linuxArm64Opts" style="display:none;">
+          <div class="opt-title">ARM64 / 64-bit Raspberry Pi</div>
+          <div class="opt-list" id="linuxArm64OptList"></div>
+        </div>
+        <div class="opt-group" id="linuxArmv7Opts" style="display:none;">
+          <div class="opt-title">ARMv7l / 32-bit Raspberry Pi</div>
+          <div class="opt-list" id="linuxArmv7OptList"></div>
+        </div>
         <div id="linuxUrlBox" class="link-preview">Connecting to latest release…</div>
+      </article>
+
+      <!-- iPhone, iPad & Universal Web PWA Card -->
+      <article class="card">
+        <div class="card-header">
+          <span class="platform-label platform-ios">iPhone, iPad &amp; Web</span>
+          <span id="pwaSize" class="file-meta">PWA / ZIP</span>
+        </div>
+        <h2>BreakingNews.lk Web App</h2>
+        <p class="desc">On iPhone / iPad, open <strong>breakingnews.lk</strong> in Safari → tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. Or download the self-hostable PWA package below.</p>
+        <a class="btn btn-black" href="https://breakingnews.lk/" target="_blank" rel="noopener">Open BreakingNews.lk</a>
+        <a id="pwaZipBtn" class="btn btn-outline disabled" href="#" download>Download PWA Package (.zip)</a>
+        <div id="pwaUrlBox" class="link-preview">Connecting to latest release…</div>
       </article>
 
       <!-- Lite Edition Card -->
@@ -422,12 +706,20 @@
       <h3>Quick Install Tips</h3>
       <ul>
         <li><strong>Android &amp; Chromebook (.apk):</strong> Tap <em>Download APK</em>, open it, and allow <em>Install unknown apps</em> if prompted.</li>
-        <li><strong>Windows (.exe):</strong> Run <code>BreakingNews.lk-Setup.exe</code>. If SmartScreen appears, click <em>More info → Run anyway</em>.</li>
-        <li><strong>macOS (.dmg):</strong> Open the <code>.dmg</code> and drag BreakingNews.lk to <em>Applications</em>. First launch: right-click → <em>Open</em> (or allow in <em>System Settings → Privacy &amp; Security → Open Anyway</em>).</li>
-        <li><strong>Linux:</strong> For <code>.AppImage</code>, enable <em>Allow executing as program</em> (<code>chmod +x</code>) and launch. For <code>.deb</code>, run <code>sudo apt install ./BreakingNews.lk-linux-*.deb</code>. For <code>.rpm</code>, run <code>sudo dnf install ./BreakingNews.lk-linux-*.rpm</code>.</li>
+        <li><strong>Windows (.exe / .msi):</strong> Run <code>BreakingNews.lk-Setup.exe</code> (or choose 32-bit, ARM64, Portable, MSI, or ZIP). If SmartScreen appears, click <em>More info → Run anyway</em>.</li>
+        <li><strong>macOS (.zip):</strong> Unzip and drag <em>BreakingNews.lk</em> into <em>Applications</em>. First launch: right-click → <em>Open</em> (or allow in <em>System Settings → Privacy &amp; Security → Open Anyway</em>).</li>
+        <li><strong>Linux:</strong> For <code>.AppImage</code>, run <code>chmod +x</code> and launch. For <code>.deb</code>, run <code>sudo apt install ./BreakingNews.lk-linux-*.deb</code>. For <code>.pacman</code> (Arch/Manjaro/SteamOS), run <code>sudo pacman -U ./BreakingNews.lk-linux-*.pacman</code>.</li>
+        <li><strong>iPhone &amp; iPad:</strong> Open <code>breakingnews.lk</code> in Safari, tap <em>Share</em>, then tap <em>Add to Home Screen</em>.</li>
       </ul>
     </section>
   </main>
+
+  <nav class="social-bar" aria-label="Official links">
+    <a class="social-btn social-yt" href="https://www.youtube.com/channel/UCqlAV95kOOIO9jdKWf3ZTFw" target="_blank" rel="noopener">YouTube</a>
+    <a class="social-btn social-fb" href="https://www.facebook.com/www.breakingnews.lk/" target="_blank" rel="noopener">Facebook</a>
+    <a class="social-btn social-gh" href="https://github.com/breakingnews-lk/BreakingNews.lk-app" target="_blank" rel="noopener">GitHub</a>
+    <a class="social-btn social-bn" href="https://breakingnews.lk/" target="_blank" rel="noopener">BreakingNews.lk</a>
+  </nav>
 
   <footer>
     &copy; <span id="year"></span> BreakingNews.lk &bull; Live news feed at <a href="https://breakingnews.lk" target="_blank" rel="noopener">breakingnews.lk</a>
@@ -447,6 +739,33 @@
     };
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.body.setAttribute("data-theme", isDark ? "dark" : "light");
+      const btn = document.getElementById("themeToggle");
+      const lbl = document.getElementById("themeLabel");
+      const hint = document.getElementById("themeHint");
+      if (btn) btn.setAttribute("aria-checked", String(isDark));
+      if (lbl) lbl.textContent = isDark ? "Dark Mode" : "Light Mode";
+      if (hint) hint.textContent = isDark
+        ? "Dark screen (easy on eyes) • tap for light"
+        : "Bright white screen • tap for dark";
+    }
+
+    (function initTheme() {
+      let saved = "light";
+      try { saved = localStorage.getItem("bn_theme") || "light"; } catch (e) {}
+      applyTheme(saved);
+      const btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          try { localStorage.setItem("bn_theme", next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+    })();
 
     function detectRepo() {
       const params = new URLSearchParams(window.location.search);
@@ -516,54 +835,102 @@
         const assets = Array.isArray(data.assets) ? data.assets : [];
         const byName = (name) => assets.find((a) => a.name === name);
 
+        const renderChips = (groupId, listId, items) => {
+          const group = document.getElementById(groupId);
+          const list = document.getElementById(listId);
+          if (!group || !list) return;
+          list.innerHTML = "";
+          let count = 0;
+          for (const item of items) {
+            const asset = byName(item.file);
+            if (!asset) continue;
+            const a = document.createElement("a");
+            a.className = "opt-chip";
+            a.href = asset.browser_download_url;
+            a.setAttribute("download", item.file);
+            a.textContent = item.label;
+            const sz = document.createElement("span");
+            sz.textContent = formatSize(asset.size);
+            a.appendChild(sz);
+            list.appendChild(a);
+            count += 1;
+          }
+          group.style.display = count > 0 ? "block" : "none";
+        };
+
         const apk = byName("BreakingNews.lk.apk");
         const setup = byName("BreakingNews.lk-Setup.exe");
-        const portable = byName("BreakingNews.lk-Portable.exe");
-        const macArmDmg = byName("BreakingNews.lk-mac-arm64.dmg");
-        const macX64Dmg = byName("BreakingNews.lk-mac-x64.dmg");
         const macArmZip = byName("BreakingNews.lk-mac-arm64.zip");
         const macX64Zip = byName("BreakingNews.lk-mac-x64.zip");
         const linuxApp = byName("BreakingNews.lk-linux-x64.AppImage");
         const linuxDeb = byName("BreakingNews.lk-linux-x64.deb");
-        const linuxRpm = byName("BreakingNews.lk-linux-x64.rpm");
-        const linuxTar = byName("BreakingNews.lk-linux-x64.tar.gz");
-        const linuxArmApp = byName("BreakingNews.lk-linux-arm64.AppImage");
+        const pwaZip = byName("BreakingNews.lk-PWA-Web.zip");
         const liteApk = byName("BreakingNews.lk-Lite.apk");
 
         const published = data.published_at ? new Date(data.published_at).toLocaleDateString() : "";
-        banner.innerHTML = `<strong>Live &amp; Ready!</strong> Release files found${published ? " (updated " + published + ")" : ""}. <a href="${releasesPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">View all files on Releases page</a>`;
+        const realCount = assets.filter((a) => !a.name.endsWith(".idsig")).length;
+        banner.innerHTML = `<strong>Live &amp; Ready!</strong> ${realCount} download files found${published ? " (updated " + published + ")" : ""}. <a href="${releasesPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">View on Releases page</a>`;
         banner.className = "status-banner ok";
 
         setLink("apkBtn", apk?.browser_download_url, releasesPage);
         document.getElementById("apkUrlBox").textContent = apk?.browser_download_url || apkFallback;
         document.getElementById("apkSize").textContent = apk ? `APK • ${formatSize(apk.size)}` : "APK";
         wireCopy("apkCopy", apk?.browser_download_url || apkFallback);
+        renderChips("androidOpts", "androidOptList", [
+          { label: "Play / Store Bundle (.aab)", file: "BreakingNews.lk.aab" }
+        ]);
 
-        const winPrimary = setup || portable;
+        const winPrimary = setup || byName("BreakingNews.lk-Portable.exe");
         setLink("exeBtn", winPrimary?.browser_download_url, releasesPage);
         document.getElementById("exeUrlBox").textContent = winPrimary?.browser_download_url || setupFallback;
         document.getElementById("exeSize").textContent = winPrimary ? `EXE • ${formatSize(winPrimary.size)}` : "EXE";
         wireCopy("exeCopy", winPrimary?.browser_download_url || setupFallback);
-        if (setup && portable) setLink("portableLink", portable.browser_download_url);
+        renderChips("winOpts", "winOptList", [
+          { label: "Portable 64-bit (.exe)", file: "BreakingNews.lk-Portable.exe" },
+          { label: "Enterprise MSI (x64)", file: "BreakingNews.lk-win-x64.msi" },
+          { label: "Portable ZIP (x64)", file: "BreakingNews.lk-win-x64.zip" },
+          { label: "32-bit Installer", file: "BreakingNews.lk-Setup-32bit.exe" },
+          { label: "32-bit Portable", file: "BreakingNews.lk-Portable-32bit.exe" },
+          { label: "ARM64 Installer", file: "BreakingNews.lk-Setup-ARM64.exe" },
+          { label: "ARM64 ZIP", file: "BreakingNews.lk-win-arm64.zip" }
+        ]);
 
-        setLink("macArmBtn", macArmDmg?.browser_download_url, releasesPage);
-        setLink("macX64Btn", macX64Dmg?.browser_download_url, releasesPage);
-        if (macArmZip) setLink("macArmZip", macArmZip.browser_download_url);
-        if (macX64Zip) setLink("macX64Zip", macX64Zip.browser_download_url);
-        document.getElementById("macUrlBox").textContent = macArmDmg?.browser_download_url || `${base}/BreakingNews.lk-mac-arm64.dmg`;
-        document.getElementById("macSize").textContent = macArmDmg ? `DMG • ${formatSize(macArmDmg.size)}` : "Building on next push";
+        setLink("macArmBtn", macArmZip?.browser_download_url, releasesPage);
+        setLink("macX64Btn", macX64Zip?.browser_download_url, releasesPage);
+        if (macArmZip) document.getElementById("macArmBtn").textContent = `Apple Silicon Mac (.zip • ${formatSize(macArmZip.size)})`;
+        if (macX64Zip) document.getElementById("macX64Btn").textContent = `Intel Mac (.zip • ${formatSize(macX64Zip.size)})`;
+        document.getElementById("macUrlBox").textContent = macArmZip?.browser_download_url || `${base}/BreakingNews.lk-mac-arm64.zip`;
+        document.getElementById("macSize").textContent = macArmZip ? `ZIP • ${formatSize(macArmZip.size)}` : "ZIP";
 
         setLink("linuxAppBtn", linuxApp?.browser_download_url, releasesPage);
         setLink("linuxDebBtn", linuxDeb?.browser_download_url, releasesPage);
-        if (linuxRpm) setLink("linuxRpmLink", linuxRpm.browser_download_url);
-        if (linuxTar) setLink("linuxTarLink", linuxTar.browser_download_url);
-        if (linuxArmApp) setLink("linuxArmLink", linuxArmApp.browser_download_url);
         document.getElementById("linuxUrlBox").textContent = linuxApp?.browser_download_url || `${base}/BreakingNews.lk-linux-x64.AppImage`;
-        document.getElementById("linuxSize").textContent = linuxApp ? `AppImage • ${formatSize(linuxApp.size)}` : "Building on next push";
+        document.getElementById("linuxSize").textContent = linuxApp ? `AppImage • ${formatSize(linuxApp.size)}` : "AppImage";
+        renderChips("linuxX64Opts", "linuxX64OptList", [
+          { label: "Arch / Manjaro (.pacman)", file: "BreakingNews.lk-linux-x64.pacman" },
+          { label: "Portable (.tar.gz)", file: "BreakingNews.lk-linux-x64.tar.gz" },
+          { label: "Portable (.zip)", file: "BreakingNews.lk-linux-x64.zip" }
+        ]);
+        renderChips("linuxArm64Opts", "linuxArm64OptList", [
+          { label: "AppImage", file: "BreakingNews.lk-linux-arm64.AppImage" },
+          { label: ".deb", file: "BreakingNews.lk-linux-arm64.deb" },
+          { label: ".pacman", file: "BreakingNews.lk-linux-arm64.pacman" },
+          { label: ".tar.gz", file: "BreakingNews.lk-linux-arm64.tar.gz" },
+          { label: ".zip", file: "BreakingNews.lk-linux-arm64.zip" }
+        ]);
+        renderChips("linuxArmv7Opts", "linuxArmv7OptList", [
+          { label: "AppImage", file: "BreakingNews.lk-linux-armv7l.AppImage" },
+          { label: ".deb", file: "BreakingNews.lk-linux-armv7l.deb" },
+          { label: ".tar.gz", file: "BreakingNews.lk-linux-armv7l.tar.gz" }
+        ]);
+
+        setLink("pwaZipBtn", pwaZip?.browser_download_url, releasesPage);
+        document.getElementById("pwaUrlBox").textContent = pwaZip?.browser_download_url || `${base}/BreakingNews.lk-PWA-Web.zip`;
+        document.getElementById("pwaSize").textContent = pwaZip ? `ZIP • ${formatSize(pwaZip.size)}` : "PWA";
 
         setLink("liteApkBtn", liteApk?.browser_download_url, releasesPage);
         document.getElementById("liteUrlBox").textContent = liteApk?.browser_download_url || `${base}/BreakingNews.lk-Lite.apk`;
-        document.getElementById("liteSize").textContent = liteApk ? `APK • ${formatSize(liteApk.size)}` : "Building on next push";
+        document.getElementById("liteSize").textContent = liteApk ? `APK • ${formatSize(liteApk.size)}` : "Tiny Build";
       } catch {
         banner.innerHTML = `<strong>Waiting for build:</strong> Open <a href="${actionsPage}" target="_blank" rel="noopener" style="color:#E02204;font-weight:700;">GitHub Actions for ${repo}</a> and wait for all platform jobs to turn green.`;
         banner.className = "status-banner";
@@ -573,6 +940,7 @@
         setLink("macX64Btn", "", actionsPage);
         setLink("linuxAppBtn", "", actionsPage);
         setLink("linuxDebBtn", "", actionsPage);
+        setLink("pwaZipBtn", "", actionsPage);
         setLink("liteApkBtn", "", actionsPage);
         wireCopy("apkCopy", apkFallback);
         wireCopy("exeCopy", setupFallback);
@@ -625,6 +993,14 @@
 
       await loadRepo(repo);
     })();
+    document.querySelectorAll(".social-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.remove("is-squishing");
+        void btn.offsetWidth;
+        btn.classList.add("is-squishing");
+      });
+      btn.addEventListener("animationend", () => btn.classList.remove("is-squishing"));
+    });
   </script>
 </body>
 </html>
